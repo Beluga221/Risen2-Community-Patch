@@ -287,20 +287,63 @@ def validate_grammar():
     return True
 
 
-def captions():
-    # Never override the game's dialogue text in any language. Only the
-    # three existing diamond descriptions may differ in the item table.
+def languages():
+    # This file is shared by all Steam language settings. Compare every
+    # row and column, including the unmodified Russian translation.
     assert set(text.entries) == {"items.tab"}
-    assert len(table(base_strings["infos.tab"], ["ID"])["ID"]) == 17793
     orig = table(base_strings["items.tab"], None)
     after = table(text["items.tab"], None)
     assert list(orig) == list(after)
+    expected = {
+        "German_Text": "Ich habe Akando diesen Diamanten im Totenreich gestohlen.",
+        "English_Text": "In the Underworld, I stole this diamond from Akando.",
+        "French_Text": "Dans le Monde souterrain, j’ai dérobé ce diamant à Akando.",
+        "Italian_Text": "Ho rubato questo diamante ad Akando nel Regno dei morti.",
+        "Spanish_Text": "Le robé este diamante a Akando en el Inframundo.",
+        "Polish_Text": "Ukradłem ten diament Akandowi w Zaświatach.",
+        "Czech_Text": "Tenhle diamant jsem ukradl Akandovi v podsvětí.",
+    }
+    columns = set(expected) | {"Russian_Text"}
+    assert set(orig) == columns | {"ID"}
+    assert orig["ID"].count("ITEMDESC_It_Diamond_Akando") == 1
     target = orig["ID"].index("ITEMDESC_It_Diamond_Akando")
     for column, rows in orig.items():
         assert len(rows) == len(after[column])
         diff = [i for i, value in enumerate(rows) if value != after[column][i]]
-        assert diff == ([target] if column in ("German_Text","English_Text","French_Text") else [])
+        assert diff == ([target] if column in expected else []), column
+        if column in columns:
+            assert rows[target] and after[column][target] == expected.get(column, rows[target]), column
+    for tab, size in (("infos.tab", 17793), ("achievements.tab", 219)):
+        texts = table(base_strings[tab], columns)
+        assert set(texts) == columns and all(len(lines) == size for lines in texts.values())
+    return True
 
+
+def achievement_names():
+    # Match the same 17 achievement rows in all eight text columns.
+    # The game stores these labels separately from the Steam client.
+    source = Path(__file__).resolve().parents[1] / "setup" / "Languages.tsv"
+    rows = source.read_text(encoding="utf-8-sig").splitlines()
+    languages = dict(de="German", en="English", fr="French", it="Italian",
+                     es="Spanish", ru="Russian", pl="Polish", cs="Czech")
+    assert rows[0].split("\t") == ["Key", *languages]
+    stock = table(base_strings["achievements.tab"], None)
+    seen = set()
+    for row in rows[1:]:
+        name, *cells = row.split("\t")
+        if not name.endswith(".names"):
+            continue
+        assert len(cells) == len(languages)
+        ids = [stock["German_Text"].index(s) for s in cells[0].split(" / ")]
+        assert not seen.intersection(ids)
+        seen.update(ids)
+        for language, cell in zip(languages.values(), cells):
+            names = [stock[language+"_Text"][i].strip() for i in ids]
+            assert cell.split(" / ") == names, (name, language)
+    return len(seen) == 17
+
+
+def captions():
     def references(raw):
         # String IDs are length-prefixed. The following field can start
         # with ASCII, so looking for a word boundary is insufficient.
@@ -628,6 +671,8 @@ def test_original_chest():
 
 ok(validate_grammar(), "archive directory, object lengths, 5532 infos, branches and parent links")
 ok(test_legacy(), "21 legacy checks")
+ok(languages(), "8 Steam languages, 7 diamond corrections, all other item texts and achievement tables unchanged")
+ok(achievement_names(), "17 x 8 achievement names match the local game languages")
 ok(captions(), "no patch menu or new lines in any variant, original 17793 dialogue texts retained")
 ok(actions("KALVERAMX2B_00442")[5] == old["KALVERAMX2B_00450"][1][5] and
    tests("KALVERAMX2B_00442") == old["KALVERAMX2B_00442"][2], "01 Webster")

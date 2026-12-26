@@ -1,4 +1,4 @@
-﻿Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
+﻿Risen 2 – Dark Waters · Community-Patch 0.5.1 (Beta)
 ====================================================
 
 Für Risen 2 – Dark Waters unter Windows, Steam-Version 1.0.1210.0 (Build 11478).
@@ -7,11 +7,24 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung.
 Du kannst deinen Spielstand weiterspielen.
 
-Das Setup hat die Dateiversion 0.5.0.2. Im Fenster siehst du die Patchversion 0.5.0.
+Das Setup hat die Dateiversion 0.5.1.0. Im Fenster siehst du die Patchversion 0.5.1.
 Wenn bereits 7 von 7 Dateien übereinstimmen, ist die Installation vollständig.
 
 Unter „Änderungen“ kannst du nach Quests, Figuren und Erfolgen suchen.
 Die vollständige Liste findest du auch in Spielkorrekturen.txt.
+
+Sprachen
+--------
+
+Das Setup übernimmt die Textsprache von Risen 2. Die Auswahl oben rechts gilt für das
+laufende Setup. Sprache, Ton und Untertitel im Spiel bleiben dabei unverändert.
+Zur Auswahl stehen Deutsch, Englisch, Französisch, Italienisch, Spanisch (Spanien),
+Russisch, Polnisch und Tschechisch. Die Kurzanleitung INSTALL.txt liegt in allen acht
+Sprachen bei.
+
+Alle Sprachfassungen verwenden dieselben Patchdateien. Nach einem Sprachwechsel in Steam
+kannst du die Installation mit „Prüfen“ kontrollieren. Stimmen alle sieben Dateien überein,
+ist der Patch vollständig.
 
 Installation
 ------------

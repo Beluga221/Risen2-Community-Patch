@@ -63,6 +63,17 @@ namespace CommunityPatch
         {
             return Encoding.Unicode.GetString(r.ReadBytes(2*r.ReadUInt16()));
         }
+        // All Steam text languages live in one table. The Russian original
+        // already describes the hero receiving the stone from Akando.
+        static readonly Dictionary<string,string> Diamond=new Dictionary<string,string>(StringComparer.Ordinal) {
+            {"German_Text","Ich habe Akando diesen Diamanten im Totenreich gestohlen."},
+            {"English_Text","In the Underworld, I stole this diamond from Akando."},
+            {"French_Text","Dans le Monde souterrain, j’ai dérobé ce diamant à Akando."},
+            {"Italian_Text","Ho rubato questo diamante ad Akando nel Regno dei morti."},
+            {"Spanish_Text","Le robé este diamante a Akando en el Inframundo."},
+            {"Polish_Text","Ukradłem ten diament Akandowi w Zaświatach."},
+            {"Czech_Text","Tenhle diamant jsem ukradl Akandovi v podsvětí."}
+        };
         internal static byte[] Strings(string root)
         {
             var arc=new Archive(Path.Combine(root,@"data\compiled\strings.pak"));
@@ -72,7 +83,8 @@ namespace CommunityPatch
             using(var w=new BinaryWriter(output))
             {
                 w.Write(r.ReadBytes(20));
-                int target=-1, edits=0;
+                int target=-1;
+                var edited=new HashSet<string>(StringComparer.Ordinal);
                 for(int c=0;c<Data.Int(table,16);c++)
                 {
                     long start=r.BaseStream.Position;
@@ -84,13 +96,16 @@ namespace CommunityPatch
                     {
                         string text=ReadCell(r);
                         if(c==0 && text=="ITEMDESC_It_Diamond_Akando") target=i;
-                        if(i==target && column=="German_Text") {text="Ich habe Akando diesen Diamanten im Totenreich gestohlen.";edits++;}
-                        if(i==target && column=="English_Text") {text="In the Underworld, I stole this diamond from Akando.";edits++;}
-                        if(i==target && column=="French_Text") {text="Dans le Monde souterrain, j’ai dérobé ce diamant à Akando.";edits++;}
+                        string replacement;
+                        if(i==target && Diamond.TryGetValue(column,out replacement))
+                        {
+                            Data.Check(edited.Add(column),"items.tab");
+                            text=replacement;
+                        }
                         w.Write(checked((ushort)text.Length));w.Write(Encoding.Unicode.GetBytes(text));
                     }
                 }
-                Data.Check(edits==3 && r.BaseStream.Position==table.Length,"items.tab");
+                Data.Check(edited.Count==Diamond.Count && r.BaseStream.Position==table.Length,"items.tab");
                 return Archive.Make(new KeyValuePair<string,byte[]>("items.tab",output.ToArray()));
             }
         }

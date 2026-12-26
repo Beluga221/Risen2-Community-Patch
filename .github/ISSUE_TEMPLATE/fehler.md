@@ -20,6 +20,7 @@ assignees: ''
 **Spiel und Umgebung**
 
 - Patchversion und Spielversion
+- Textsprache im Spiel, Sprachausgabe und Sprache im Setup
 - Insel, Quest oder betroffener Erfolg
 - Ausgewählte Bestandteile, Optionen und andere Mods
 - Ergebnis von „Prüfen“ im Setup

@@ -18,8 +18,8 @@ using System.Windows.Shell;
 using System.Xml;
 
 [assembly: AssemblyTitle("Risen 2 · Community-Patch")]
-[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".2")]
-[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".2")]
+[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".0")]
+[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".0")]
 [assembly: AssemblyProduct("Risen 2 Community-Patch")]
 [assembly: AssemblyDescription("Installation und Spieleinstellungen für Risen 2 – Dark Waters")]
 [assembly: TargetFramework(".NETFramework,Version=v4.7.2")]
@@ -45,13 +45,13 @@ namespace CommunityPatch
         static Stream Asset(string name)
         {
             var stream=typeof(Setup).Assembly.GetManifestResourceStream(name);
-            if(stream==null) throw new InvalidDataException("Im Setup fehlt die Datei "+name+".");
+            if(stream==null) throw new InvalidDataException("Im Setup fehlt eine Datei.\n"+name);
             return stream;
         }
         T Find<T>(string name) where T:class
         {
             var item=view.FindName(name) as T;
-            if(item==null) throw new InvalidDataException("Unbekanntes Steuerelement „"+name+"“.");
+            if(item==null) throw new InvalidDataException("Unbekanntes Steuerelement.\n"+name);
             return item;
         }
         Button Btn(string name){return Find<Button>(name);}
@@ -84,7 +84,7 @@ namespace CommunityPatch
             Content=view;
             if(Application.Current!=null)Application.Current.Resources[typeof(ToolTip)]=view.Resources[typeof(ToolTip)];
             Title="Risen 2 · Community-Patch "+Engine.Release+" (Beta)";
-            Text("VersionText").Text="Version "+Engine.Release;
+            SetupLanguages();
             Background=(Brush)view.Resources["Ink"];
             UseLayoutRounding=true;
             WindowStartupLocation=WindowStartupLocation.CenterScreen;
@@ -102,15 +102,9 @@ namespace CommunityPatch
             Btn("Mini").Click+=delegate {WindowState=WindowState.Minimized;};
             Btn("Maximize").Click+=delegate {ToggleMaximize();};
             Btn("Quit").Click+=delegate {Close();};
-            StateChanged+=delegate {
-                bool full=WindowState==WindowState.Maximized;
-                var b=Btn("Maximize");
-                b.Tag=Symbol(full?"Restore":"Max");
-                b.ToolTip=full?"Wiederherstellen":"Maximieren";
-                AutomationProperties.SetName(b,(string)b.ToolTip);
-            };
+            StateChanged+=delegate {UpdateMaximize();};
             Find<Grid>("Masthead").MouseLeftButtonDown+=delegate(object sender,MouseButtonEventArgs e) {
-                if(e.Handled || Modal || e.ButtonState!=MouseButtonState.Pressed)return;
+                if(e.Handled || Modal || Find<StackPanel>("Caption").IsMouseOver || e.ButtonState!=MouseButtonState.Pressed)return;
                 if(e.ClickCount==2)ToggleMaximize();
                 else DragMove();
             };
@@ -146,8 +140,8 @@ namespace CommunityPatch
                 if(PreferencesDirty)
                 {
                     e.Cancel=true;
-                    Dialog("Änderungen verwerfen?","Du hast unter „Bild & Laden“ Änderungen ausgewählt, aber noch nicht übernommen.",
-                        "Verwerfen","Exit",delegate {allowClose=true;Close();});
+                    Dialog(T("DiscardTitle"),T("DiscardHint"),
+                        T("Discard"),"Exit",delegate {allowClose=true;Close();});
                 }
             };
             Closed+=delegate {closed=true;++generation;};
@@ -192,6 +186,7 @@ namespace CommunityPatch
         }
         void KeyPressed(object sender,KeyEventArgs e)
         {
+            if(picker.IsDropDownOpen)return;
             if(e.Key==Key.Escape)
             {
                 if(Modal)HideDialog(false);
@@ -228,7 +223,7 @@ namespace CommunityPatch
             lastFocus=Keyboard.FocusedElement;
             Text("DialogTitle").Text=title;
             Text("DialogMessage").Text=message;
-            Btn("Dismiss").Content=proceed==null?"Schließen":"Abbrechen";
+            Btn("Dismiss").Content=proceed==null?T("Close"):T("Cancel");
             Btn("Confirm").Content=label;
             Btn("Confirm").Tag=icon==null?null:Symbol(icon);
             ShowPart("Confirm",proceed!=null);
@@ -265,7 +260,7 @@ namespace CommunityPatch
         }
         void Problem(string title,Exception error,bool open)
         {
-            string detail=error.Message;
+            string detail=Catalog.Error(language,error.Message);
             string first=detail.Split('\n')[0].Trim();
             if(first.Length>82) first=first.Substring(0,79).TrimEnd()+"…";
             Status(title,first,"Problem","Alert");
@@ -274,13 +269,14 @@ namespace CommunityPatch
         }
         void CheckFailed(Exception error,bool open)
         {
-            check.Content="Details";
-            check.ToolTip="Dateien erneut prüfen und die vollständige Meldung anzeigen";
-            Problem("Installation nicht möglich",error,open);
+            check.Content=T("Details");
+            check.ToolTip=T("DetailsHint");
+            Problem(T("CannotInstall"),error,open);
         }
         void SetBusy()
         {
             bool locked=writing || loading;
+            picker.IsEnabled=!locked;
             Find<StackPanel>("Sections").IsEnabled=!locked;
             Find<Grid>("PageArea").IsEnabled=!locked;
             Find<StackPanel>("InstallActions").IsEnabled=!locked && !checking;
@@ -308,8 +304,8 @@ namespace CommunityPatch
             loading=true;checking=false;complete=false;
             check.IsEnabled=remove.IsEnabled=apply.IsEnabled=false;
             SetBusy();
-            Status(folder==null?"Risen 2 wird gesucht …":"Spielordner wird gelesen …",
-                folder==null?"Steam-Bibliotheken werden geprüft.":"Die bisherigen Optionen werden geladen.","Info","Mark");
+            Status(folder==null?T("Finding"):T("ReadingFolder"),
+                folder==null?T("Libraries"):T("ReadingOptions"),"Info","Mark");
             try
             {
                 if(folder==null)folder=await Task.Run(locate);
@@ -318,13 +314,22 @@ namespace CommunityPatch
                 path.ToolTip=String.IsNullOrEmpty(folder)?null:folder;
                 ShowPart("PathHint",path.Text.Length==0);
                 SetExtras(0);
+                if(!manualLanguage)
+                {
+                    int detected=await Task.Run(()=>prefs.TextLanguage(folder));
+                    if(id!=generation || closed)return;
+                    // The Windows UI language belongs to the window thread.
+                    // A worker can run with a different default culture.
+                    if(detected<0)detected=Catalog.Default;
+                    if(detected!=language)ApplyLanguage(detected);
+                }
                 int flags=await Task.Run(()=>Engine.GetOptions(folder));
                 if(id!=generation || closed)return;
                 SetExtras(flags);
             }
             catch(Exception e)
             {
-                if(id==generation && !closed)Problem("Ordner nicht lesbar",e,true);
+                if(id==generation && !closed)Problem(T("CannotReadFolder"),e,true);
             }
             finally
             {
@@ -336,10 +341,10 @@ namespace CommunityPatch
         {
             try
             {
-                var folder=GameFolderPicker.Select(new WindowInteropHelper(this).Handle,path.Text);
+                var folder=GameFolderPicker.Select(new WindowInteropHelper(this).Handle,path.Text,T("FolderDialog"),T("SelectFolder"));
                 if(!String.IsNullOrEmpty(folder)) LoadGame(folder);
             }
-            catch(Exception error){Dialog("Ordnerauswahl fehlgeschlagen",error.Message);}
+            catch(Exception error){Dialog(T("FolderError"),Catalog.Error(language,error.Message));}
         }
         int Selected {get {return (On(counter)?Engine.Counter:0)|(On(fixes)?Engine.Fixes:0);}}
         int Extras {get {return On(fixes)?(On(stealth)?Engine.Sneak:0)|(On(theft)?Engine.Theft:0)|(On(plants)?Engine.Trees:0):0;}}
@@ -360,9 +365,9 @@ namespace CommunityPatch
         void ActionLabel(bool done)
         {
             complete=done;
-            apply.Content=done?"Fertig":"Einrichten";
+            apply.Content=done?T("Done"):T("Install");
             apply.Tag=Symbol(done?"Tick":"Install");
-            apply.ToolTip=done?"Setup schließen":"Ausgewählte Bestandteile installieren oder aktualisieren";
+            apply.ToolTip=done?T("CloseSetup"):T("InstallTip");
         }
         void DisplayReport(Engine.Inspection result,bool explicitCheck,bool removed)
         {
@@ -371,20 +376,20 @@ namespace CommunityPatch
             ActionLabel(result.Pending==0);
             if(result.Pending==0)
             {
-                string title=Selected==Engine.All?"Patch installiert":"Auswahl installiert";
-                Status(explicitCheck?"Prüfung erfolgreich":title,
-                    result.Required+" von "+result.Required+" Dateien stimmen überein.");
+                string title=Selected==Engine.All?T("Installed"):T("SelectionInstalled");
+                Status(explicitCheck?T("Verified"):title,
+                    F("Match",result.Required,result.Required));
             }
             else if(removed && result.Present==0)
-                Status("Auswahl entfernt","Spielstände und Erfolgsprofil bleiben erhalten.");
+                Status(T("Removed"),T("Retained"));
             else if(result.Older)
-                Status("Update verfügbar","Beim Aktualisieren bleiben deine Zähler erhalten.","Accent","Mark");
+                Status(T("Update"),T("KeepCount"),"Accent","Mark");
             else if(result.Different)
-                Status("Optionen geändert","Mit „Einrichten“ übernimmst du die Auswahl.","Accent","Mark");
+                Status(T("Changed"),T("ConfirmSelection"),"Accent","Mark");
             else if(result.Present==0)
-                Status("Bereit zur Installation","Risen 2 wurde gefunden.");
+                Status(T("Ready"),T("Found"));
             else
-                Status("Installation ergänzen",result.Present+" von "+result.Required+" Dateien sind vorhanden.","Info","Mark");
+                Status(T("Partial"),F("Present",result.Present,result.Required),"Info","Mark");
         }
         async void Inspect(bool debounce,bool explicitCheck,bool removed=false)
         {
@@ -394,22 +399,22 @@ namespace CommunityPatch
             string folder=path.Text;
             var extra=Find<Grid>("ExtraOptions");
             extra.IsEnabled=On(fixes);
-            extra.ToolTip=On(fixes)?null:"Wähle zuerst „Spielkorrekturen“ aus.";
+            extra.ToolTip=On(fixes)?null:T("NeedFixes");
             ToolTipService.SetShowOnDisabled(extra,true);
             check.IsEnabled=folder.Length>0 && parts!=0;
-            check.Content="Prüfen";
-            check.ToolTip="Spieldateien und gewählte Bestandteile prüfen (F5)";
+            check.Content=T("Check");
+            check.ToolTip=T("CheckHint");
             remove.IsEnabled=apply.IsEnabled=false;
             ActionLabel(false);
             if(!check.IsEnabled)
             {
                 checking=false;SetBusy();
-                if(folder.Length==0)Status("Spielordner auswählen","Risen 2 wurde nicht automatisch gefunden.","Accent","Mark");
-                else Status("Keine Auswahl","Wähle mindestens einen Bestandteil aus.","Accent","Mark");
+                if(folder.Length==0)Status(T("SelectFolder"),T("NotFound"),"Accent","Mark");
+                else Status(T("NoSelection"),T("SelectOne"),"Accent","Mark");
                 return;
             }
             checking=true;SetBusy();
-            Status("Dateien werden geprüft …","Die Auswahl wird mit dem Spielordner verglichen.","Info","Mark");
+            Status(T("Checking"),T("Comparing"),"Info","Mark");
             try
             {
                 if(debounce) await Task.Delay(150);
@@ -452,12 +457,12 @@ namespace CommunityPatch
         void AskToRemove()
         {
             if(!remove.IsEnabled || checking || writing || loading || graphics)return;
-            string title=Selected==Engine.All?"Beide Bestandteile entfernen?":
-                Selected==Engine.Counter?"Erfolgsfortschritt entfernen?":"Spielkorrekturen entfernen?";
+            string title=Selected==Engine.All?T("RemoveBoth"):
+                Selected==Engine.Counter?T("RemoveCounters"):T("RemoveFixes");
             string note=(Selected&Engine.Counter)!=0?
-                "Damit entfallen auch die Korrekturen für Pistolen und „Affentrainer“ sowie das 60-FPS-Limit.\n\n":"";
-            Dialog(title,note+"Spielstände und Erfolgsprofil bleiben erhalten. Persönliche Einstellungen kannst du unter „Bild & Laden“ zurücksetzen.",
-                "Entfernen","Trash",delegate {Change(true);});
+                T("RemoveWarning")+"\n\n":"";
+            Dialog(title,note+T("Retained")+" "+T("RemoveSettings"),
+                T("Remove"),"Trash",delegate {Change(true);});
         }
         async void Change(bool deletion)
         {
@@ -465,7 +470,7 @@ namespace CommunityPatch
             string folder=path.Text;
             int parts=Selected,extras=Extras;
             writing=true;SetBusy();
-            Status(deletion?"Auswahl wird entfernt …":"Installation läuft …","Bitte warte, bis alle Dateien geprüft sind.","Info","Mark");
+            Status(deletion?T("Removing"):T("Installing"),T("WaitCheck"),"Info","Mark");
             Exception failure=null;
             try
             {
@@ -475,7 +480,7 @@ namespace CommunityPatch
             catch(Exception e){failure=e;}
             finally {writing=false;SetBusy();}
             Inspect(false,false,deletion && failure==null);
-            if(failure!=null)Dialog(deletion?"Entfernen fehlgeschlagen":"Installation fehlgeschlagen",failure.Message);
+            if(failure!=null)Dialog(deletion?T("RemoveFailed"):T("InstallFailed"),Catalog.Error(language,failure.Message));
         }
         [STAThread]
         static void Main()
@@ -486,7 +491,9 @@ namespace CommunityPatch
             }
             catch(Exception error)
             {
-                MessageBox.Show("Das Setup konnte nicht ausgeführt werden.\n\n"+error.GetBaseException().Message,
+                string message="Setup couldn’t start.";
+                try {message=Catalog.Get(Catalog.Default,"StartFailed");} catch(TypeInitializationException) {}
+                MessageBox.Show(message+"\n\n"+error.GetBaseException().Message,
                     "Risen 2 · Community-Patch",MessageBoxButton.OK,MessageBoxImage.Warning);
             }
         }

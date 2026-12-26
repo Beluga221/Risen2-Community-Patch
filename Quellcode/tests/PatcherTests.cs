@@ -14,7 +14,7 @@ using System.Windows.Threading;
 
 // Exercises the actual packaged WPF window on a private copy. No keyboard
 // or mouse events are sent to the desktop. No real user profile is opened.
-internal static class PatcherTests
+internal static partial class PatcherTests
 {
     const BindingFlags Internal=BindingFlags.Instance|BindingFlags.NonPublic;
     static readonly string[] Originals={
@@ -112,7 +112,7 @@ internal static class PatcherTests
             int w=dims[0],h=dims[1];
             Layout(w,h);
             foreach(string name in controls)Fits(name,w,h);
-            foreach(string name in new[]{"InstallTab","GraphicsTab","NotesTab","Mini","Maximize","Quit","StateTitle","StateNote"})
+            foreach(string name in new[]{"InstallTab","GraphicsTab","NotesTab","SetupLanguage","Mini","Maximize","Quit","StateTitle","StateNote"})
                 Fits(name,w,h);
             var menu=Get<StackPanel>("Sections");
             var version=Get<TextBlock>("VersionText");
@@ -121,7 +121,7 @@ internal static class PatcherTests
             if(tab!="NotesTab")
             {
                 var sc=Get<ScrollViewer>("Body");
-                if(w==940)Check(sc.ScrollableHeight==0,"Standardgröße ohne Scrollen");
+                if(w==940)Check(sc.ScrollableHeight==0,"Standardgröße ohne Scrollen / "+tab+" / "+sc.ScrollableHeight);
                 if(w==718)
                 {
                     sc.ScrollToEnd();root.UpdateLayout();Pump();
@@ -276,7 +276,9 @@ internal static class PatcherTests
         foreach(string item in Extras)if(File.Exists(Path.Combine(game,item)))File.Delete(Path.Combine(game,item));
         foreach(string item in new[]{"ConfigUser.xml","R2CP-Einstellungen.xml"})
             if(File.Exists(Path.Combine(profile,item)))File.Delete(Path.Combine(profile,item));
-        foreach(string item in new[]{@"system\scripts","system",@"data\common",@"data\compiled","data",""})
+        var defaults=Path.Combine(game,@"data\ini\ConfigDefault.xml");
+        if(File.Exists(defaults))File.Delete(defaults);
+        foreach(string item in new[]{@"system\scripts","system",@"data\common",@"data\compiled",@"data\ini","data",""})
         {
             string path=Path.Combine(game,item);
             if(Directory.Exists(path))Directory.Delete(path,false);
@@ -286,7 +288,9 @@ internal static class PatcherTests
     }
     [STAThread] static int Main(string[] args)
     {
-        if(args.Length!=2){Console.WriteLine("PatcherTests.exe Setup.exe Spielordner");return 2;}
+        if(args.Length!=2){Console.WriteLine("PatcherTests.exe Setup.exe Spielordner|--languages");return 2;}
+        bool withGame=args[1]!="--languages";
+        Thread.CurrentThread.CurrentUICulture=System.Globalization.CultureInfo.GetCultureInfo("de-DE");
         // Keep room for the staging file even with the legacy 260-character
         // limit in the standalone .NET Framework test runner.
         string parent=AppDomain.CurrentDomain.BaseDirectory;
@@ -300,7 +304,9 @@ internal static class PatcherTests
         Directory.CreateDirectory(directory);
         try
         {
-            CopyGame(args[1]);
+            if(withGame)CopyGame(args[1]);
+            else Directory.CreateDirectory(profile);
+            Directory.CreateDirectory(Path.Combine(game,@"data\ini"));
             var app=new Application {ShutdownMode=ShutdownMode.OnExplicitShutdown};
             SynchronizationContext.SetSynchronizationContext(new DispatcherSynchronizationContext());
             var assembly=Assembly.Load(File.ReadAllBytes(args[0]));
@@ -312,7 +318,8 @@ internal static class PatcherTests
             win.ShowInTaskbar=false;
             win.ShowActivated=false;
             new WindowInteropHelper(win).EnsureHandle();
-            TestSetup();
+            if(withGame)TestSetup();
+            TestLanguages(assembly,prefs,withGame);
             app.Shutdown();
             Console.WriteLine("PASS {0} checks for the packaged installer",checks);
             return 0;

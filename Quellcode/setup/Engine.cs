@@ -12,7 +12,7 @@ namespace CommunityPatch
 {
     public static class Engine
     {
-        internal const string Release = "0.5.0";
+        internal const string Release = "0.5.1";
         public const int Counter = 1, Fixes = 2, All = 3;
         public const int Sneak = Rules.Sneak, Theft = Rules.Theft, Trees = 4;
         const string Exe = @"system\Risen2.exe";
@@ -82,8 +82,10 @@ namespace CommunityPatch
                     "99CEE485D74EA62253533422EAD34452D7346842FDB9032BD940426E538E967D",
                     "AB44CA20AC5E20D0C8C7DFAA0679A66378EE81BDD485740B3CBDDEC39F950C91"} },
             new Part(Fixes,@"data\compiled\strings.p00","strings",
-                "5DCED18B23B0DA165B7D96C6280F5FF85DBE497B6872AEF8E81BBE723ADEAA9C")
-                { PreviousArchives=new[]{"EAFBB8AEA722CD6CCAAD440A55EBE3E259E175371987348D2B0CACD2328DC71E"} },
+                "1822D6B19198D8DBE79524825A4BF74DBF0DF0BB6C088D8A03D944393B60D1A7")
+                { PreviousArchives=new[]{
+                    "5DCED18B23B0DA165B7D96C6280F5FF85DBE497B6872AEF8E81BBE723ADEAA9C",
+                    "EAFBB8AEA722CD6CCAAD440A55EBE3E259E175371987348D2B0CACD2328DC71E"} },
             new Part(Counter,@"system\scripts\Risen2-Erfolgsfortschritt.asi","counter.asi","@ASI_HASH@",
                 "419D4DDEFA1ABF51A84AADD602E40FC454C29DA5A017D7B8B0A5701655582CBA",Counter401,Counter402,Counter403),
             new Part(Counter,@"system\version.ini","version.ini","@INI_HASH@"),
@@ -218,7 +220,7 @@ namespace CommunityPatch
             using(var input=Assembly.GetExecutingAssembly().GetManifestResourceStream(part.Source))
             using(var ms=new MemoryStream())
             {
-                if(input==null) throw new InvalidDataException("Im Setup fehlt "+part.Source);
+                if(input==null) throw new InvalidDataException("Im Setup fehlt eine Datei.\n"+part.Source);
                 input.CopyTo(ms);return ms.ToArray();
             }
         }
@@ -235,7 +237,7 @@ namespace CommunityPatch
             try {
                 if(existing==null) File.Move(staging,path);
                 else {
-                    if(HashFile(path)!=existing) throw new IOException("Datei wurde zwischenzeitlich geändert. "+path);
+                    if(HashFile(path)!=existing) throw new IOException("Datei wurde zwischenzeitlich geändert.\n"+path);
                     File.Replace(staging,path,null);
                 }
             }
@@ -322,7 +324,7 @@ namespace CommunityPatch
             var active=Files.Where(f=>(f.Group&selected)!=0).ToArray();
             var todo=new List<Part>();
             var prior=new Dictionary<Part,string>();
-            bool archives030=false, archives040=false, oldCounter=false, counter401=false, counter402=false, counter403=false;
+            bool archives030=false, olderArchives=false, oldCounter=false, counter401=false, counter402=false, counter403=false;
             foreach(Part item in active)
             {
                 string path=CheckedPath(root,item.Name);
@@ -333,7 +335,7 @@ namespace CommunityPatch
                 if(Directory.Exists(path) || (present && !previous && !alternate && old!=item.Legacy && !item.Hashes.Contains(old)))
                     throw new IOException("Fremde oder veränderte Datei bleibt erhalten.\n"+item.Name);
                 prior.Add(item,old);
-                if(previous) archives040=true;
+                if(previous) olderArchives=true;
                 if(item.Source=="counter.asi" && old==Counter401 && old!=item.Target(options)) counter401=true;
                 if(item.Source=="counter.asi" && old==Counter402 && old!=item.Target(options)) counter402=true;
                 if(item.Source=="counter.asi" && old==Counter403 && old!=item.Target(options)) counter403=true;
@@ -351,7 +353,7 @@ namespace CommunityPatch
                     report.Required=active.Length;
                     report.Present=prior.Values.Count(v=>v!=null);
                     report.Pending=todo.Count;
-                    report.Older=archives030 || archives040 || oldCounter || counter401 || counter402 || counter403;
+                    report.Older=archives030 || olderArchives || oldCounter || counter401 || counter402 || counter403;
                     report.Different=todo.Any(p=>prior[p]!=null);
                     return null;
                 }
@@ -363,11 +365,11 @@ namespace CommunityPatch
                     return "Community-Patch 0.4.1 erkannt. Für die automatische Pistolenreparatur mit „Einrichten“ auf "+Release+" aktualisieren. Die Zähler bleiben erhalten.";
                 // 0.3.0 and 0.4.0 share the same ASI. Only the archives
                 // distinguish them when both components have been checked.
-                if(archives030 || archives040 || oldCounter)
+                if(archives030 || olderArchives || oldCounter)
                 {
                     string version=archives030 ? "Community-Patch 0.3.0" :
-                        archives040 && oldCounter ? "Community-Patch 0.4.0" :
-                        archives040 ? "Ältere Spielkorrekturen" : "Älterer Erfolgszähler";
+                        olderArchives && oldCounter ? "Community-Patch 0.4.0" :
+                        olderArchives ? "Ältere Spielkorrekturen" : "Älterer Erfolgszähler";
                     return version+" erkannt. Mit „Einrichten“ auf "+Release+" aktualisieren. Die Zähler bleiben erhalten.";
                 }
                 if(todo.Any(p=>prior[p]!=null)) return "Die Auswahl weicht von den installierten Spieloptionen ab. Mit „Einrichten“ übernehmen.";
@@ -382,13 +384,13 @@ namespace CommunityPatch
                 if(prior[item]!=null)
                 {
                     byte[] old=File.ReadAllBytes(CheckedPath(root,item.Name));
-                    if(HashBytes(old)!=prior[item]) throw new IOException("Datei wurde zwischenzeitlich geändert. "+item.Name);
+                    if(HashBytes(old)!=prior[item]) throw new IOException("Datei wurde zwischenzeitlich geändert.\n"+item.Name);
                     backups.Add(item,old);
                 }
                 if(!remove)
                 {
                     byte[] contents=Prepare(item,root,options);
-                    if(HashBytes(contents)!=item.Target(options)) throw new InvalidDataException("Prüfsumme stimmt nicht. "+item.Name);
+                    if(HashBytes(contents)!=item.Target(options)) throw new InvalidDataException("Prüfsumme stimmt nicht.\n"+item.Name);
                     data.Add(item,contents);
                 }
             }
@@ -401,12 +403,12 @@ namespace CommunityPatch
                     string path=CheckedPath(root,item.Name);
                     if(remove)
                     {
-                        if(HashFile(path)!=prior[item]) throw new IOException("Datei wurde zwischenzeitlich geändert. "+item.Name);
+                        if(HashFile(path)!=prior[item]) throw new IOException("Datei wurde zwischenzeitlich geändert.\n"+item.Name);
                         File.Delete(path);
                     }
                     else WriteFile(path,data[item],prior[item]);
                     done.Push(item);
-                    if(!remove && HashFile(path)!=item.Target(options)) throw new IOException("Kopierfehler bei "+item.Name);
+                    if(!remove && HashFile(path)!=item.Target(options)) throw new IOException("Kopierfehler.\n"+item.Name);
                 }
             }
             catch(Exception original)

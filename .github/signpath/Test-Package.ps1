@@ -38,6 +38,7 @@ $assets = @{
     'version.dll' = "$src\vendor\UAL-10.1.4.bin"
     'license.txt' = "$root\Ultimate-ASI-Loader-LICENSE.txt"
     'patcher.xaml' = "$src\setup\Patcher.xaml"
+    'languages.tsv' = "$src\setup\Languages.tsv"
     'coast.png' = "$src\build\Kuestenlinie.png"
     'changes.txt' = "$root\Spielkorrekturen.txt"
 }
@@ -51,7 +52,7 @@ foreach ($name in $assets.Keys) {
     if ($hash -ne (Get-FileHash -LiteralPath $assets[$name]).Hash) { throw "Ressource geaendert: $name" }
 }
 $expected = @{}
-foreach ($rel in @('LICENSE','Ultimate-ASI-Loader-LICENSE.txt','Liesmich.txt','Spielkorrekturen.txt')) {
+foreach ($rel in @('LICENSE','Ultimate-ASI-Loader-LICENSE.txt','INSTALL.txt','Liesmich.txt','Spielkorrekturen.txt')) {
     $expected.Add($rel, (Join-Path $root $rel))
 }
 $expected.Add($setup, $exe)
@@ -79,13 +80,13 @@ $setupHash = (Get-FileHash -LiteralPath $exe).Hash
 $moduleHash = (Get-FileHash -LiteralPath $assets['counter.asi']).Hash
 # A compiler change must not silently turn existing 0.5.0 installations
 # into conflicts. Allow unsigned test builds to qualify a new toolchain.
-if ($ForSigning -and $version -eq '0.5.0.2' -and $moduleHash -notin @(
+if ($ForSigning -and $moduleHash -notin @(
     '1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8',
     '432D2F990E6EA7C7F9EE0E0A3946E0963041FE437E1F1FEAD3C9E7BD161A50BB'
 )) { throw 'Neues Spielmodul. Vor der Signatur die Kompatibilitaet mit beiden Betas pruefen.' }
 $summary = @(
     "### Setup $version (unsignierter Build)"
-    "Alle $count Dateien im ZIP, beide Lizenzen und die sieben eingebetteten Dateien wurden mit Build und Quellcode abgeglichen."
+    "Alle $count Dateien im ZIP, beide Lizenzen und die $($assets.Count) eingebetteten Dateien wurden mit Build und Quellcode abgeglichen."
     ''
     '| Datei | SHA-256 |'
     '| --- | --- |'

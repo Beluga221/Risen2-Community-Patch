@@ -170,9 +170,15 @@ Bei einer Fehlermeldung helfen der Name der Quest, die Insel, deine Einstellunge
 
 [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose) · [Prüfbericht](https://github.com/Beluga221/Risen2-Community-Patch/blob/main/docs/Pruefbericht.md)
 
+## Sprachen im Entwicklungsstand 0.5.1
+
+Das Setup im [Quellcode](Quellcode/README.md#sprachen) erkennt die acht Textsprachen der [Steam-Version](https://store.steampowered.com/app/40390/Risen_2_Dark_Waters/). Oben rechts kannst du zwischen Deutsch, Englisch, Französisch, Italienisch, Spanisch (Spanien), Russisch, Polnisch und Tschechisch wechseln. Die Auswahl gilt nur für das Setup. Die Liste der Korrekturen und die Suche wechseln mit. Eine [Kurzanleitung in allen acht Sprachen](INSTALL.txt) liegt bei.
+
+Die Spielkorrekturen nutzen in jeder Sprache dieselben Dateien. Der Entwicklungsstand berichtigt die Beschreibung von Akandos Diamant zusätzlich auf Italienisch, Spanisch, Polnisch und Tschechisch. Die russische Beschreibung bleibt erhalten. Der oben verlinkte öffentliche Download enthält weiterhin Setup 0.5.0.1.
+
 ## Quellcode und Mitwirkende
 
-[Build und Tests](Quellcode/README.md) · [Spielmodul](Quellcode/native) · [Setup](Quellcode/setup)
+[Build und Tests](Quellcode/README.md) · [Sprachtest 0.5.1](docs/Sprachen.md) · [Spielmodul](Quellcode/native) · [Setup](Quellcode/setup)
 
 Der eigene Programmcode des Community-Patches steht unter der [MIT-Lizenz](LICENSE). Die Lizenz umfasst keine Spieldateien, Marken oder fremden Komponenten.
 

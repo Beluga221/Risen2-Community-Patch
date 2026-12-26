@@ -12,7 +12,7 @@ namespace CommunityPatch
         public static byte[] Ascii(string text) { return Encoding.ASCII.GetBytes(text); }
         public static int Int(byte[] b,int at) { return BitConverter.ToInt32(b,at); }
         public static int Short(byte[] b,int at) { return BitConverter.ToUInt16(b,at); }
-        public static void Check(bool ok,string name) { if (!ok) throw new InvalidDataException("Unerwartete Spieldaten in "+name); }
+        public static void Check(bool ok,string name) { if (!ok) throw new InvalidDataException("Unerwartete Spieldaten.\n"+name); }
         public static byte[] Hex(string text)
         {
             var bytes=new byte[text.Length/2];
@@ -106,7 +106,7 @@ namespace CommunityPatch
                     return result.ToArray();
                 }
             }
-            throw new InvalidDataException("Spielinhalt fehlt. "+name);
+            throw new InvalidDataException("Spielinhalt fehlt.\n"+name);
         }
         // Uncompressed entries keep output reproducible across .NET / Windows versions.
         sealed class Node

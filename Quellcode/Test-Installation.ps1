@@ -13,14 +13,18 @@ if(!$Setup) {
         $Setup=Join-Path $PSScriptRoot '..\Risen2-Community-Patch-Setup.exe'
     }
 }
-[void][System.Reflection.Assembly]::LoadFrom((Resolve-Path -LiteralPath $Setup).Path)
+# Resolve the exact installer under test even if another setup with the
+# same type names has already been loaded in this PowerShell session.
+$assembly=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $Setup).Path))
+$testedEngine=$assembly.GetType('CommunityPatch.Engine',$true)
+Write-Output ("Setup "+$assembly.GetName().Version)
 $testRoot=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot ('build\Probe-'+[guid]::NewGuid().ToString('N')))
 $root=$testRoot.FullName
 $base=@('system\Risen2.exe','data\common\templates.pak','data\common\templates.p00','data\common\projects.pak','data\common\projects.p00','data\compiled\strings.pak','data\compiled\library.pak','data\compiled\library.p00')
 $extras=@('data\common\templates.p01','data\common\projects.p01','data\compiled\library.p01','data\compiled\strings.p00','system\version.dll','system\version.ini','system\scripts\Risen2-Erfolgsfortschritt.asi')
 $trial=Join-Path $root 'trial'
 $generated=@('library.p01','library.opt1','library.opt2','library.opt3','templates.p01','templates.trees','projects.p01','projects.trees','strings.p00')
-function Invoke-CommunityCheck([string] $mode,[int] $parts=3) { [CommunityPatch.Engine]::Run($root,$mode,$parts) }
+function Invoke-CommunityCheck([string] $mode,[int] $parts=3) { $testedEngine::Run($root,$mode,$parts) }
 function Assert-CommunityTest([bool] $ok,[string] $name) { if (!$ok){throw $name}; Write-Output "OK $name" }
 function Confirm-CommunityConflict([string] $mode,[string] $message) {
     $caught=$false
@@ -34,7 +38,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $Spielordner $rel) -Destination $dst
     }
     Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 Dateien*') 'Neue Installation'
-    Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) 'Kein FPS-Limit ohne Installation'
+    Assert-CommunityTest (!$testedEngine::HasLimiter($root)) 'Kein FPS-Limit ohne Installation'
     $conflict=Join-Path $root 'data\compiled\library.p02'
     Set-Content -LiteralPath $conflict -Value 'andere mod'
     Confirm-CommunityConflict Installieren 'Zus*Spielarchiv*'
@@ -51,7 +55,7 @@ try {
     Remove-Item -LiteralPath $conflict
     Invoke-CommunityCheck Installieren 1
     Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*4 Dateien*') 'Upgrade vom eingebauten Zaehler'
-    Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) '60-FPS-Limit mit Zaehler ohne Spielarchive verfuegbar'
+    Assert-CommunityTest ($testedEngine::HasLimiter($root)) '60-FPS-Limit mit Zaehler ohne Spielarchive verfuegbar'
     foreach($previousSetup in $Vorversion) {
         $null=Invoke-CommunityCheck Entfernen
         $old=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $previousSetup).Path))
@@ -59,22 +63,26 @@ try {
         if ($version -notin '0.3.0','0.4.0','0.4.1','0.4.2','0.4.3','0.5.0') {throw 'Unbekannte Vorversion.'}
         $engine=$old.GetType('CommunityPatch.Engine')
         if ($version -eq '0.5.0') {
-            # A different toolchain can produce a different module from the
-            # same release. A verified installation must not be rewritten.
+            # Only strings.p00 needs updating. Preserve the verified module
+            # from either toolchain, the loader and all optional settings.
             $v=$old.GetName().Version.ToString()
             $null=$engine.GetMethod('RunWithOptions').Invoke($null,[object[]]@([string]$root,'Installieren',[int]3,[int]7))
             $before=@{}
             foreach ($rel in $extras) { $before[$rel]=(Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash }
-            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*') "$v wird vollstaendig erkannt"
-            Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) "FPS-Limit mit $v erkannt"
-            Assert-CommunityTest ((Invoke-CommunityCheck Installieren) -like '*schon*') "$v bleibt installiert"
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*Spielkorrekturen erkannt*0.5.1*') "Sprachupdate fuer $v erkannt"
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*3 von 3*') "Zaehler aus $v bleibt kompatibel"
+            Assert-CommunityTest ($testedEngine::HasLimiter($root)) "FPS-Limit mit $v erkannt"
+            $null=Invoke-CommunityCheck Installieren
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*0.5.1*') "Sprachupdate von $v"
+            Assert-CommunityTest (($testedEngine::GetOptions($root) -eq 7) -and ((Invoke-CommunityCheck Installieren) -like '*schon*')) "Optionen von $v bleiben erhalten"
             foreach ($rel in $extras) {
-                if ($before[$rel] -ne (Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash) { throw "Unerwartete Aenderung: $rel" }
+                $changed=$before[$rel] -ne (Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash
+                if ($changed -ne ($rel -eq $extras[3])) { throw "Unerwartetes Update: $rel" }
             }
             $moduleFile=Join-Path $root $extras[6]
             $intact=[IO.File]::ReadAllBytes($moduleFile)
             [IO.File]::AppendAllText($moduleFile,'test')
-            Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) "Manipuliertes Modul von $v abgewiesen"
+            Assert-CommunityTest (!$testedEngine::HasLimiter($root)) "Manipuliertes Modul von $v abgewiesen"
             Confirm-CommunityConflict Installieren 'Fremde*'
             Confirm-CommunityConflict Entfernen 'Fremde*'
             [IO.File]::WriteAllBytes($moduleFile,$intact)
@@ -94,11 +102,11 @@ try {
                 $variants=if($version -eq '0.4.3'){0..7}else{0..2}
                 foreach($choice in $variants) {
                     $null=$engine.GetMethod('RunWithOptions').Invoke($null,[object[]]@([string]$root,'Installieren',[int]2,[int]$choice))
-                    Assert-CommunityTest ([CommunityPatch.Engine]::GetOptions($root) -eq $choice) "Alte Bibliothek $choice erkannt"
-                    Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 2) -like '*erkannt*0.5.0*') "Update der Spielkorrekturen $choice erkannt"
+                    Assert-CommunityTest ($testedEngine::GetOptions($root) -eq $choice) "Alte Bibliothek $choice erkannt"
+                    Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 2) -like '*erkannt*0.5.1*') "Update der Spielkorrekturen $choice erkannt"
                     if($version -eq '0.4.3') {
                         $null=Invoke-CommunityCheck Installieren 2
-                        Assert-CommunityTest (([CommunityPatch.Engine]::GetOptions($root) -eq $choice) -and ((Invoke-CommunityCheck Pruefen 2) -like '*4 von 4*0.5.0*')) "0.4.3 auf 0.5.0 mit Spieloptionen $choice"
+                        Assert-CommunityTest (($testedEngine::GetOptions($root) -eq $choice) -and ((Invoke-CommunityCheck Pruefen 2) -like '*4 von 4*0.5.1*')) "0.4.3 auf 0.5.1 mit Spieloptionen $choice"
                         $null=Invoke-CommunityCheck Entfernen 2
                     }
                 }
@@ -110,21 +118,21 @@ try {
             $null=$engine.GetMethod('RunWithOptions').Invoke($null,[object[]]@([string]$root,'Installieren',[int]3,[int]7))
             $flags=7
         }
-        Assert-CommunityTest ([CommunityPatch.Engine]::GetOptions($root) -eq $flags) "Optionen von $version vor dem Update erkannt"
-        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like "*$version erkannt*0.5.0*") "Update von $version erkannt"
+        Assert-CommunityTest ($testedEngine::GetOptions($root) -eq $flags) "Optionen von $version vor dem Update erkannt"
+        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like "*$version erkannt*0.5.1*") "Update von $version erkannt"
         if($version -eq '0.4.3') {
-            Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) '60-FPS-Limit mit 0.4.3 verfuegbar'
-            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.3 erkannt*0.5.0*Beute*') 'Update-Hinweis zur Originalbeute'
+            Assert-CommunityTest ($testedEngine::HasLimiter($root)) '60-FPS-Limit mit 0.4.3 verfuegbar'
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.3 erkannt*0.5.1*Beute*') 'Update-Hinweis zur Originalbeute'
         } elseif($version -eq '0.4.2') {
-            Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) '60-FPS-Limit bereits mit 0.4.2 verfuegbar'
-            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.2 erkannt*Affentrainer*0.5.0*') 'Update-Hinweis zur Affentrainer-Korrektur'
+            Assert-CommunityTest ($testedEngine::HasLimiter($root)) '60-FPS-Limit bereits mit 0.4.2 verfuegbar'
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.2 erkannt*Affentrainer*0.5.1*') 'Update-Hinweis zur Affentrainer-Korrektur'
         } elseif($version -eq '0.4.1') {
-            Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) '60-FPS-Limit bereits mit 0.4.1 verfuegbar'
-            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.1 erkannt*Pistolenreparatur*0.5.0*') 'Update-Hinweis zur Pistolenreparatur'
+            Assert-CommunityTest ($testedEngine::HasLimiter($root)) '60-FPS-Limit bereits mit 0.4.1 verfuegbar'
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*0.4.1 erkannt*Pistolenreparatur*0.5.1*') 'Update-Hinweis zur Pistolenreparatur'
         } else {
-            Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) "Kein 60-FPS-Limit mit altem Zaehler $version"
+            Assert-CommunityTest (!$testedEngine::HasLimiter($root)) "Kein 60-FPS-Limit mit altem Zaehler $version"
         }
-        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*erkannt*0.5.0*') 'Update auch bei Auswahl des Zaehlers allein'
+        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*erkannt*0.5.1*') 'Update auch bei Auswahl des Zaehlers allein'
         $previous=@{}
         foreach($file in $extras) {
             $p=Join-Path $root $file
@@ -132,7 +140,7 @@ try {
         }
         $hold=[IO.File]::Open((Join-Path $root $lockedFile),[IO.FileMode]::Open,[IO.FileAccess]::Read,[IO.FileShare]::Read)
         $locked=$false
-        try { $null=[CommunityPatch.Engine]::RunWithOptions($root,'Installieren',3,0) }
+        try { $null=$testedEngine::RunWithOptions($root,'Installieren',3,0) }
         catch [System.IO.IOException] { $locked=$true }
         finally { $hold.Dispose() }
         Assert-CommunityTest $locked "Sperre von $lockedFile loest Abbruch aus"
@@ -144,21 +152,21 @@ try {
         }
         Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like "*$version erkannt*") "Rollback auf alle Dateien von $version"
         $null=Invoke-CommunityCheck Installieren
-        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*0.5.0*') "Update von $version auf 0.5.0"
+        Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*0.5.1*') "Update von $version auf 0.5.1"
         Assert-CommunityTest ((Get-FileHash -LiteralPath (Join-Path $root $extras[6])).Hash -ne $previous[$extras[6]]) "Spielmodul aus $version ersetzt"
         Assert-CommunityTest ((Get-FileHash -LiteralPath (Join-Path $root $extras[2])).Hash -ne $previous[$extras[2]]) "Dialogarchiv aus $version ersetzt"
-        Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) "60-FPS-Limit nach Update von $version verfuegbar"
-        Assert-CommunityTest ([CommunityPatch.Engine]::GetOptions($root) -eq $flags) "Spieloptionen aus $version erhalten"
+        Assert-CommunityTest ($testedEngine::HasLimiter($root)) "60-FPS-Limit nach Update von $version verfuegbar"
+        Assert-CommunityTest ($testedEngine::GetOptions($root) -eq $flags) "Spieloptionen aus $version erhalten"
         if($version -in '0.4.0','0.4.1','0.4.2','0.4.3') {
             $kept=((Get-FileHash -LiteralPath (Join-Path $root $extras[3])).Hash -eq $previous[$extras[3]])
-            Assert-CommunityTest ($kept -eq ($version -in '0.4.2','0.4.3')) "Textarchiv aus $version korrekt behandelt"
+            Assert-CommunityTest (!$kept) "Textarchiv aus $version aktualisiert"
             Assert-CommunityTest ((Get-FileHash -LiteralPath (Join-Path $root $extras[1])).Hash -ne $previous[$extras[1]]) "Weltarchiv aus $version ersetzt"
             foreach($file in $extras[0,4,5]) {
                 if((Get-FileHash -LiteralPath (Join-Path $root $file)).Hash -ne $previous[$file]) {throw "Update: $file"}
             }
-            $null=[CommunityPatch.Engine]::RunWithOptions($root,'Installieren',2,0)
+            $null=$testedEngine::RunWithOptions($root,'Installieren',2,0)
         } else {
-            Assert-CommunityTest ((Get-FileHash -LiteralPath (Join-Path $root $extras[3])).Hash -eq $previous[$extras[3]]) 'Textarchiv entspricht 0.3.0'
+            Assert-CommunityTest ((Get-FileHash -LiteralPath (Join-Path $root $extras[3])).Hash -ne $previous[$extras[3]]) 'Textarchiv aus 0.3.0 aktualisiert'
         }
     }
     Invoke-CommunityCheck Installieren
@@ -171,8 +179,8 @@ try {
         }
     }
     foreach($flags in @(1,2,3,4,5,6,7,0)) {
-        $null=[CommunityPatch.Engine]::RunWithOptions($root,'Installieren',2,$flags)
-        Assert-CommunityTest (([CommunityPatch.Engine]::GetOptions($root) -eq $flags) -and ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*')) "Spieloptionen $flags"
+        $null=$testedEngine::RunWithOptions($root,'Installieren',2,$flags)
+        Assert-CommunityTest (($testedEngine::GetOptions($root) -eq $flags) -and ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*')) "Spieloptionen $flags"
         if($Python -and $flags -in 1,2,3) {
             Copy-Item -LiteralPath (Join-Path $root 'data\compiled\library.p01') -Destination (Join-Path $trial "library.opt$flags")
         }
@@ -190,7 +198,7 @@ try {
     }
     $altered=Join-Path $root 'system\version.ini'
     Add-Content -LiteralPath $altered -Value 'test'
-    Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) 'Kein FPS-Limit mit veraenderter Loader-Konfiguration'
+    Assert-CommunityTest (!$testedEngine::HasLimiter($root)) 'Kein FPS-Limit mit veraenderter Loader-Konfiguration'
     Confirm-CommunityConflict Entfernen 'Fremde*'
     Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'native\version.ini') -Destination $altered -Force
     Remove-Item -LiteralPath (Join-Path $root 'data\compiled\library.p01')
@@ -200,7 +208,7 @@ try {
     Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 1) -like '*3 von 3*') 'Zaehler erhalten'
     Invoke-CommunityCheck Installieren 2
     Invoke-CommunityCheck Entfernen 1
-    Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) 'Nach Entfernen des Zaehlers ist das FPS-Limit nicht verfuegbar'
+    Assert-CommunityTest (!$testedEngine::HasLimiter($root)) 'Nach Entfernen des Zaehlers ist das FPS-Limit nicht verfuegbar'
     Assert-CommunityTest ((Invoke-CommunityCheck Pruefen 2) -like '*4 von 4*') 'Korrekturen erhalten'
     Invoke-CommunityCheck Entfernen
     Assert-CommunityTest (@(Get-ChildItem -LiteralPath $root -File -Recurse).Count -eq $base.Count) 'Vollstaendig entfernt'
@@ -214,7 +222,7 @@ try {
             "/reference:$fx\WPF\WindowsBase.dll","/reference:$fx\System.Xaml.dll")
         $program=Join-Path $root 'PatcherTests.exe'
         try {
-            & "$fx\csc.exe" /nologo /target:exe /codepage:65001 /warnaserror+ @wpf "/out:$program" (Join-Path $PSScriptRoot 'tests\PatcherTests.cs')
+            & "$fx\csc.exe" /nologo /target:exe /codepage:65001 /warnaserror+ @wpf "/out:$program" (Join-Path $PSScriptRoot 'tests\PatcherTests.cs') (Join-Path $PSScriptRoot 'tests\LanguageTests.cs')
             if($LASTEXITCODE){throw 'Fenstertest konnte nicht gebaut werden'}
             & $program (Resolve-Path -LiteralPath $Setup).Path $root
             if($LASTEXITCODE){throw 'Fenstertest fehlgeschlagen'}

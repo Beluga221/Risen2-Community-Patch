@@ -31,6 +31,17 @@ internal static class PreferenceTests
         Check(Load(config).SelectSingleNode("//Window/@Right").Value=="1280","First launch in window");
         prefs.Apply(0,0,0,0);
         Check(Directory.GetFiles(dir).Length==0,"Undo first launch");
+        foreach(string language in new[]{"German","English","French","Italian","Spanish","Russian","Polish","Czech"})
+        {
+            string voice=language=="German"?"Polish":"German";
+            string node="<Language SubtitleLanguage=\""+language+"\" VoiceLanguage=\""+voice+"\" ForceSubtitles=\"true\" />";
+            File.WriteAllText(config,"<options><Engine/><Game>"+node+"</Game></options>",Encoding.Unicode);
+            var original=File.ReadAllBytes(config);
+            prefs.Apply(Preferences.Window|Preferences.Cache|Preferences.Limit60,60,1920,1080);
+            Check(Load(config).SelectSingleNode("/options/Game/Language").OuterXml==node,"Language preserved "+language);
+            prefs.Apply(0,0,0,0);
+            Check(File.ReadAllBytes(config).SequenceEqual(original) && !File.Exists(backup),"Language restored "+language);
+        }
         File.WriteAllBytes(config,raw);
         for(int i=1;i<=11;i++)
         {

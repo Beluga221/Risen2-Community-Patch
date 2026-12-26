@@ -34,7 +34,7 @@ try {
         "/reference:$fx\WPF\WindowsBase.dll","/reference:$fx\System.Xaml.dll")
     # Keep local experiments out of the compiler inputs and the release.
     $setupFiles=@('Archives','Dialogue','Engine','Equipment','Extension','Foliage','Items',
-                  'GameFolderPicker','OptionsForm','PatchNotes','Preferences','Recovery','Rules','Setup','World') |
+                  'GameFolderPicker','Localization','OptionsForm','PatchNotes','Preferences','Recovery','Rules','Setup','World') |
         ForEach-Object { 'setup\'+$_+'.cs' }
     & $csc /nologo /target:exe /codepage:65001 /warnaserror+ /out:build\PreferenceTests.exe /main:PreferenceTests @wpf tests\PreferenceTests.cs @setupFiles
     if ($LASTEXITCODE) {throw 'Testbuild der Einstellungen fehlgeschlagen'}
@@ -51,13 +51,14 @@ try {
         $setupVersion=$manifest.assembly.assemblyIdentity.version
         if ($setupVersion -notmatch '^\d+\.\d+\.\d+\.\d+$') {throw 'Ungueltige Setup-Version.'}
         $dist=Join-Path $PWD "Risen2-Community-Patch-$setupVersion"
-        $surface=@('setup\Harbour.cs','setup\Patcher.xaml','setup\Setup.manifest')
+        $surface=@('setup\Harbour.cs','setup\Patcher.xaml','setup\Setup.manifest','setup\Languages.tsv')
         & $csc /nologo /warnaserror+ /optimize+ /codepage:65001 /target:exe /out:build\Harbour.exe setup\Harbour.cs
         if ($LASTEXITCODE) {throw 'Grafikwerkzeug konnte nicht gebaut werden'}
         & .\build\Harbour.exe build\Kuestenlinie.png build\Segler.ico
         if ($LASTEXITCODE) {throw 'Grafiken konnten nicht erstellt werden'}
         $resources=@('/win32manifest:setup\Setup.manifest','/win32icon:build\Segler.ico',
-            '/resource:build\Kuestenlinie.png,coast.png','/resource:setup\Patcher.xaml,patcher.xaml')
+            '/resource:build\Kuestenlinie.png,coast.png','/resource:setup\Patcher.xaml,patcher.xaml',
+            '/resource:setup\Languages.tsv,languages.tsv')
         $changes=Join-Path $PSScriptRoot 'Spielkorrekturen.txt'
         if(!(Test-Path -LiteralPath $changes)){$changes=Join-Path $PSScriptRoot '..\Spielkorrekturen.txt'}
         $resources+="/resource:$changes,changes.txt"
@@ -84,6 +85,12 @@ try {
         if ([Diagnostics.FileVersionInfo]::GetVersionInfo($installer).FileVersion -ne $setupVersion) {
             throw 'Die Versionen von Setup.cs und Setup.manifest stimmen nicht ueberein.'
         }
+        # Exercise the actual packaged setup with synthetic language files.
+        # This test also runs on GitHub without Steam or any game assets.
+        & $csc /nologo /target:exe /codepage:65001 /warnaserror+ @wpf /out:build\PatcherTests.exe tests\PatcherTests.cs tests\LanguageTests.cs
+        if ($LASTEXITCODE) {throw 'Sprachtests konnten nicht gebaut werden'}
+        & .\build\PatcherTests.exe $installer --languages
+        if ($LASTEXITCODE) {throw 'Sprachtests fehlgeschlagen'}
         $src=Join-Path $dist 'Quellcode'
         New-Item -ItemType Directory -Force -Path "$src\native","$src\setup","$src\vendor","$src\tests" | Out-Null
         Copy-Item -LiteralPath $loader -Destination "$src\vendor\UAL-10.1.4.bin" -Force
@@ -95,9 +102,9 @@ try {
         Copy-Item -LiteralPath $native -Destination "$src\native" -Force
         Copy-Item -LiteralPath $setupFiles -Destination "$src\setup" -Force
         Copy-Item -LiteralPath $surface -Destination "$src\setup" -Force
-        Copy-Item -LiteralPath 'tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\verify.py' -Destination "$src\tests" -Force
+        Copy-Item -LiteralPath 'tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\LanguageTests.cs','tests\verify.py' -Destination "$src\tests" -Force
         # Keep the player instructions next to the setup and the build notes in the source folder.
-        $docs=@('Liesmich.txt','Spielkorrekturen.txt')
+        $docs=@('INSTALL.txt','Liesmich.txt','Spielkorrekturen.txt')
         foreach($file in $docs) {
             $from=Join-Path $PSScriptRoot $file
             if(!(Test-Path -LiteralPath $from)){$from=Join-Path $PSScriptRoot "..\$file"}
@@ -106,7 +113,7 @@ try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $src -Force
         # Explicit inputs only. Never include a developer's test archives,
         # local builds or unrelated files left in a previous output folder.
-        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\verify.py')+$native+@('README.md')
+        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\LanguageTests.cs','tests\verify.py')+$native+@('README.md')
         $code+=$setupFiles+$surface
         $inputs=@($name,'LICENSE','Ultimate-ASI-Loader-LICENSE.txt')+$docs+@($code | ForEach-Object {'Quellcode\'+$_})
         Add-Type -AssemblyName System.IO.Compression

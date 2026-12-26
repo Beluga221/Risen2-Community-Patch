@@ -43,7 +43,7 @@ namespace CommunityPatch
         [DllImport("shell32.dll",CharSet=CharSet.Unicode,ExactSpelling=true,PreserveSig=false)]
         static extern void SHCreateItemFromParsingName(string path,IntPtr binding,ref Guid iid,out IShellItem item);
 
-        internal static string Select(IntPtr owner,string current)
+        internal static string Select(IntPtr owner,string current,string title,string choose)
         {
             var dialog=(IFileOpenDialog)new OpenDialog();
             IShellItem initial=null,selected=null;
@@ -52,8 +52,8 @@ namespace CommunityPatch
                 uint flags;
                 dialog.GetOptions(out flags);
                 dialog.SetOptions(flags|PickFolders|FileSystem|Exists|NoHistory);
-                dialog.SetTitle("Spielordner von Risen 2 wählen");
-                dialog.SetOkButtonLabel("Spielordner auswählen");
+                dialog.SetTitle(title);
+                dialog.SetOkButtonLabel(choose);
                 if(!String.IsNullOrEmpty(current) && Directory.Exists(current))
                 {
                     var id=typeof(IShellItem).GUID;

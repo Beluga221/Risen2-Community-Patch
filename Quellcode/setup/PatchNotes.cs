@@ -66,6 +66,17 @@ namespace CommunityPatch
             corrections=chapters.TakeWhile(c=>c!=steam).Sum(c=>c.Rows.Count(p=>p.Bullet));
             chapters.Remove(steam);
             chapters.Insert(0,steam);
+            // Count the original rows before translating. The German text
+            // doubles as a check against stale or missing translated notes.
+            foreach(var chapter in chapters)
+            {
+                chapter.Heading=Catalog.Note(language,chapter.Heading);
+                foreach(var line in chapter.Rows)
+                {
+                    line.Body=Catalog.Note(language,line.Body);
+                    if(line.Label!=null)line.Label=Catalog.Note(language,line.Label);
+                }
+            }
         }
         void SetupNotes()
         {
@@ -86,7 +97,7 @@ namespace CommunityPatch
             catch(Exception e)
             {
                 chapters.Clear();corrections=achievements=0;
-                Problem("Liste nicht verfügbar",e,true);
+                Problem(T("ListFailed"),e,true);
             }
         }
         bool Matches(string text)
@@ -98,6 +109,7 @@ namespace CommunityPatch
             search=query.Text.Trim();
             ShowPart("QueryHint",query.Text.Length==0);
             ShowPart("ClearQuery",query.Text.Length!=0);
+            int previousIndex=topics.SelectedIndex;
             var active=topics.SelectedItem as string;
             enumerating=true;
             try {
@@ -115,14 +127,15 @@ namespace CommunityPatch
                 if(hits.Count>0)
                 {
                     if(active!=null && topics.Items.Contains(active))topics.SelectedItem=active;
+                    else if(search.Length==0 && previousIndex>=0 && previousIndex<topics.Items.Count)topics.SelectedIndex=previousIndex;
                     else topics.SelectedIndex=0;
                     topics.ScrollIntoView(topics.SelectedItem);
                 }
             }
             finally {enumerating=false;}
             DisplayTopic();
-            Status(corrections+" Spielkorrekturen und "+achievements+" Steam-Erfolge",
-                "Einige Einträge verraten Teile der Handlung.","Info","Mark");
+            Status(F("Totals",corrections,achievements),
+                T("Spoilers"),"Info","Mark");
         }
         void Highlight(TextBlock output,string content)
         {
@@ -146,17 +159,17 @@ namespace CommunityPatch
             Text("TopicCount").Text="";
             if(index<0 || index>=hits.Count)
             {
-                Text("TopicLabel").Text="Keine Treffer";
-                list.Children.Add(new TextBlock {Text="Versuche einen kürzeren Suchbegriff, etwa „Patty“ oder „Gold“.",
+                Text("TopicLabel").Text=T("NoResults");
+                list.Children.Add(new TextBlock {Text=T("TryShorter"),
                     Margin=new Thickness(0,14,0,0),TextWrapping=TextWrapping.Wrap,Foreground=(Brush)view.Resources["Hint"]});
                 return;
             }
             var current=hits[index];
             Text("TopicLabel").Text=current.Heading;
             int n=current.Rows.Count(p=>p.Bullet);
-            if(search.Length>0)Text("TopicCount").Text=current.Rows.Count+" Treffer";
-            else if(index==0)Text("TopicCount").Text=achievements+" Erfolge";
-            else if(n>0)Text("TopicCount").Text=n==1?"1 Eintrag":n+" Einträge";
+            if(search.Length>0)Text("TopicCount").Text=F("Hits",current.Rows.Count);
+            else if(index==0)Text("TopicCount").Text=F("Achievements",achievements);
+            else if(n>0)Text("TopicCount").Text=n==1?T("Entry"):F("Entries",n);
             foreach(var p in current.Rows)
             {
                 var row=new DockPanel {Margin=new Thickness(0,12,0,2)};

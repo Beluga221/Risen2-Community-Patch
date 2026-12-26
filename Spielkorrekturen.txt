@@ -1,4 +1,4 @@
-﻿Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
+﻿Risen 2 – Dark Waters · Community-Patch 0.5.1 (Beta)
 ====================================================
 
 Spielkorrekturen und Steam-Erfolge
@@ -77,8 +77,8 @@ Waffen und Gegenstände
 - Der Piratendolch verwandelt sich beim Aufheben nicht mehr in den schwächeren Krummdolch.
 - Akandos weißer Diamant ist als Questgegenstand vor dem Verkauf geschützt. Nahele braucht
   ihn für das Schädelzepter.
-- Die Beschreibung des weißen Diamanten stellt auf Deutsch, Englisch und Französisch klar,
-  dass du den Stein von Akando gestohlen hast.
+- Die Beschreibung des weißen Diamanten schreibt den Diebstahl nicht mehr Akando zu.
+  Der russische Text war bereits korrekt.
 - Narrensaft hat ein eigenes Symbol, landet in der richtigen Inventarkategorie und lässt
   sich verkaufen.
 

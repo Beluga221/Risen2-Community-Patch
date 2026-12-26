@@ -30,6 +30,31 @@ namespace CommunityPatch
             return new Preferences(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Risen2\Config"));
         }
         string PathOf(string name) {return Engine.CheckedPath(dir,name);}
+        // Text and speech can use different languages. Neither file needs
+        // to be present for setup, and detection never writes to either.
+        static int Subtitle(string folder,string file,string root)
+        {
+            if(String.IsNullOrWhiteSpace(folder))return -1;
+            try
+            {
+                var data=Load(Engine.CheckedPath(folder,file));
+                if(data==null)return -1;
+                var attr=Read(data,root).SelectSingleNode("/"+root+"/Game/Language/@SubtitleLanguage");
+                return attr==null?-1:Catalog.Index(attr.Value);
+            }
+            catch(IOException) {}
+            catch(InvalidDataException) {}
+            catch(XmlException) {}
+            catch(UnauthorizedAccessException) {}
+            catch(System.Security.SecurityException) {}
+            return -1;
+        }
+        internal int TextLanguage(string folder)
+        {
+            int i=Subtitle(dir,Config,"options");
+            if(i<0)i=Subtitle(folder,@"data\ini\ConfigDefault.xml","global");
+            return i;
+        }
         static XmlDocument Read(byte[] data,string expected)
         {
             var doc=new XmlDocument{PreserveWhitespace=true,XmlResolver=null};
@@ -55,7 +80,7 @@ namespace CommunityPatch
         {
             if(!File.Exists(file)) return null;
             if(new FileInfo(file).Length>4000000)
-                throw new InvalidDataException("Unerwartete Größe der Einstellungsdatei. "+file);
+                throw new InvalidDataException("Unerwartete Größe der Einstellungsdatei.\n"+file);
             return File.ReadAllBytes(file);
         }
         static XmlDocument User(byte[] data)

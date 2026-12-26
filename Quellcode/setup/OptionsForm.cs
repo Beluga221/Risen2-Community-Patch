@@ -8,10 +8,10 @@ namespace CommunityPatch
 {
     internal sealed partial class Setup
     {
-        const string NeedLimiter="Installiere zuerst „Erfolgsfortschritt“ unter „Installation“.";
         CheckBox cache,window,rate,limit;
         int hz,savedFlags;
         bool limiterInstalled,preferencesLoaded;
+        Exception preferencesError;
         [DllImport("gdi32.dll")]
         static extern int GetDeviceCaps(IntPtr device,int index);
         static int DisplayRate()
@@ -35,9 +35,9 @@ namespace CommunityPatch
             Btn("CancelOptions").Click+=delegate {CancelGraphics();};
             Btn("SaveOptions").Click+=delegate {Save(PersonalFlags);};
             Btn("ResetButton").Click+=delegate {
-                Dialog("Einstellungen zurücksetzen?",
-                    "Das Setup stellt die gesicherten Werte für „Bild & Laden“ wieder her. Deine übrigen Spieleinstellungen bleiben erhalten.",
-                    "Zurücksetzen","Reset",delegate {Save(0);});
+                Dialog(T("ResetTitle"),
+                    T("ResetDetail"),
+                    T("Reset"),"Reset",delegate {Save(0);});
             };
         }
         int PersonalFlags
@@ -78,17 +78,17 @@ namespace CommunityPatch
             rate.IsEnabled=known || On(rate);
             limit.IsEnabled=limiterInstalled || On(limit);
             Text("RateHint").Text=known?
-                "Bei ruckelnden Schwenks die Bildrate an die Vollbildfrequenz oder den Desktop ("+hz+" Hz) anpassen.":
-                "Die Bildwiederholrate des Bildschirms konnte nicht ermittelt werden.";
+                F("Refresh",hz):
+                T("UnknownRate");
             Text("LimitHint").Text=limiterInstalled?
-                "Kann bei blockierten Türschwellen helfen. Ein niedrigeres Limit bleibt erhalten.":NeedLimiter;
+                T("LimitTip"):T("NeedLimiter");
             Btn("ResetButton").IsEnabled=savedFlags!=0;
             bool available=(!On(rate) || known) && (!On(limit) || limiterInstalled);
             Btn("SaveOptions").IsEnabled=PreferencesDirty && available;
-            if(!available)Status("Auswahl prüfen",On(limit)?"Installiere „Erfolgsfortschritt“ oder deaktiviere das Limit.":"Deaktiviere die Controller-Anpassung.","Accent","Alert");
-            else if(PreferencesDirty)Status("Auswahl geändert","Die Änderungen sind noch nicht gespeichert.","Accent","Mark");
-            else if(savedFlags!=0)Status("Einstellungen gespeichert","Gilt ab dem nächsten Spielstart.");
-            else Status("Keine Anpassungen aktiv","Wähle bei Bedarf eine Einstellung aus.","Info","Mark");
+            if(!available)Status(T("Review"),On(limit)?T("NeedComponent"):T("DisableRate"),"Accent","Alert");
+            else if(PreferencesDirty)Status(T("Dirty"),T("Unsaved"),"Accent","Mark");
+            else if(savedFlags!=0)Status(T("Saved"),T("NextLaunch"));
+            else Status(T("Inactive"),T("SelectOptional"),"Info","Mark");
         }
         void CancelGraphics()
         {
@@ -126,7 +126,7 @@ namespace CommunityPatch
             loading=true;SetBusy();
             Btn("SaveOptions").IsEnabled=Btn("ResetButton").IsEnabled=false;
             Find<StackPanel>("GraphicsPane").IsEnabled=false;
-            Status("Einstellungen werden gelesen …","Die gespeicherten Werte werden geprüft.","Info","Mark");
+            Status(T("ReadSettings"),T("CheckSettings"),"Info","Mark");
             try
             {
                 hz=DisplayRate();
@@ -137,13 +137,15 @@ namespace CommunityPatch
                 savedFlags=flags;
                 if(!keep)FillPreferences(flags);
                 preferencesLoaded=true;
+                preferencesError=null;
                 Find<StackPanel>("GraphicsPane").IsEnabled=true;
                 PersonalStatus();
             }
             catch(Exception e)
             {
                 preferencesLoaded=false;
-                Problem("Einstellungen nicht lesbar",e,true);
+                preferencesError=e;
+                Problem(T("BadSettings"),e,true);
             }
             finally {loading=false;SetBusy();}
         }
@@ -151,22 +153,22 @@ namespace CommunityPatch
         {
             if(!graphics || !preferencesLoaded || loading || writing || closed)return;
             writing=true;SetBusy();
-            Status("Einstellungen werden gespeichert …","Bitte warte einen Moment.","Info","Mark");
+            Status(T("Saving"),T("Wait"),"Info","Mark");
             string folder=path.Text;
             try
             {
                 var area=System.Windows.Forms.Screen.PrimaryScreen.WorkingArea;
                 await Task.Run(delegate {
                     if((flags&Preferences.Limit60)!=0 && !Engine.HasLimiter(folder))
-                        throw new InvalidOperationException(NeedLimiter+"\nDu kannst das 60-FPS-Limit auch abwählen.");
+                        throw new InvalidOperationException(T("NeedLimiter")+"\n"+T("DisableLimit"));
                     prefs.Apply(flags,hz,area.Width,area.Height);
                 });
                 savedFlags=flags;
                 FillPreferences(flags);
                 PersonalStatus();
-                if(flags==0)Status("Einstellungen zurückgesetzt","Die gesicherten Werte wurden wiederhergestellt.");
+                if(flags==0)Status(T("ResetDone"),T("ResetInfo"));
             }
-            catch(Exception e){Problem("Speichern fehlgeschlagen",e,true);}
+            catch(Exception e){Problem(T("SaveFailed"),e,true);}
             finally {writing=false;SetBusy();}
         }
     }

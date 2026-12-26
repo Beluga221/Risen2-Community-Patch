@@ -1,0 +1,85 @@
+Risen 2 – Dark Waters · Community-Patch 0.5.1 (Beta)
+Windows · Steam 1.0.1210.0 · Build 11478
+Risen2-Community-Patch-Setup.exe
+
+Deutsch · English · Français · Italiano · Español · Русский · Polski · Čeština
+
+Deutsch
+-------
+Beende Risen 2. Sichere deinen Spielstand und entpacke die ZIP-Datei außerhalb
+des Spielordners. Öffne das Setup. Oben rechts kannst du die Sprache wechseln.
+Wähle den Ordner mit system\Risen2.exe, lass beide Bestandteile ausgewählt
+und klicke auf „Einrichten“. Stimmen alle sieben Dateien überein, schließe
+das Setup und starte Risen 2 über Steam. Unter „Änderungen“ findest du die
+Korrekturen und die bekannten Einschränkungen. Wähle zum Deinstallieren im
+selben Setup beide Bestandteile und „Entfernen“.
+
+English
+-------
+Close Risen 2. Back up your save and extract the ZIP outside the game folder.
+Run setup. The language menu is in the top right corner.
+Choose the folder containing system\Risen2.exe, leave both components selected
+and click Install. Once all seven files match, close setup and launch Risen 2
+through Steam. See Changes for fixes and known issues. To uninstall, select
+both components in the same installer and click Remove.
+
+Français
+--------
+Quittez Risen 2. Gardez une copie de votre sauvegarde et décompressez le ZIP
+hors du dossier du jeu. Lancez le programme d’installation. Le menu des langues
+se trouve en haut à droite. Choisissez le dossier contenant system\Risen2.exe,
+laissez les deux composants cochés et cliquez sur « Installer ». Une fois les
+sept fichiers vérifiés, fermez le programme et lancez Risen 2 depuis Steam.
+Consultez « Correctifs » pour les corrections et les problèmes connus. Pour
+désinstaller, cochez les deux composants et cliquez sur « Supprimer ».
+
+Italiano
+--------
+Chiudi Risen 2. Fai una copia del salvataggio ed estrai lo ZIP fuori dalla
+cartella del gioco. Avvia il programma di installazione. Il menu della lingua
+si trova in alto a destra. Scegli la cartella che contiene system\Risen2.exe,
+lascia selezionati entrambi i componenti e premi «Installa». Dopo la verifica
+di tutti e sette i file, chiudi il programma e avvia Risen 2 da Steam.
+In «Modifiche» trovi le correzioni e i problemi noti. Per disinstallare,
+seleziona entrambi i componenti e premi «Rimuovi».
+
+Español
+-------
+Cierra Risen 2. Haz una copia de tu partida y extrae el ZIP fuera de la carpeta
+del juego. Abre el instalador. Puedes cambiar el idioma arriba a la derecha.
+Selecciona la carpeta que contiene system\Risen2.exe, deja marcados los dos
+componentes y pulsa «Instalar». Cuando coincidan los siete archivos, cierra
+el instalador e inicia Risen 2 desde Steam. En «Cambios» encontrarás las
+correcciones y los problemas conocidos. Para desinstalar, marca los dos
+componentes y pulsa «Quitar».
+
+Русский
+-------
+Закройте Risen 2. Сделайте копию сохранения и распакуйте ZIP за пределами
+папки игры. Запустите установщик. Меню языков находится справа вверху.
+Выберите папку, в которой есть system\Risen2.exe. Оставьте оба компонента
+отмеченными и нажмите «Установить». После успешной проверки всех семи файлов
+закройте установщик и запустите Risen 2 через Steam. Исправления и известные
+проблемы перечислены в разделе «Изменения». Для удаления выберите в том же
+установщике оба компонента и нажмите «Удалить».
+
+Polski
+------
+Zamknij Risen 2. Zrób kopię zapisu gry i rozpakuj ZIP poza folderem gry.
+Uruchom instalator. Język możesz zmienić w prawym górnym rogu.
+Wybierz folder z plikiem system\Risen2.exe, pozostaw zaznaczone oba składniki
+i kliknij „Zainstaluj”. Po pomyślnej weryfikacji siedmiu plików zamknij
+instalator i uruchom Risen 2 przez Steam. W zakładce „Zmiany” znajdziesz
+poprawki i znane problemy. Aby odinstalować łatkę, zaznacz oba składniki
+w tym samym instalatorze i kliknij „Usuń”.
+
+Čeština
+-------
+Ukončete Risen 2. Zálohujte si uloženou hru a rozbalte ZIP mimo složku hry.
+Spusťte instalátor. Jazyk lze změnit vpravo nahoře. Vyberte složku se souborem
+system\Risen2.exe, ponechte zaškrtnuté obě součásti a klikněte na „Instalovat“.
+Po úspěšném ověření všech sedmi souborů zavřete instalátor a spusťte Risen 2
+přes Steam. Opravy a známé problémy najdete na kartě „Změny“. Pro odinstalaci
+vyberte v témže instalátoru obě součásti a klikněte na „Odebrat“.
+
+https://github.com/Beluga221/Risen2-Community-Patch/issues

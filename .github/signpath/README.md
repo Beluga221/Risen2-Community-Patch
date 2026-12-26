@@ -2,7 +2,7 @@
 
 [Windows-Setup starten](https://github.com/Beluga221/Risen2-Community-Patch/actions/workflows/windows.yml) · [Code signing policy](../../docs/Code-signing-policy.md) · [GitHub-Anbindung von SignPath](https://docs.signpath.io/trusted-build-systems/github)
 
-Jeder Push auf einen Zweig und jeder Pull Request nach `main` durchläuft die Windows-Prüfungen. Diese Builds kommen ohne SignPath-Zugang und ohne installierte Spieldateien aus. Die Tests gegen echte Spielarchive und die Oberfläche bleiben Teil der [lokalen Abnahme](../../Quellcode/README.md#installation-testen).
+Jeder Push auf einen Zweig und jeder Pull Request nach `main` durchläuft die Windows-Prüfungen. Diese Builds kommen ohne SignPath-Zugang und ohne installierte Spieldateien aus. Sie prüfen auch alle acht Sprachen der Oberfläche mit erzeugten Konfigurationsdateien. Installation, Aktualisierung und Deinstallation mit echten Spielarchiven bleiben Teil der [lokalen Abnahme](../../Quellcode/README.md#installation-testen).
 
 ## Ein Testpaket anfordern
 
