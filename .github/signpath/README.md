@@ -8,6 +8,8 @@ Jeder Push auf einen Zweig und jeder Pull Request nach `main` durchläuft die Wi
 
 Wähle in **Actions → Windows-Setup → Run workflow** den Zweig `main`. Lass den Haken für die Signatur aus. Nach einem erfolgreichen Push oder manuellen Lauf liegt unter **Artifacts** drei Tage lang ein ausdrücklich unsigniertes Testpaket. Die Zusammenfassung zeigt die SHA-256-Werte von EXE, Spielmodul und ZIP.
 
+Beim manuellen Probelauf lädt ein zweiter Windows-Rechner das ZIP und das separat bereitgestellte Setup. Er prüft, ob die Dateien zusammengehören und die Freigabe an der fehlenden Signatur scheitert. Ein grüner Probelauf bestätigt diesen Schutz. Die SignPath-Umgebung wird dabei nicht verwendet.
+
 ## Nach der Aufnahme durch die SignPath Foundation
 
 1. Sichere GitHub und SignPath mit einem zweiten Faktor. Verknüpfe in SignPath das Projekt über **Trusted Build Systems → GitHub.com** mit `https://github.com/Beluga221/Risen2-Community-Patch`. Beschränke die Freigabe auf GitHub-gehostete Runner, den Zweig `main` und den Workflow [windows.yml](../workflows/windows.yml).

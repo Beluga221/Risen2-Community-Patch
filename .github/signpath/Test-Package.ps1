@@ -1,6 +1,6 @@
 # Windows PowerShell 5.1. Run in a Git checkout immediately after Build.ps1 -Package.
 [CmdletBinding()]
-param()
+param([switch]$ForSigning)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -77,6 +77,12 @@ try {
 
 $setupHash = (Get-FileHash -LiteralPath $exe).Hash
 $moduleHash = (Get-FileHash -LiteralPath $assets['counter.asi']).Hash
+# A compiler change must not silently turn existing 0.5.0 installations
+# into conflicts. Allow unsigned test builds to qualify a new toolchain.
+if ($ForSigning -and $version -eq '0.5.0.2' -and $moduleHash -notin @(
+    '1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8',
+    '432D2F990E6EA7C7F9EE0E0A3946E0963041FE437E1F1FEAD3C9E7BD161A50BB'
+)) { throw 'Neues Spielmodul. Vor der Signatur die Kompatibilitaet mit beiden Betas pruefen.' }
 $summary = @(
     "### Setup $version (unsignierter Build)"
     "Alle $count Dateien im ZIP, beide Lizenzen und die sieben eingebetteten Dateien wurden mit Build und Quellcode abgeglichen."
