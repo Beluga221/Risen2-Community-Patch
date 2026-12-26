@@ -17,7 +17,9 @@ Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bib
 
 Der erste Aufruf kompiliert das Spielmodul und prüft Zähler, Profil, Bildrate, Einstellungen und die automatischen Korrekturen. Die Tests für Pistolen und Unterricht verwenden simulierte Inventare und Lektionsdaten. Der zweite Aufruf erzeugt zusätzlich das Setup und die ZIP-Datei samt Prüfsumme. Der Build prüft den mitgelieferten Loader und seine Lizenz.
 
-Das Setup trägt die Dateiversion 0.5.0.1. Die Anzeige im Fenster bezieht sich auf den installierten Community-Patch 0.5.0. Der Paketbau erzeugt `Risen2-Community-Patch-0.5.0.1.zip`.
+Die Entwicklungsversion des Setups trägt die Dateiversion 0.5.0.2. Die Anzeige im Fenster bezieht sich auf den installierten Community-Patch 0.5.0. Der Paketbau erzeugt `Risen2-Community-Patch-0.5.0.2.zip`. Die öffentlichen Downloads liegen unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases).
+
+Das Setup erkennt zwei geprüfte Ausgaben des Spielmoduls aus identischen 0.5.0-Quellen. Der bisherige Download und der GitHub-Build verwenden unterschiedliche Windows-SDKs. Bei der Prüfung einer vorhandenen Installation bleibt die jeweilige Datei erhalten. Eine unbekannte Prüfsumme blockiert weiterhin die Änderung.
 
 Die Oberfläche liegt in `setup/Patcher.xaml`. Beim Erstellen zeichnet `setup/Harbour.cs` das Küstenmotiv und das Programmsymbol. Das Setup enthält die Oberfläche, die Grafiken und die vollständige Liste aus `Spielkorrekturen.txt`. Die Suche unter „Änderungen“ liest nur diesen eingebetteten Text.
 

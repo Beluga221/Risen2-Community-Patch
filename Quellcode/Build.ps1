@@ -17,6 +17,7 @@ try {
         Sort-Object { [version]$_.Name } -Descending | Select-Object -First 1 -ExpandProperty Name
     if (!$sdk) { throw 'Windows SDK mit x86-Bibliotheken fehlt.' }
     $cl=Join-Path $vc 'bin\Hostx64\x86\cl.exe'
+    Write-Output ("MSVC {0}, Windows SDK {1}" -f (Get-Item -LiteralPath $cl).VersionInfo.FileVersion,$sdk)
     $env:INCLUDE="$vc\include;$kits\Include\$sdk\ucrt;$kits\Include\$sdk\shared;$kits\Include\$sdk\um"
     $env:LIB="$vc\lib\x86;$kits\Lib\$sdk\ucrt\x86;$kits\Lib\$sdk\um\x86"
     New-Item -ItemType Directory -Force -Path 'build' | Out-Null
@@ -46,7 +47,10 @@ try {
     if ($LASTEXITCODE) {throw 'Kompilieren fehlgeschlagen'}
     Get-FileHash 'build\Risen2-Erfolgsfortschritt.asi'
     if ($Package) {
-        $dist=Join-Path $PWD 'Risen2-Community-Patch-0.5.0.1'
+        $manifest=[xml][IO.File]::ReadAllText("$PSScriptRoot\setup\Setup.manifest")
+        $setupVersion=$manifest.assembly.assemblyIdentity.version
+        if ($setupVersion -notmatch '^\d+\.\d+\.\d+\.\d+$') {throw 'Ungueltige Setup-Version.'}
+        $dist=Join-Path $PWD "Risen2-Community-Patch-$setupVersion"
         $surface=@('setup\Harbour.cs','setup\Patcher.xaml','setup\Setup.manifest')
         & $csc /nologo /warnaserror+ /optimize+ /codepage:65001 /target:exe /out:build\Harbour.exe setup\Harbour.cs
         if ($LASTEXITCODE) {throw 'Grafikwerkzeug konnte nicht gebaut werden'}
@@ -77,6 +81,9 @@ try {
         $sources=$setupFiles | Where-Object { $_ -ne 'setup\Engine.cs' }
         & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /warnaserror+ @wpf @resources "/out:$installer" "/resource:$loader,version.dll" "/resource:$license,license.txt" /resource:native\version.ini,version.ini /resource:build\Risen2-Erfolgsfortschritt.asi,counter.asi build\Engine.cs @sources
         if ($LASTEXITCODE) {throw 'Setup konnte nicht gebaut werden'}
+        if ([Diagnostics.FileVersionInfo]::GetVersionInfo($installer).FileVersion -ne $setupVersion) {
+            throw 'Die Versionen von Setup.cs und Setup.manifest stimmen nicht ueberein.'
+        }
         $src=Join-Path $dist 'Quellcode'
         New-Item -ItemType Directory -Force -Path "$src\native","$src\setup","$src\vendor","$src\tests" | Out-Null
         Copy-Item -LiteralPath $loader -Destination "$src\vendor\UAL-10.1.4.bin" -Force

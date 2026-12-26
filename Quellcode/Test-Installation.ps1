@@ -7,7 +7,8 @@ param(
 )
 $ErrorActionPreference='Stop'
 if(!$Setup) {
-    $Setup=Join-Path $PSScriptRoot 'Risen2-Community-Patch-0.5.0.1\Risen2-Community-Patch-Setup.exe'
+    $manifest=[xml][IO.File]::ReadAllText("$PSScriptRoot\setup\Setup.manifest")
+    $Setup=Join-Path $PSScriptRoot "Risen2-Community-Patch-$($manifest.assembly.assemblyIdentity.version)\Risen2-Community-Patch-Setup.exe"
     if(!(Test-Path -LiteralPath $Setup -PathType Leaf)){
         $Setup=Join-Path $PSScriptRoot '..\Risen2-Community-Patch-Setup.exe'
     }
@@ -55,8 +56,32 @@ try {
         $null=Invoke-CommunityCheck Entfernen
         $old=[Reflection.Assembly]::Load([IO.File]::ReadAllBytes((Resolve-Path -LiteralPath $previousSetup).Path))
         $version=$old.GetName().Version.ToString(3)
-        if ($version -notin '0.3.0','0.4.0','0.4.1','0.4.2','0.4.3') {throw 'Altes Setup muss 0.3.0 oder 0.4.0 bis 0.4.3 sein.'}
+        if ($version -notin '0.3.0','0.4.0','0.4.1','0.4.2','0.4.3','0.5.0') {throw 'Unbekannte Vorversion.'}
         $engine=$old.GetType('CommunityPatch.Engine')
+        if ($version -eq '0.5.0') {
+            # A different toolchain can produce a different module from the
+            # same release. A verified installation must not be rewritten.
+            $v=$old.GetName().Version.ToString()
+            $null=$engine.GetMethod('RunWithOptions').Invoke($null,[object[]]@([string]$root,'Installieren',[int]3,[int]7))
+            $before=@{}
+            foreach ($rel in $extras) { $before[$rel]=(Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash }
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 von 7*') "$v wird vollstaendig erkannt"
+            Assert-CommunityTest ([CommunityPatch.Engine]::HasLimiter($root)) "FPS-Limit mit $v erkannt"
+            Assert-CommunityTest ((Invoke-CommunityCheck Installieren) -like '*schon*') "$v bleibt installiert"
+            foreach ($rel in $extras) {
+                if ($before[$rel] -ne (Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash) { throw "Unerwartete Aenderung: $rel" }
+            }
+            $moduleFile=Join-Path $root $extras[6]
+            $intact=[IO.File]::ReadAllBytes($moduleFile)
+            [IO.File]::AppendAllText($moduleFile,'test')
+            Assert-CommunityTest (![CommunityPatch.Engine]::HasLimiter($root)) "Manipuliertes Modul von $v abgewiesen"
+            Confirm-CommunityConflict Installieren 'Fremde*'
+            Confirm-CommunityConflict Entfernen 'Fremde*'
+            [IO.File]::WriteAllBytes($moduleFile,$intact)
+            $null=Invoke-CommunityCheck Entfernen
+            Assert-CommunityTest ((Invoke-CommunityCheck Pruefen) -like '*7 Dateien*') "$v sauber entfernt"
+            continue
+        }
         # A locked ASI forces rollback after all archive changes, including
         # restoring existing variants and removing newly generated archives.
         $lockedFile='system\scripts\Risen2-Erfolgsfortschritt.asi'

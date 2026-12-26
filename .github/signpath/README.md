@@ -6,7 +6,7 @@ Jeder Push auf einen Zweig und jeder Pull Request nach `main` durchläuft die Wi
 
 ## Ein Testpaket anfordern
 
-Wähle in **Actions → Windows-Setup → Run workflow** den Zweig `main`. Lass den Haken für die Signatur aus. Nach erfolgreicher Prüfung liegt unter **Artifacts** drei Tage lang ein ausdrücklich unsigniertes Testpaket. Die Zusammenfassung des Laufs zeigt die SHA-256-Werte von EXE, Spielmodul und ZIP.
+Wähle in **Actions → Windows-Setup → Run workflow** den Zweig `main`. Lass den Haken für die Signatur aus. Nach einem erfolgreichen Push oder manuellen Lauf liegt unter **Artifacts** drei Tage lang ein ausdrücklich unsigniertes Testpaket. Die Zusammenfassung zeigt die SHA-256-Werte von EXE, Spielmodul und ZIP.
 
 ## Nach der Aufnahme durch die SignPath Foundation
 

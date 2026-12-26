@@ -7,7 +7,7 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung.
 Du kannst deinen Spielstand weiterspielen.
 
-Das Setup hat die Dateiversion 0.5.0.1. Im Fenster siehst du die Patchversion 0.5.0.
+Das Setup hat die Dateiversion 0.5.0.2. Im Fenster siehst du die Patchversion 0.5.0.
 Wenn bereits 7 von 7 Dateien übereinstimmen, ist die Installation vollständig.
 
 Unter „Änderungen“ kannst du nach Quests, Figuren und Erfolgen suchen.

@@ -20,6 +20,10 @@ namespace CommunityPatch
         const string Counter401 = "366E1F5322BBCA7D1B78EBA8ED7B799E6CEB867535FC5B4D0C4D44363BCA3BD3";
         const string Counter402 = "DB6AD558CB43C4BC90E2C75CF4AD4B6F74976BFB49D35BF35F48F5FD32817071";
         const string Counter403 = "E6FF0B72BB0CBB25C50D061ADB4C7FF2BBBCFCC015461D0502D8DA5244CC15B5";
+        // Same 0.5.0 sources, two Windows SDK builds. Keep an existing copy
+        // in place. Never accept arbitrary binaries by name or version alone.
+        const string Counter050Release = "1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8";
+        const string Counter050GitHub = "432D2F990E6EA7C7F9EE0E0A3946E0963041FE437E1F1FEAD3C9E7BD161A50BB";
         class Part
         {
             public int Group;
@@ -39,6 +43,12 @@ namespace CommunityPatch
                 if(Source=="library") return Hashes[options & (Sneak|Theft)];
                 if(Source=="projects" || Source=="templates") return Hashes[(options&Trees)!=0 ? 1 : 0];
                 return Hashes[0];
+            }
+            public bool AlternateBuild(string installed)
+            {
+                return Source=="counter.asi" &&
+                    ((Hashes[0]==Counter050Release && installed==Counter050GitHub) ||
+                     (Hashes[0]==Counter050GitHub && installed==Counter050Release));
             }
         }
         static readonly Part[] Files = {
@@ -273,7 +283,9 @@ namespace CommunityPatch
                     string path=CheckedPath(root,part.Name);
                     // The 0.4.1 ASI already supports the limiter. The legacy
                     // 0.3.0/0.4.0 ASI is accepted only for removal and upgrade.
-                    if(!File.Exists(path) || !part.Hashes.Contains(HashFile(path))) return false;
+                    if(!File.Exists(path)) return false;
+                    string installed=HashFile(path);
+                    if(!part.Hashes.Contains(installed) && !part.AlternateBuild(installed)) return false;
                 }
                 return true;
             }
@@ -317,7 +329,8 @@ namespace CommunityPatch
                 bool present=File.Exists(path);
                 string old=present?HashFile(path):null;
                 bool previous=present && item.PreviousArchives.Contains(old);
-                if(Directory.Exists(path) || (present && !previous && old!=item.Legacy && !item.Hashes.Contains(old)))
+                bool alternate=item.AlternateBuild(old);
+                if(Directory.Exists(path) || (present && !previous && !alternate && old!=item.Legacy && !item.Hashes.Contains(old)))
                     throw new IOException("Fremde oder veränderte Datei bleibt erhalten.\n"+item.Name);
                 prior.Add(item,old);
                 if(previous) archives040=true;
@@ -329,7 +342,7 @@ namespace CommunityPatch
                     if(item.Group==Fixes) archives030=true;
                     else oldCounter=true;
                 }
-                if(remove ? present : old!=item.Target(options)) todo.Add(item);
+                if(remove ? present : !alternate && old!=item.Target(options)) todo.Add(item);
             }
             if(check || report!=null)
             {

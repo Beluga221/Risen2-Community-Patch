@@ -18,8 +18,8 @@ using System.Windows.Shell;
 using System.Xml;
 
 [assembly: AssemblyTitle("Risen 2 · Community-Patch")]
-[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".1")]
-[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".1")]
+[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".2")]
+[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".2")]
 [assembly: AssemblyProduct("Risen 2 Community-Patch")]
 [assembly: AssemblyDescription("Installation und Spieleinstellungen für Risen 2 – Dark Waters")]
 [assembly: TargetFramework(".NETFramework,Version=v4.7.2")]
