@@ -2,7 +2,7 @@
 
 # Risen 2 – Dark Waters · Community-Patch
 
-**[0.5.0 Beta herunterladen](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta)** · [Installation](#installation) · [Liste der Erfolge](Quellcode/README.md#welche-zähler-bleiben-nach-dem-neustart-erhalten) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)
+**[0.5.0 Beta herunterladen](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta)** · [Deutscher Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371) · [Installation](#installation) · [Liste der Erfolge](Quellcode/README.md#welche-zähler-bleiben-nach-dem-neustart-erhalten) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)
 
 Du hast 19 Ratten erledigt und nach dem nächsten Spielstart zählt die zwanzigste wieder als erste? Der Patch sichert den Fortschritt bei Sammelerfolgen lokal für dein Steam-Konto. Er korrigiert außerdem Fehler bei Quests, Gegenständen und Lehrern. Nach der Einrichtung startest du das Spiel wie gewohnt über Steam.
 
