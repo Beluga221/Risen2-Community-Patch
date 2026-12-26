@@ -1,0 +1,93 @@
+﻿Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
+====================================================
+
+Für Risen 2 – Dark Waters unter Windows, Steam-Version 1.0.1210.0 (Build 11478).
+
+Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, wenn du Risen
+2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung.
+Du kannst deinen Spielstand weiterspielen.
+
+Alle Änderungen und die Liste der 17 Erfolge findest du in Spielkorrekturen.txt.
+
+Installation
+------------
+
+1. Beende Risen 2 und behalte zur Sicherheit einen Spielstand auf einem eigenen
+   Speicherplatz.
+2. Entpacke die ZIP-Datei außerhalb des Spielordners und öffne
+   Risen2-Community-Patch-Setup.exe.
+3. Prüfe den Spielordner. Wenn du ihn selbst auswählst, nimm den Ordner Risen 2, in dem
+   system liegt.
+4. Lass beide Bestandteile ausgewählt. Klicke auf Einrichten und anschließend auf Prüfen.
+   Bei vollständiger Installation bestätigt das Setup 7 von 7 Dateien.
+5. Schließe das Setup und starte Risen 2 über Steam.
+
+Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches
+Programm. Das Setup ist nicht digital signiert.
+
+Zähler und Spielstände
+----------------------
+
+Öffne im Windows-Explorer die folgende Datei.
+
+%LOCALAPPDATA%\Risen2\Erfolgsfortschritt\Status.txt
+
+Ratten findest du unter „Ambienttiere“. Öffne die Datei nach dem nächsten Spielstart erneut
+und vergleiche Uhrzeit und Zählerstand. Die einzelnen Fähigkeiten für „Allroundtalent“ und
+die drei Truhen für „Grabräuber“ sind im Profil gespeichert. In der Kurzansicht erscheinen
+sie nicht.
+
+Beim Gold zählen alle Einnahmen, auch wenn du das Gold wieder ausgibst. Bereits verlorenen
+Fortschritt kann der Patch nicht nachtragen.
+
+Update und Deinstallation
+-------------------------
+
+Update
+
+Beende Risen 2 und richte mit dem neuen Setup beide Bestandteile zusammen ein. Deine Zähler
+bleiben erhalten. Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren
+Spielständen ihren bisherigen Zustand behalten.
+
+Sicherung
+
+Sichere vor einem Update oder PC-Wechsel zusätzlich zu deinen Spielständen den folgenden
+Ordner. Der Patch überträgt ihn nicht über Steam Cloud.
+
+%LOCALAPPDATA%\Risen2\Erfolgsfortschritt
+
+Deinstallation
+
+Beende Risen 2. Wenn du auch die persönlichen Einstellungen zurücknehmen möchtest, wähle im
+Setup zuerst Bild & Laden … → Zurücksetzen. Wähle anschließend im Hauptfenster beide
+Bestandteile und klicke auf Entfernen. Spielstände und Erfolgsprofil bleiben erhalten.
+
+Optionen
+--------
+
+Die drei Häkchen im Hauptfenster betreffen Schleichen, Taschendiebstahl und Pflanzen. Das
+60-FPS-Limit und den Fenstermodus findest du unter „Bild & Laden …“.
+
+Hinweise zur Beta
+-----------------
+
+Beim Wechsel zwischen zwei Spielständen kam es in einem früheren Test zu einem einzelnen
+Absturz. Die Ursache ist offen. Die Pistolenreparatur bei einem echten Munitionsausfall, die
+Ausbildung bei Quinn und einige spätere Questverläufe sind im Spiel noch nicht abschließend
+geprüft.
+
+Isabellas Häutungsmesser, die Bezugsquellen für Flinten- und Büchsenläufe und der mögliche
+zweite Griff des Königsschwerts in der Maracai-Bucht sind noch ungeklärt. Hier bleibt es bei
+der ursprünglichen Beute und dem regulären Händlerangebot.
+
+Kontakt und Download
+--------------------
+
+Bei einer Fehlermeldung helfen der Name der Quest, die Insel, deine Einstellungen und die
+letzten Schritte vor dem Fehler.
+
+https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose
+
+https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta
+
+https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371

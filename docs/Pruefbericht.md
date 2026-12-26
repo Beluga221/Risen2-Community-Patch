@@ -1,41 +1,43 @@
-# Prüfbericht für 0.5.0 Beta
+# Prüfbericht zum Community-Patch 0.5.0 (Beta)
 
-Die folgenden Prüfungen beziehen sich auf die Windows-Fassung von Risen 2 – Dark Waters auf Steam, Version 1.0.1210.0, Build 11478.
+Geprüft wurde die Windows-Fassung von Risen 2 – Dark Waters auf Steam, Version 1.0.1210.0, Build 11478.
 
-## Geprüftes Paket
+## Download
 
 | Datei | SHA-256 |
 | --- | --- |
-| `Risen2-Community-Patch-0.5.0.zip` | `A708F7B45426E3B1CC7CA229450AC3E85BB73E8A965F40EE6821EB4AE85A83FA` |
-| `Risen2-Community-Patch-Setup.exe` | `6C8508F456D2125487FC7F708D9769B18162AC4EF1F0BF309F106FDCD74D6043` |
-| `Risen2-Erfolgsfortschritt.asi` | `1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8` |
+| [Risen2-Community-Patch-0.5.0.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0-beta/Risen2-Community-Patch-0.5.0.zip) | `DA2E451C6533F37E7770E9D44C4BFF7F364071913F98F9E40DA61E1916C1FAA4` |
+| Risen2-Community-Patch-Setup.exe | `6C8508F456D2125487FC7F708D9769B18162AC4EF1F0BF309F106FDCD74D6043` |
+| Risen2-Erfolgsfortschritt.asi | `1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8` |
 
-Das ZIP enthält 42 Dateien. Der Neubau aus den entpackten Quellen ergab ein bytegleiches Spielmodul. Beim Setup stimmen alle vier eingebetteten Ressourcen überein. Für die neu erzeugte Setup-Datei als Ganzes wurde keine identische Prüfsumme vorausgesetzt. Das ausgelieferte Setup ist nicht digital signiert.
+Das [ZIP mit der aktualisierten Anleitung](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta) umfasst 37 Dateien. [Prüfsumme als Datei](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0-beta/Risen2-Community-Patch-0.5.0.zip.sha256)
 
-## Ergebnisse mit 0.5.0
+Wer die Beta bereits installiert hat, braucht sie für die neue Anleitung nicht erneut einzurichten. Das Setup ist bytegleich und nicht digital signiert. Angepasst wurden die Texte und die Auswahl der beiliegenden Dokumente im Build-Skript. Das zuerst veröffentlichte ZIP mit demselben Setup hatte die Prüfsumme `A708F7B45426E3B1CC7CA229450AC3E85BB73E8A965F40EE6821EB4AE85A83FA`.
 
-| Prüfung | Beobachtung |
+## Geprüfte Funktionen
+
+| Bereich | Ergebnis |
 | --- | --- |
-| Normaler Start über Steam | Nach dem Update von 0.4.3 bestätigte das Setup sieben von sieben Dateien. Risen 2 erreichte das Menü. Der integrierte Zähler bestätigte die Wiederherstellung des vorhandenen Profils. |
-| Spielmodul | 81 Prüfungen bestanden, darunter Zähler, Profil, Bildrate, Pistolen und Ausbildungsnachweise. Inventare und Lektionen wurden dabei simuliert. |
-| Persönliche Einstellungen | 149 Prüfungen bestanden. Sie umfassen das Sichern, Ändern und Zurücksetzen der unterstützten Einstellungen. |
-| Spieldaten | 27 Prüfgruppen bestanden. Alle 17.793 Originaltexte der Gespräche bleiben erhalten. Die Dialogdaten enthalten 5.532 Einträge. |
-| Originalbeute | Bei Isabella bleibt die Belohnung in allen vier Varianten der Dialogdaten erhalten. Das gilt auch bei verkürzten Diebstahlszenen. Die Handelsregeln für Webster, Donovan und Fernando entsprechen den Originaldaten. Beide Varianten des Weltarchivs lassen die Ebene mit der Maracai-Truhe unberührt. |
-| Installation auf separater Kopie | Neuinstallation, Update von 0.3.0 sowie 0.4.0 bis 0.4.3, Rücknahme bei gesperrten Dateien, Konflikterkennung, Reparatur und Entfernung bestanden. Die acht Kombinationen der drei optionalen Anpassungen wurden beim Update von 0.4.3 geprüft. Alle Originaldateien blieben unverändert. |
+| Spielmodul | 81 Prüfungen bestanden. Sie betreffen unter anderem Zähler, Profil, Bildrate, Pistolen und Ausbildung. Die Tests für die letzten beiden Bereiche verwenden simulierte Inventare und Lektionen. |
+| Einstellungen | 149 Prüfungen für das Sichern, Ändern und Zurücksetzen bestanden. |
+| Spieldaten | 27 Prüfgruppen bestanden. Alle 17.793 Texte der Originalgespräche bleiben erhalten. Die Dialogdaten enthalten 5.532 Einträge. |
+| Installation | Auf einer separaten Kopie wurden Installation, Konflikterkennung, Reparatur und Entfernung geprüft. Alle Originaldateien blieben unverändert. Auch das Update von früheren Patchständen und die Rücknahme bei gesperrten Dateien wurden mit dem ausgelieferten Setup geprüft. |
+| Paketbau | Ein Neubau aus den entpackten Quellen ergab ein bytegleiches Spielmodul und dieselben vier eingebetteten Dateien im Setup. Die neu kompilierte Setup-Datei hat als Ganzes eine andere Prüfsumme. Im Download liegt das ursprünglich geprüfte Setup. |
+| Steam-Start | Nach dem Update waren alle sieben Patchdateien vorhanden. Risen 2 erreichte das Hauptmenü. Die Erweiterung bestätigte die Wiederherstellung des vorhandenen Erfolgsprofils. |
 
-Der Starttest von 0.5.0 endete im Menü. Die Datenprüfungen bestätigen den Aufbau und die gewählten Bedingungen. Sie können den Verlauf einer langen Partie nicht abbilden.
+## Beobachtungen aus den Spieltests
 
-## Ergebnisse früherer Spieltests
+Die folgenden Einzeltests stammen aus der Entwicklung. Einen vollständigen Spieldurchlauf mit der veröffentlichten Beta belegen sie nicht.
 
-- **0.3.0** · Nach dem Neustart zählte das Spiel zwei weitere Ratten einzeln von 18 auf 19 und 20. Steam schaltete „Friedhof der Kuscheltiere“ frei. Die übrigen Ziele sind nicht jeweils bis zur Freischaltung getestet.
-- **0.4.1** · Im Fenster zeigte Steam bei aktiviertem Limit in Caldera 60 FPS. Eine Messung über 120 Bildabstände ergab 58,91 FPS. Die Wirkung an der Türschwelle bei Largos Stiefeln und der Vollbildbetrieb mit aktivem Limit sind offen.
-- **0.4.2** · Im Normalfall zeigte die angelegte Pistole 20 Kugeln. Ein tatsächlicher Munitionsausfall nach dem Laden oder der Rückkehr vom Äffchen konnte nicht nachgestellt werden.
-- **0.4.3** · Auf einem vorbereiteten Teststand wurde die Lektion bei Flannigan im regulären Spielgespräch mit 1.000 Gold bezahlt. Nach dem Speichern und Neustart war „Affentrainer“ vor dem nächsten Gespräch wieder verfügbar. Es blieben 500 Gold und ein Äffchen. Die Lektion wurde kein zweites Mal angeboten. Der Praxistest mit Quinn ist offen.
+- Nach einem Neustart stand der Zähler für Ambienttiere weiterhin bei 18. Zwei weitere Ratten erhöhten den Wert auf 19 und 20. Steam schaltete „Friedhof der Kuscheltiere“ frei. Für die übrigen 16 Erfolge ist die Freischaltung nicht einzeln nachgewiesen.
+- Bei Flannigan wurde in einem vorbereiteten Testspielstand die reguläre Lektion für 1.000 Gold gekauft. Nach dem Neustart war „Affentrainer“ vor dem nächsten Gespräch verfügbar. Es blieben 500 Gold und ein Äffchen. Die Ausbildung wurde kein zweites Mal angeboten.
+- Eine angelegte Pistole zeigte im Normalfall 20 Kugeln. Ein tatsächlicher Munitionsausfall ließ sich dabei nicht auslösen.
+- Mit aktiviertem Limit zeigte Steam in Caldera im Fenstermodus 60 FPS. Eine Messung über 120 Bildabstände ergab 58,91 FPS.
 
-## Offene Beobachtungen
+## Was offen bleibt
 
-Bei einem anderen Test mit 0.4.3 endete das Spiel beim Wechsel von einer vorbereiteten Kopie zum Original unerwartet. Der zweite Durchlauf gelang. Die Ursache ist offen. Die Beta enthält dafür keine nachgewiesene Lösung.
+Beim Wechsel von einem vorbereiteten Spielstand zum Original endete das Spiel einmal unerwartet. Der zweite Versuch gelang. Die Ursache ist ungeklärt.
 
-Besonders hilfreich sind reproduzierbare Berichte zu Spielstandwechseln, Crows Beute, Venturos Rückkehr und Wilsons Kanonenlieferung. Bitte nenne Spiel- und Patchversion, Insel, aktive Optionen und die Schritte zum Fehler. Veröffentliche keine Kontodaten oder vollständigen Spielstände.
+Für die Ausbildung bei Quinn, den Lehrerwechsel, die Pistolenreparatur bei einem echten Ausfall, das FPS-Limit im Vollbild und die Türschwelle bei Largos Stiefeln fehlen noch Spieltests. Bei den späteren Quests sind besonders Crows Beute, Venturos Rückkehr und Wilsons Kanonenlieferung von Interesse.
 
-[Tests selbst ausführen](../Quellcode/README.md#für-die-entwicklung) · [Liste der Spielkorrekturen](../Quellcode/Spielkorrekturen-0.4.0.md)
+[Alle Spielkorrekturen](../README.md#spielkorrekturen) · [Tests selbst ausführen](../Quellcode/README.md#für-die-entwicklung) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)

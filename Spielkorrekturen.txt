@@ -1,0 +1,187 @@
+﻿Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
+====================================================
+
+Spielkorrekturen und Steam-Erfolge
+
+Die Liste enthält Details zu Quests und zur Handlung.
+
+Quests und Belohnungen
+----------------------
+
+- Für „Largos Kopftuch“ kannst du Riley auch nach einer Niederlage oder nach einem
+  Rückzieher erneut herausfordern.
+- Besorgt Osorio das Fleisch selbst, wird „Fleisch für den Koch“ aus den offenen Aufträgen
+  gestrichen.
+- Osorio zahlt die 150 Gold auch ohne vorheriges Gespräch mit Thompkins. Die Belohnung gibt
+  es nur einmal.
+- Slick nimmt dir bei der Übergabe den Früchtekorb ab. Yuzuki bietet dir danach keinen
+  zweiten an.
+- „Der Bericht des Spähers“ wird abgebrochen, wenn du dich für Chani entscheidest und den
+  Auftrag dadurch nicht mehr erfüllen kannst.
+- Nach dem Sieg über Crow und den Erdtitan erhältst du im Gespräch mit Stahlbart die
+  fehlende Beute, auch wenn Crows Leiche verschwunden ist. Kristallkopf und Prisennehmer
+  gibt es jeweils nur einmal.
+- Patty bestätigt die Kanonenlieferung erst, wenn Wilsons Auftrag abgeschlossen ist. Vor der
+  Abreise mit Slayne ist damit klar, ob die Kanonen noch fehlen.
+- Für „Klingen für Cooper“ bekommst du den versprochenen Griff des Königsschwerts.
+- Osamu gibt dir das Blut der Ahnen auch dann, wenn du Garcia mithilfe des Deserteurs
+  enttarnt hast.
+- Mit Garcias Logbuch kannst du „Durchsuche Garcias Besitz“ bei Patty auch nach der Rückkehr
+  von der Insel der Toten abschließen.
+
+Gespräche und Begleiter
+-----------------------
+
+- Beim ersten Treffen mit Stahlbart ist von Pattys Küchenarbeit nur dann die Rede, wenn sie
+  gerade bei Osorio arbeitet.
+- Bleibt Venturo nach einem verzögerten Angriff auf Basil in der Gruppe, kannst du ihn nach
+  Basils Tod auf den Rückweg nach Puerto Isabella ansprechen.
+- Ist die Expedition von Corrientes schon aufgebrochen, kündigt Severin sie bei deiner
+  Rückkehr nach Caldera nicht noch einmal an.
+- Valdez widerspricht sich bei der Frage nach der Karte der Maracai-Bucht nicht mehr. Die
+  Kartenübergabe bei der Gargoyle-Jagd im Lufttempel-DLC bleibt erhalten.
+- Die Crew bleibt auch bei einer Schnellreise zur Insel der Toten zurück. Stahlbarts Geist
+  kann dich dort weiterhin begleiten.
+
+Lehrer und Händler
+------------------
+
+- Booze bringt dir „Mut antrinken“ bei, sobald du die Lernvoraussetzungen erfüllst.
+- Webster verlangt für „Kritischer Treffer“ jetzt das richtige Attribut.
+- Beim zweiten Pistolenunterricht bringt dir Webster „Pistole II“ bei. Bisher sprang die
+  Fähigkeit direkt auf Stufe III.
+- Alvarez unterrichtet dich auch dann noch als Schwertmeister, wenn du bereits alle vier
+  Artefakte hast.
+- Severin bleibt dein Lehrer, nachdem du ihm geraten hast, seinen Männern das Kämpfen
+  beizubringen.
+- Hast du „Affentrainer“ bei Flannigan oder Quinn gelernt, kannst du die Lektion beim
+  anderen Lehrer nicht versehentlich noch einmal bezahlen.
+- Fehlt „Affentrainer“ nach dem Laden, stellt der Patch die Fähigkeit automatisch wieder
+  her, sofern die bezahlte Lektion im Spielstand vermerkt ist.
+- Nach der Ausbildung verkaufen beide Lehrer Äffchen, unabhängig davon, bei wem du gelernt
+  hast.
+- Nach der Rückgabe seiner Pistole kannst du wieder beliebig oft mit Wilson handeln, wenn
+  das Embargo den Handel erlaubt.
+
+Waffen und Gegenstände
+----------------------
+
+- Wilsons Pistole lässt sich während der Quest mit normalen Kugeln abfeuern und anschließend
+  wie vorgesehen zurückgeben.
+- Fehlt nach dem Laden oder der Rückkehr vom Äffchen die Munition in der Anzeige, steck die
+  Waffen weg. Hast du passende Kugeln oder Schrot dabei, versucht der Patch, die
+  ausgerüstete Pistole automatisch neu anzulegen.
+- Der Speer des Kriegers lässt sich weder verkaufen noch werfen. So bleibt er für die Quest
+  erhalten.
+- In der Szene mit Slayne lässt sich der Blutopferdolch nur einmal erbeuten.
+- Der Piratendolch verwandelt sich beim Aufheben nicht mehr in den schwächeren Krummdolch.
+- Akandos weißer Diamant ist als Questgegenstand vor dem Verkauf geschützt. Nahele braucht
+  ihn für das Schädelzepter.
+- Die Beschreibung des weißen Diamanten stellt auf Deutsch, Englisch und Französisch klar,
+  dass du den Stein von Akando gestohlen hast.
+- Narrensaft hat ein eigenes Symbol, landet in der richtigen Inventarkategorie und lässt
+  sich verkaufen.
+
+Spielwelt und Karte
+-------------------
+
+- Der entfernte Schalter am Zugang zum versteckten Tal in der Maracai-Bucht lässt sich nur
+  mit der Knochenhand des Diebes betätigen.
+- Die drei gefallenen Protektoren in der Maracai-Bucht lassen sich jetzt plündern.
+- Fliegende Papageien lassen sich nicht mehr einsammeln und verkaufen. Der Versuch, sie mit
+  Telekinese heranzuholen, konnte zum Absturz führen und ist jetzt gesperrt.
+- Die Karte zeigt Alister als Lehrer für Schnapsbrennerei an.
+- Die Karte führt Webster, Donovan, Fernando und Thompkins als Feuerwaffenhändler.
+
+Grafik und Ton
+--------------
+
+- Königsschwert und Seelenrufer haben im Inventar eigene Symbole. Bisher zeigten beide das
+  Bild des Admirals.
+- Yaguls goldene Masken sehen am Altar und an allen vier Fundstellen wie Masken aus. Bisher
+  waren dort Götzenfiguren zu sehen.
+- Beim Verschieben einer Flaschenpost hörst du den Ton für ein Paket. Das gilt für alle fünf
+  Varianten.
+- Sophias Rotwein klingt im Inventar wie gewöhnlicher Wein.
+
+Steam-Erfolge
+-------------
+
+Für „Friedhof der Kuscheltiere“ kannst du heute 19 Ratten erledigen und morgen die
+zwanzigste. Die Zähler gelten für dein Steam-Konto und alle deine Spielstände auf diesem PC.
+Das Spiel und Steam prüfen die Freischaltung wie gewohnt.
+
+- Monster töten (10 / 500 / 2.000)
+  Einsteiger / Viehtreiber / Großwildjäger
+- Riesenkrabben töten (10)
+  Krabbenfänger
+- Meeresmonster töten (50)
+  Hochseefischer
+- Kleintiere töten, z. B. Ratten (20)
+  Friedhof der Kuscheltiere
+- Gold erhalten (1.000 / 100.000 / 300.000)
+  Sparfuchs / Goldesel / Krösus
+- Quests abschließen (250)
+  Der Fleißige
+- Schlösser knacken (100)
+  Kleptomane
+- Schätze heben (50)
+  Buddler
+- Schiffsreisen (20)
+  Seefahrer
+- Äffchen einsetzen (20)
+  Affentanz
+- Trinkduelle gewinnen (10)
+  Trunkenbold
+- Fähigkeiten lernen (Jede einmal)
+  Allroundtalent
+- Tödliche Truhen auf der Schatzinsel (DLC) (Alle drei)
+  Grabräuber
+
+Beim Gold zählen alle Einnahmen, auch wenn du das Gold wieder ausgibst. Bereits verlorenen
+Fortschritt kann der Patch nicht nachtragen.
+
+Optionale Einstellungen
+-----------------------
+
+Die folgenden drei Optionen sind bei der ersten Installation ausgeschaltet. Wähle sie im
+Hauptfenster des Setups aus und klicke auf Einrichten.
+
+- Türschwellen – Wenn du beim Schleichen an einer Schwelle hängen bleibst, etwa im Haus mit
+  Largos Stiefeln, kannst du den Geländeausgleich ausprobieren. Die Option ist
+  experimentell.
+- Taschendiebstahl – Bei Hängern kannst du Carters Trinkanimation und die kurzen Ausrufe in
+  22 Diebstahlszenen überspringen. Beute, Ruhm und Voraussetzungen bleiben gleich.
+- Bäume und Büsche – Pflanzen bleiben länger in hoher Detailstufe. Dadurch fallen
+  Größensprünge beim Näherkommen weniger auf. Das kann Leistung kosten.
+
+Schließe das Spiel. Öffne im Setup Bild & Laden …, wähle die gewünschte Einstellung und
+klicke auf Übernehmen. Für das 60-FPS-Limit muss Erfolgsfortschritt und automatische
+Korrekturen installiert sein.
+
+- 60 FPS – Begrenzt die Bildrate auf höchstens 60 Bilder pro Sekunde. Das kann auch bei
+  blockierten Türschwellen helfen. Ein niedrigeres Limit bleibt erhalten.
+- Speicherbedarf beim Laden – Begrenzt die Cache-Stufe auf höchstens „Mittel“. Das kann bei
+  Speicherknappheit beim Schnellladen oder auf Schiffsreisen helfen. Texturen können später
+  erscheinen.
+- Schwarzes Bild – Wenn du das Intro hörst, aber kein Bild siehst, kannst du Risen 2 in
+  einem zentrierten Fenster mit bis zu 1280 × 720 Pixeln starten.
+- Kamera mit Controller – Bei ruckelnden Schwenks kannst du die Bildfrequenz des Bildschirms
+  als Zielwert ausprobieren. Diese Einstellung und das 60-FPS-Limit schließen sich
+  gegenseitig aus.
+
+Zum Abschalten der ersten drei Optionen entfernst du die Häkchen und klickst erneut auf
+Einrichten. Die persönlichen Einstellungen unter Bild & Laden … lassen sich dort über
+Zurücksetzen zurücknehmen.
+
+Hinweise zur Beta
+-----------------
+
+Beim Wechsel zwischen zwei Spielständen kam es in einem früheren Test zu einem einzelnen
+Absturz. Die Ursache ist offen. Die Pistolenreparatur bei einem echten Munitionsausfall, die
+Ausbildung bei Quinn und einige spätere Questverläufe sind im Spiel noch nicht abschließend
+geprüft.
+
+Isabellas Häutungsmesser, die Bezugsquellen für Flinten- und Büchsenläufe und der mögliche
+zweite Griff des Königsschwerts in der Maracai-Bucht sind noch ungeklärt. Hier bleibt es bei
+der ursprünglichen Beute und dem regulären Händlerangebot.

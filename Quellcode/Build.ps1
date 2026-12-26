@@ -72,16 +72,17 @@ try {
         Copy-Item -LiteralPath $native -Destination "$src\native" -Force
         Copy-Item -LiteralPath $setupFiles -Destination "$src\setup" -Force
         Copy-Item -LiteralPath 'tests\PreferenceTests.cs','tests\verify.py' -Destination "$src\tests" -Force
-        $docs=@('README.md','Spielkorrekturen-0.4.0.md','Spielkorrekturen-0.3.0.md','Bekannte-offene-Bugs-Risen2-0.3.0.md')
+        # Keep the player instructions next to the setup and the build notes in the source folder.
+        $docs=@('Liesmich.txt','Spielkorrekturen.txt')
         foreach($file in $docs) {
-            $from=Join-Path $PWD $file
+            $from=Join-Path $PSScriptRoot $file
             if(!(Test-Path -LiteralPath $from)){$from=Join-Path $PSScriptRoot "..\$file"}
             Copy-Item -LiteralPath $from -Destination $dist -Force
-            Copy-Item -LiteralPath $from -Destination $src -Force
         }
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $src -Force
         # Explicit inputs only. Never include a developer's test archives,
         # local builds or unrelated files left in a previous output folder.
-        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\verify.py')+$native+$docs
+        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\verify.py')+$native+@('README.md')
         $code+=$setupFiles
         $inputs=@($name,'Ultimate-ASI-Loader-LICENSE.txt')+$docs+@($code | ForEach-Object {'Quellcode\'+$_})
         Add-Type -AssemblyName System.IO.Compression
