@@ -69,6 +69,9 @@ try {
         if((Get-FileHash -LiteralPath $license).Hash -ne 'CECA73C504E39084B0B80D2A437AEA9988313D1915418D3C629C3E4A8313F5A1'){throw 'Loader-Lizenz fehlt oder wurde geaendert'}
         New-Item -ItemType Directory -Force -Path $dist | Out-Null
         Copy-Item -LiteralPath $license -Destination $dist -Force
+        $ownLicense=Join-Path $PSScriptRoot '..\LICENSE'
+        if (!(Test-Path -LiteralPath $ownLicense -PathType Leaf)) { throw 'Projektlizenz fehlt.' }
+        Copy-Item -LiteralPath $ownLicense -Destination $dist -Force
         $template=Get-Content 'setup\Engine.cs' -Raw -Encoding UTF8
         $template.Replace('@ASI_HASH@',(Get-FileHash 'build\Risen2-Erfolgsfortschritt.asi').Hash).Replace('@INI_HASH@',(Get-FileHash 'native\version.ini').Hash) | Set-Content -LiteralPath 'build\Engine.cs' -Encoding UTF8
         $sources=$setupFiles | Where-Object { $_ -ne 'setup\Engine.cs' }
@@ -98,7 +101,7 @@ try {
         # local builds or unrelated files left in a previous output folder.
         $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\verify.py')+$native+@('README.md')
         $code+=$setupFiles+$surface
-        $inputs=@($name,'Ultimate-ASI-Loader-LICENSE.txt')+$docs+@($code | ForEach-Object {'Quellcode\'+$_})
+        $inputs=@($name,'LICENSE','Ultimate-ASI-Loader-LICENSE.txt')+$docs+@($code | ForEach-Object {'Quellcode\'+$_})
         Add-Type -AssemblyName System.IO.Compression
         Add-Type -AssemblyName System.IO.Compression.FileSystem
         $tempZip=Join-Path $PWD ('build\package-'+[Guid]::NewGuid().ToString('N')+'.zip')

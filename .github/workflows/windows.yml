@@ -1,0 +1,151 @@
+name: Windows-Setup
+run-name: ${{ inputs.sign && 'SignPath · Setup zur Freigabe' || 'Windows · Build und Paketprüfung' }}
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      sign:
+        description: 'Setup bei SignPath zur manuellen Freigabe einreichen (nur main)'
+        type: boolean
+        default: false
+        required: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Windows-Build und Tests
+    runs-on: windows-2022
+    timeout-minutes: 18
+    outputs:
+      version: ${{ steps.check.outputs.version }}
+      archive: ${{ steps.check.outputs.archive }}
+      sha256: ${{ steps.check.outputs.sha256 }}
+      bundle-id: ${{ steps.bundle.outputs.artifact-id }}
+      setup-id: ${{ steps.setup.outputs.artifact-id }}
+    steps:
+      - name: Quelle einer Signaturanfrage prüfen
+        if: inputs.sign
+        shell: pwsh
+        run: |
+          if ($env:GITHUB_REPOSITORY -cne 'Beluga221/Risen2-Community-Patch' -or
+              $env:GITHUB_EVENT_NAME -cne 'workflow_dispatch' -or $env:GITHUB_REF -cne 'refs/heads/main') {
+            throw 'Die Signatur ist nur manuell vom Hauptzweig des Originalprojekts möglich.'
+          }
+      - name: Quellcode auschecken
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Spielmodul und Einstellungen testen, Windows-Setup bauen
+        shell: powershell
+        run: .\Quellcode\Build.ps1 -Package
+      - name: Version, Ressourcen, Lizenzen und ZIP prüfen
+        id: check
+        shell: powershell
+        run: .\.github\signpath\Test-Package.ps1
+      - name: Unsigniertes Testpaket für manuelle Läufe sichern
+        id: bundle
+        if: github.event_name == 'workflow_dispatch'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Testpaket-unsigniert-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            Quellcode/${{ steps.check.outputs.archive }}.zip
+            Quellcode/${{ steps.check.outputs.archive }}.zip.sha256
+          retention-days: 3
+          compression-level: 0
+          if-no-files-found: error
+      - name: Nur die Setup-EXE für SignPath bereitstellen
+        id: setup
+        if: github.event_name == 'workflow_dispatch' && inputs.sign && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: SignPath-Eingang-${{ github.run_id }}-${{ github.run_attempt }}
+          path: Quellcode/${{ steps.check.outputs.archive }}/Risen2-Community-Patch-Setup.exe
+          archive: true
+          retention-days: 3
+          if-no-files-found: error
+
+  sign:
+    name: SignPath-Freigabe und Signaturprüfung
+    if: github.repository == 'Beluga221/Risen2-Community-Patch' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.sign
+    needs: build
+    runs-on: windows-2022
+    timeout-minutes: 75
+    environment: signpath
+    permissions:
+      contents: read
+      actions: read
+    concurrency:
+      group: signpath-release
+      cancel-in-progress: false
+    steps:
+      - name: SignPath-Zugang der geschützten Umgebung prüfen
+        shell: pwsh
+        env:
+          TOKEN_PRESENT: ${{ secrets.SIGNPATH_API_TOKEN != '' }}
+          SIGNPATH_ORGANIZATION_ID: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          SIGNPATH_PROJECT_SLUG: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          SIGNPATH_SIGNING_POLICY_SLUG: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          SIGNPATH_ARTIFACT_CONFIGURATION_SLUG: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+        run: |
+          if ($env:TOKEN_PRESENT -ne 'true' -or !$env:SIGNPATH_ORGANIZATION_ID -or
+              !$env:SIGNPATH_PROJECT_SLUG -or !$env:SIGNPATH_SIGNING_POLICY_SLUG -or
+              !$env:SIGNPATH_ARTIFACT_CONFIGURATION_SLUG) {
+            throw 'SignPath ist noch nicht verbunden. Siehe .github/signpath/README.md. Keine Anfrage gesendet.'
+          }
+      - name: Prüfskript vom selben Commit laden
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/signpath
+      - name: Geprüftes Paket aus diesem Lauf laden
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.build.outputs.bundle-id }}
+          merge-multiple: true
+          path: unsigned
+      - name: Setup zur persönlichen Freigabe einreichen
+        uses: SignPath/github-action-submit-signing-request@f6fab66967157cd0cb21458b70a4dcf0d0c273eb # v3.3
+        with:
+          api-token: ${{ secrets.SIGNPATH_API_TOKEN }}
+          organization-id: ${{ vars.SIGNPATH_ORGANIZATION_ID }}
+          project-slug: ${{ vars.SIGNPATH_PROJECT_SLUG }}
+          signing-policy-slug: ${{ vars.SIGNPATH_SIGNING_POLICY_SLUG }}
+          artifact-configuration-slug: ${{ vars.SIGNPATH_ARTIFACT_CONFIGURATION_SLUG }}
+          github-artifact-id: ${{ needs.build.outputs.setup-id }}
+          wait-for-completion: true
+          wait-for-completion-timeout-in-seconds: 3600
+          output-artifact-directory: signed
+          parameters: |
+            version: ${{ toJSON(needs.build.outputs.version) }}
+      - name: Herausgeber, Zeitstempel und Datei prüfen und ZIP packen
+        shell: powershell
+        env:
+          ARCHIVE: ${{ needs.build.outputs.archive }}
+          BUILD_SHA256: ${{ needs.build.outputs.sha256 }}
+          SETUP_VERSION: ${{ needs.build.outputs.version }}
+        run: |
+          $params = @{
+            UnsignedZip = "unsigned\$env:ARCHIVE.zip"
+            ExpectedHash = $env:BUILD_SHA256
+            SignedSetup = 'signed\Risen2-Community-Patch-Setup.exe'
+            OutputDirectory = 'verified'
+            Version = $env:SETUP_VERSION
+          }
+          .\.github\signpath\Complete-Package.ps1 @params
+      - name: Geprüftes Paket für die Veröffentlichung hinterlegen
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: Signiert-${{ needs.build.outputs.version }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            verified/*.zip
+            verified/*.zip.sha256
+          compression-level: 0
+          retention-days: 14
+          if-no-files-found: error

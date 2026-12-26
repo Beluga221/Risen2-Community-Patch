@@ -4,6 +4,10 @@ Die [Anleitung mit allen Spielkorrekturen](https://github.com/Beluga221/Risen2-C
 
 ## Für die Entwicklung
 
+Der [Windows-Build](https://github.com/Beluga221/Risen2-Community-Patch/actions/workflows/windows.yml) prüft den Patch auf GitHub ohne installierte Spieldateien. Die [Code signing policy](https://github.com/Beluga221/Risen2-Community-Patch/blob/main/docs/Code-signing-policy.md) beschreibt den Status der veröffentlichten Pakete. Die [Einrichtung für SignPath](https://github.com/Beluga221/Risen2-Community-Patch/blob/main/.github/signpath/README.md) enthält den Ablauf für die Freigabe.
+
+Der eigene Code steht unter der [MIT-Lizenz](../LICENSE). Für den ASI-Loader gilt die [beigelegte Lizenz von ThirteenAG](../Ultimate-ASI-Loader-LICENSE.txt).
+
 Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bibliotheken und .NET Framework 4.7.2 oder neuer mit WPF und C#-Compiler benötigt. Führe die Befehle in PowerShell im Ordner `Quellcode` aus.
 
 ```powershell

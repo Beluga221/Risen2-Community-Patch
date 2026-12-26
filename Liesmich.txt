@@ -28,7 +28,9 @@ Installation
 5. Klicke auf „Fertig“ und starte Risen 2 über Steam.
 
 Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches
-Programm. Das Setup ist nicht digital signiert.
+Programm. Ob das Setup signiert ist, steht auf der jeweiligen Downloadseite.
+Bei einer signierten Ausgabe kannst du den Herausgeber unter „Eigenschaften“ und
+„Digitale Signaturen“ prüfen.
 
 Zähler und Spielstände
 ----------------------
@@ -95,6 +97,8 @@ letzten Schritte vor dem Fehler.
 
 https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose
 
-https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta
+https://github.com/Beluga221/Risen2-Community-Patch/releases
+
+https://github.com/Beluga221/Risen2-Community-Patch/blob/main/docs/Code-signing-policy.md
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371

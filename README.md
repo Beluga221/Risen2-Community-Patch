@@ -24,7 +24,9 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 
 ![Vollständige Installation mit beiden Bestandteilen und sieben geprüften Dateien](docs/Installation.png)
 
-Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches Programm. Das Setup ist nicht digital signiert.
+Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches Programm.
+
+**Signatur des Downloads** · Setup 0.5.0.1 ist unsigniert. Wie du das Paket prüfst und wie künftige Ausgaben über die SignPath Foundation signiert werden sollen, steht in der [Code signing policy](docs/Code-signing-policy.md).
 
 Unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta) findest du das ZIP mit dem fertigen Setup. Die beiden „Source code“-Archive enthalten nur die Quellen.
 
@@ -171,6 +173,8 @@ Bei einer Fehlermeldung helfen der Name der Quest, die Insel, deine Einstellunge
 ## Quellcode und Mitwirkende
 
 [Build und Tests](Quellcode/README.md) · [Spielmodul](Quellcode/native) · [Setup](Quellcode/setup)
+
+Der eigene Programmcode des Community-Patches steht unter der [MIT-Lizenz](LICENSE). Die Lizenz umfasst keine Spieldateien, Marken oder fremden Komponenten.
 
 Die Patchdateien werden vor Ort aus deiner Installation erstellt. Das Paket enthält keine Originalarchive des Spiels. Als Grundlage für die Fehlersuche dienten unter anderem [Baltrams Unofficial Patch](https://www.multimediaxis.de/threads/138905-Risen-2-Mod-Unofficial-Patch) und Meldungen aus der Community.
 
