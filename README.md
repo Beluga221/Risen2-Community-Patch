@@ -1,14 +1,20 @@
 ![Risen 2 – Dark Waters](docs/Community-Patch.png)
 
-# Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
+# Risen 2 – Dark Waters · Community-Patch 0.5.1 (Beta)
 
-**[Risen2-Community-Patch-0.5.0.1.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip.sha256) · [Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
+**[Risen 2 Community-Patch 0.5.1 für Windows herunterladen](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip.sha256) · [Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
 
-**Für Risen 2 – Dark Waters unter Windows, Steam-Version 1.0.1210.0 (Build 11478).**
+Für die Steam-Version 1.0.1210.0 von Risen 2 – Dark Waters (Build 11478). Das Setup ist **nicht digital signiert**.
 
-Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, wenn du Risen 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung. Du kannst deinen Spielstand weiterspielen.
+Der Community-Patch speichert deinen Fortschritt bei **17 Steam-Erfolgen** über Spielneustarts hinweg und behebt **41 Fehler** bei Quests, Begleitern, Ausrüstung und in der Spielwelt. Du kannst deinen Spielstand weiterspielen. Die Zähler laufen direkt im Spiel.
 
-**Setup 0.5.0.1** enthält die drei Bereiche **Installation**, **Bild & Laden** und **Änderungen**. Mit **Strg+F** durchsuchst du 41 Spielkorrekturen und 17 Steam-Erfolge. Im Fenster steht die Version des Spielpatches, **0.5.0**. Wenn bereits alle sieben Dateien stimmen, brauchst du nichts neu zu installieren.
+**Ein Download für alle acht Textsprachen**
+
+Deutsch · English · Français · Italiano · Español (España) · Русский · Polski · Čeština
+
+[Kurzanleitung in allen acht Sprachen](INSTALL.txt)
+
+Das Setup erkennt die Textsprache von Risen 2. Oben rechts kannst du die Sprache für das Setup, die Suche und alle Einträge unter **Änderungen** wechseln. Ton und Untertitel im Spiel bleiben unverändert.
 
 [Installation](#installation) · [Spielkorrekturen](#spielkorrekturen) · [Steam-Erfolge](#steam-erfolge) · [Optionen](#optionale-einstellungen) · [Update und Deinstallation](#update-und-deinstallation) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)
 
@@ -24,15 +30,15 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 
 ![Vollständige Installation mit beiden Bestandteilen und sieben geprüften Dateien](docs/Installation.png)
 
-Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches Programm.
+Mit **Strg+F** suchst du unter **Änderungen** nach Figuren, Quests oder Erfolgen. Nach einem Sprachwechsel in Steam reicht ein Klick auf **Prüfen**. Stimmen alle sieben Dateien überein, bist du fertig.
 
-**Signatur des Downloads** · Setup 0.5.0.1 ist unsigniert. Wie du das Paket prüfst und wie künftige Ausgaben über die SignPath Foundation signiert werden sollen, steht in der [Code signing policy](docs/Code-signing-policy.md).
+Im Fenster steht **0.5.1**, die Dateiversion des Setups lautet **0.5.1.0**. Auf der [Downloadseite](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.1-beta) findest du **Risen2-Community-Patch-0.5.1.0.zip** und die zugehörige Prüfsumme. Die beiden „Source code“-Archive enthalten nur die Quellen.
 
-Unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta) findest du das ZIP mit dem fertigen Setup. Die beiden „Source code“-Archive enthalten nur die Quellen.
+[Signatur und Prüfung des Downloads](docs/Code-signing-policy.md) · [Sprachtest](docs/Sprachen.md)
 
 ## Spielkorrekturen
 
-Unter **Änderungen** findest du die [Suche nach Figuren, Quests und Erfolgen](docs/Aenderungen.png). *Die Liste enthält Details zu Quests und zur Handlung.*
+[Suche im Setup ansehen](docs/Aenderungen.png) · *Die Liste enthält Details zu Quests und zur Handlung.*
 
 ### Quests und Belohnungen
 
@@ -75,7 +81,7 @@ Unter **Änderungen** findest du die [Suche nach Figuren, Quests und Erfolgen](d
 - In der Szene mit Slayne lässt sich der Blutopferdolch nur einmal erbeuten.
 - Der Piratendolch verwandelt sich beim Aufheben nicht mehr in den schwächeren Krummdolch.
 - Akandos weißer Diamant ist als Questgegenstand vor dem Verkauf geschützt. Nahele braucht ihn für das Schädelzepter.
-- Die Beschreibung des weißen Diamanten stellt auf Deutsch, Englisch und Französisch klar, dass du den Stein von Akando gestohlen hast.
+- Die Beschreibung des weißen Diamanten stellt jetzt in allen acht Textsprachen klar, dass du den Stein von Akando gestohlen hast. Der russische Text war bereits korrekt.
 - Narrensaft hat ein eigenes Symbol, landet in der richtigen Inventarkategorie und lässt sich verkaufen.
 
 ### Spielwelt und Karte
@@ -121,7 +127,7 @@ Beim Gold zählen alle Einnahmen, auch wenn du das Gold wieder ausgibst. Bereits
 
 `%LOCALAPPDATA%\Risen2\Erfolgsfortschritt\Status.txt`
 
-Ratten findest du unter „Ambienttiere“. Öffne die Datei nach dem nächsten Spielstart erneut und vergleiche Uhrzeit und Zählerstand. Die einzelnen Fähigkeiten für „Allroundtalent“ und die drei Truhen für „Grabräuber“ sind im Profil gespeichert. In der Kurzansicht erscheinen sie nicht.
+Die Versionsnummer 0.5.0 in dieser Datei gehört zum unveränderten Spielmodul. Ratten findest du unter „Ambienttiere“. Öffne die Datei nach dem nächsten Spielstart erneut und vergleiche Uhrzeit und Zählerstand. Die einzelnen Fähigkeiten für „Allroundtalent“ und die drei Truhen für „Grabräuber“ sind im Profil gespeichert. In der Kurzansicht erscheinen sie nicht.
 
 ## Optionale Einstellungen
 
@@ -146,7 +152,9 @@ Zum Abschalten der ersten drei Optionen schaltest du sie unter **Installation** 
 
 ### Update
 
-Wenn bei der Prüfung Dateien fehlen oder ein Update verfügbar ist, beende Risen 2, wähle beide Bestandteile aus und klicke auf **Einrichten**. Deine Zähler bleiben erhalten. Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren Spielständen ihren bisherigen Zustand behalten.
+Beende Risen 2 und öffne das neue Setup. Wähle beide Bestandteile und klicke bei **Update verfügbar** auf **Einrichten**. Deine Zähler und Spielstände bleiben erhalten. Bei einer vollständigen Installation von 0.5.0 mit unveränderten Optionen wird nur das Textarchiv aktualisiert. Eine Deinstallation ist vorher nicht nötig.
+
+Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren Spielständen ihren bisherigen Zustand behalten.
 
 ### Sicherung
 
@@ -166,15 +174,9 @@ Isabellas Häutungsmesser, die Bezugsquellen für Flinten- und Büchsenläufe un
 
 ## Rückmeldung
 
-Bei einer Fehlermeldung helfen der Name der Quest, die Insel, deine Einstellungen und die letzten Schritte vor dem Fehler.
+Bitte nenne bei einer Fehlermeldung die Quest, die Insel, deine Einstellungen und die letzten Schritte vor dem Fehler. Bei Sprachproblemen helfen auch die gewählte Textsprache und die Sprache des Setups.
 
 [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose) · [Prüfbericht](https://github.com/Beluga221/Risen2-Community-Patch/blob/main/docs/Pruefbericht.md)
-
-## Sprachen im Entwicklungsstand 0.5.1
-
-Das Setup im [Quellcode](Quellcode/README.md#sprachen) erkennt die acht Textsprachen der [Steam-Version](https://store.steampowered.com/app/40390/Risen_2_Dark_Waters/). Oben rechts kannst du zwischen Deutsch, Englisch, Französisch, Italienisch, Spanisch (Spanien), Russisch, Polnisch und Tschechisch wechseln. Die Auswahl gilt nur für das Setup. Die Liste der Korrekturen und die Suche wechseln mit. Eine [Kurzanleitung in allen acht Sprachen](INSTALL.txt) liegt bei.
-
-Die Spielkorrekturen nutzen in jeder Sprache dieselben Dateien. Der Entwicklungsstand berichtigt die Beschreibung von Akandos Diamant zusätzlich auf Italienisch, Spanisch, Polnisch und Tschechisch. Die russische Beschreibung bleibt erhalten. Der oben verlinkte öffentliche Download enthält weiterhin Setup 0.5.0.1.
 
 ## Quellcode und Mitwirkende
 

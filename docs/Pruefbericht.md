@@ -1,4 +1,4 @@
-# Prüfbericht zum Community-Patch 0.5.0 (Beta)
+# Prüfbericht zum Community-Patch 0.5.1 (Beta)
 
 Geprüft wurde die Windows-Fassung von Risen 2 – Dark Waters auf Steam, Version 1.0.1210.0, Build 11478.
 
@@ -6,25 +6,27 @@ Geprüft wurde die Windows-Fassung von Risen 2 – Dark Waters auf Steam, Versio
 
 | Datei | SHA-256 |
 | --- | --- |
-| [Risen2-Community-Patch-0.5.0.1.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip) | `6D34AA274BB0A0C4B8BAD440A40C1B61B79B4F28C178DD590CEF0E34B1C6FB73` |
-| Risen2-Community-Patch-Setup.exe | `41509DDF3E5E489A796BA48A5948BE9DE54C0B3391152AFEAC57BA4FB7A180A1` |
+| [Risen2-Community-Patch-0.5.1.0.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip) | `7FA10749283EE38E40074E2BC84BD9505A32ABBD45E0D68B11D3B0A0A3D227B6` |
+| Risen2-Community-Patch-Setup.exe | `05558F1D06D34B40006E11A7143317A68AE57BD4D8068A3C090B2FCEFFD4C02E` |
 | Risen2-Erfolgsfortschritt.asi | `1A2E9597F47830AB05DA85B3B53EA5B781A7D510D1BA8839F69C37EC85E5DAB8` |
 
-Das [ZIP mit Setup 0.5.0.1](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta) umfasst 43 Dateien. [Prüfsumme als Datei](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip.sha256)
+Das [ZIP mit Setup 0.5.1.0](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.1-beta) umfasst 48 Dateien. [Prüfsumme als Datei](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip.sha256)
 
-Das Setup trägt die Dateiversion 0.5.0.1 und ist nicht digital signiert. Das Spielmodul, der Loader und seine Konfiguration stimmen bytegenau mit der Beta 0.5.0 überein. Wer bereits alle sieben Patchdateien installiert hat, kann das neue Setup direkt verwenden.
+Das Setup trägt die Dateiversion 0.5.1.0 und ist nicht digital signiert. Das Spielmodul, der Loader und seine Konfiguration stimmen bytegenau mit der Beta 0.5.0 überein. Beim Update einer vollständigen Installation von 0.5.0 mit unveränderten Optionen ändert sich nur das Textarchiv. Die Versionsangabe 0.5.0 in der Statusdatei bezieht sich auf das Spielmodul.
 
 ## Geprüfte Funktionen
 
 | Bereich | Ergebnis |
 | --- | --- |
 | Spielmodul | 81 Prüfungen bestanden. Sie betreffen unter anderem Zähler, Profil, Bildrate, Pistolen und Ausbildung. Die Tests für die letzten beiden Bereiche verwenden simulierte Inventare und Lektionen. |
-| Einstellungen | 149 Prüfungen für das Sichern, Ändern und Zurücksetzen bestanden. |
-| Spieldaten | 27 Prüfgruppen bestanden. Alle 17.793 Texte der Originalgespräche bleiben erhalten. Die Dialogdaten enthalten 5.532 Einträge. |
+| Einstellungen | 165 Prüfungen für das Sichern, Ändern und Zurücksetzen bestanden. |
+| Spieldaten | 29 Prüfgruppen bestanden. Alle 17.793 Texte der Originalgespräche bleiben erhalten. Die Dialogdaten enthalten 5.532 Einträge. |
 | Installation | Auf einer separaten Kopie wurden Installation, Konflikterkennung, Reparatur und Entfernung geprüft. Alle Originaldateien blieben unverändert. Auch das Update von früheren Patchständen und die Rücknahme bei gesperrten Dateien wurden mit dem ausgelieferten Setup geprüft. |
-| Oberfläche | 321 Prüfungen der gepackten EXE bestanden. Getestet wurden fünf Fenstergrößen, die Suche, die Auswahl der Bestandteile, das Sichern und Zurücksetzen von Einstellungen, die Konfliktanzeige und der Abbruch vor dem Entfernen. Die Tests liefen auf einer separaten Spielkopie mit einem leeren Testprofil. |
-| Paketbau | Ein Neubau aus den entpackten Quellen ergab ein bytegleiches Spielmodul und dieselben sieben eingebetteten Dateien im Setup. Die neu kompilierte Setup-Datei hat als Ganzes eine andere Prüfsumme. Im Download liegt das ursprünglich geprüfte Setup. |
-| Steam-Start des Spielpatches | Beim Spieltest der Beta 0.5.0 waren alle sieben Patchdateien vorhanden. Risen 2 erreichte das Hauptmenü. Die Erweiterung bestätigte die Wiederherstellung des vorhandenen Erfolgsprofils. |
+| Oberfläche | 3.099 Prüfungen der gepackten EXE bestanden. Getestet wurden fünf Fenstergrößen, die acht Textsprachen, die Suche, die Auswahl der Bestandteile, das Sichern und Zurücksetzen von Einstellungen, die Konfliktanzeige und der Abbruch vor dem Entfernen. Die Tests liefen auf einer separaten Spielkopie mit einem leeren Testprofil. |
+| Paketbau | Die 48 Dateien im lokalen ZIP und die acht eingebetteten Dateien im Setup wurden geprüft. Der [Windows-Build auf GitHub](https://github.com/Beluga221/Risen2-Community-Patch/actions/runs/51998779975) bestand zusätzlich 2.662 Prüfungen des Setups ohne installierte Spieldaten. Der [Signaturtest](https://github.com/Beluga221/Risen2-Community-Patch/actions/runs/51998805175) bestätigte, dass der Signaturablauf ein unsigniertes Setup zurückweist. |
+| Steam-Start | [Alle acht Textsprachen](Sprachen.md) erreichten das Hauptmenü mit deutscher Sprachausgabe. Das Spielmodul bestätigte bei jedem Start das vorhandene Erfolgsprofil. |
+
+Der Download enthält das lokal gebaute und geprüfte Setup. Beim Vergleich mit dem GitHub-Build stimmten alle 47 weiteren Dateien im ZIP bytegenau überein. Das Setup selbst hat je nach Build eine andere Prüfsumme. Beide Varianten bestanden auf Spielkopien die 3.099 Prüfungen des Installers und die 29 Testgruppen für Spieldaten.
 
 ## Beobachtungen aus den Spieltests
 

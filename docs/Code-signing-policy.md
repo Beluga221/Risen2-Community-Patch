@@ -1,6 +1,6 @@
 # Code signing policy
 
-Die [veröffentlichten Pakete](https://github.com/Beluga221/Risen2-Community-Patch/releases) mit Setup 0.5.0.0 und 0.5.0.1 sind **unsigniert**. Für künftige Windows-Setups bereiten wir die Signierung über die SignPath Foundation vor. Die Aufnahme steht noch aus.
+Die [veröffentlichten Pakete](https://github.com/Beluga221/Risen2-Community-Patch/releases) mit Setup 0.5.0.0, 0.5.0.1 und 0.5.1.0 sind **unsigniert**. Für künftige Windows-Setups bereiten wir die Signierung über die SignPath Foundation vor. Die Aufnahme steht noch aus.
 
 ## Was du beim Download prüfen kannst
 
