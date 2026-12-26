@@ -1,8 +1,14 @@
 # Sprachtest des Community-Patches 0.5.1 (Beta)
 
-Getestet wurde die Steam-Fassung 1.0.1210.0 unter Windows, Build 11478. [Steam führt acht Textsprachen](https://store.steampowered.com/app/40390/Risen_2_Dark_Waters/?l=german). Die Auswahl rechts oben im Setup wechselt die Oberfläche, die Hinweise und die durchsuchbare Liste mit 41 Korrekturen und 17 Erfolgen. Sie gilt bis zum Schließen des Setups.
+Getestet wurde die Steam-Fassung 1.0.1210.0 unter Windows, Build 11478. [Steam führt acht Textsprachen](https://store.steampowered.com/app/40390/Risen_2_Dark_Waters/?l=german). Ein Klick auf eine Flagge rechts oben im Setup wechselt die Oberfläche, die Hinweise und die durchsuchbare Liste mit 41 Korrekturen und 17 Erfolgen. Sie gilt bis zum Schließen des Setups.
 
-## Start über Steam
+## Sprachleiste im Setup 0.5.1.1
+
+Die acht Flaggen wurden bei sieben Fensterbreiten von 718 bis 1920 Pixeln geprüft. Die aktive Sprache ist golden unterstrichen. Jede Flagge hat einen Sprachnamen als Hinweis und für die Sprachausgabe von Windows. Beim Wechsel bleiben das geöffnete Kapitel, die Suche und die gewählten Einstellungen erhalten.
+
+Die Testinstallation mit Patch 0.5.1 wurde vollständig erkannt. Nach dem Wechsel durch alle acht Sprachen stimmten die sieben Patchdateien sowie die neun weiteren Dateien der Testkopie bytegenau mit dem Ausgangszustand überein.
+
+## Start über Steam mit Patch 0.5.1
 
 Für jeden Durchlauf wurde die Textsprache der lokalen Installation vor dem Start geändert. Die Sprachausgabe blieb deutsch. Das Spiel startete über Steam mit denselben sieben Patchdateien. Im Hauptmenü wurde die Sprache abgelesen und das Spiel wieder geschlossen. Das Spielmodul bestätigte bei jedem aufgeführten Start das vorhandene Erfolgsprofil.
 

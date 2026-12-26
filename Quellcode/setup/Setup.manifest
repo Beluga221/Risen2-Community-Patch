@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <assembly manifestVersion="1.0" xmlns="urn:schemas-microsoft-com:asm.v1">
-  <assemblyIdentity name="Risen2.CommunityPatch.Setup" version="0.5.1.0" type="win32" processorArchitecture="*" />
+  <assemblyIdentity name="Risen2.CommunityPatch.Setup" version="0.5.1.1" type="win32" processorArchitecture="*" />
   <description>Risen 2 Community-Patch</description>
   <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
     <security>

@@ -16,7 +16,7 @@ namespace CommunityPatch
     {
         internal static readonly string[] Names={"Deutsch","English","Français","Italiano","Español","Русский","Polski","Čeština"};
         static readonly string[] GameNames={"German","English","French","Italian","Spanish","Russian","Polish","Czech"};
-        static readonly string[] Codes={"de","en","fr","it","es","ru","pl","cs"};
+        internal static readonly string[] Codes={"de","en","fr","it","es","ru","pl","cs"};
         static readonly Dictionary<string,string[]> Rows=new Dictionary<string,string[]>(StringComparer.Ordinal);
         static readonly Dictionary<string,string> Notes=new Dictionary<string,string>(StringComparer.Ordinal);
         static readonly Dictionary<string,string> Errors=new Dictionary<string,string>(StringComparer.Ordinal);
@@ -92,17 +92,24 @@ namespace CommunityPatch
     {
         int language=Catalog.Default;
         bool manualLanguage,selectingLanguage;
-        ComboBox picker;
+        ListBox picker;
 
         string T(string key) {return Catalog.Get(language,key);}
         string F(string key,params object[] values) {return String.Format(CultureInfo.InvariantCulture,T(key),values);}
         void SetupLanguages()
         {
-            picker=Find<ComboBox>("SetupLanguage");
-            picker.ItemsSource=Catalog.Names;
+            picker=Find<ListBox>("SetupLanguage");
+            for(int i=0;i<Catalog.Names.Length;i++)
+            {
+                var flag=(System.Windows.Media.DrawingBrush)view.FindResource("Flag."+Catalog.Codes[i]);
+                picker.Items.Add(new ListBoxItem {Content=Catalog.Names[i],Background=flag});
+            }
             ApplyLanguage(language);
             picker.SelectionChanged+=delegate {
-                if(selectingLanguage || picker.SelectedIndex<0 || closed)return;
+                if(selectingLanguage || closed)return;
+                // Ctrl+click can clear a single-selection ListBox. Keep one flag active.
+                if(picker.SelectedIndex<0){picker.SelectedIndex=language;return;}
+                if(picker.SelectedIndex==language)return;
                 manualLanguage=true;
                 ApplyLanguage(picker.SelectedIndex);
                 if(!started || loading || writing)return;

@@ -17,7 +17,7 @@ Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bib
 
 Der erste Aufruf kompiliert das Spielmodul und prüft Zähler, Profil, Bildrate, Einstellungen und die automatischen Korrekturen. Die Tests für Pistolen und Unterricht verwenden simulierte Inventare und Lektionsdaten. Der zweite Aufruf erzeugt zusätzlich das Setup und die ZIP-Datei samt Prüfsumme. Der Build prüft den mitgelieferten Loader und seine Lizenz.
 
-Die Entwicklungsversion des Setups trägt die Dateiversion 0.5.1.0. Die Anzeige im Fenster bezieht sich auf den Community-Patch 0.5.1. Der Paketbau erzeugt `Risen2-Community-Patch-0.5.1.0.zip`. Die öffentlichen Downloads liegen unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases).
+Die Entwicklungsversion des Setups trägt die Dateiversion 0.5.1.1. Die Anzeige im Fenster bezieht sich auf den Community-Patch 0.5.1. Der Paketbau erzeugt `Risen2-Community-Patch-0.5.1.1.zip`. Die öffentlichen Downloads liegen unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases).
 
 Das Setup erkennt zwei geprüfte Ausgaben des Spielmoduls aus identischen 0.5.0-Quellen. Der bisherige Download und der GitHub-Build verwenden unterschiedliche Windows-SDKs. Bei der Prüfung einer vorhandenen Installation bleibt die jeweilige Datei erhalten. Eine unbekannte Prüfsumme blockiert weiterhin die Änderung.
 
@@ -26,6 +26,8 @@ Die Oberfläche liegt in `setup/Patcher.xaml`. Beim Erstellen zeichnet `setup/Ha
 ## Sprachen
 
 Das Setup liest `Game/Language/@SubtitleLanguage` zuerst aus `ConfigUser.xml` und dann aus `data/ini/ConfigDefault.xml`. Fehlt eine bekannte Textsprache, gilt die Sprache der Windows-Oberfläche. Bei einer anderen Windows-Sprache startet das Setup auf Englisch. Die Auswahl im Fenster gilt bis zum Schließen. Sie schreibt weder in die Spielkonfiguration noch in Steam.
+
+Die acht Flaggen in der Titelleiste sind Vektorgrafiken in `setup/Patcher.xaml`. Die Bezeichnungen wie `Flag.de` entsprechen den Sprachkürzeln in `setup/Localization.cs`. Jede Flagge zeigt den Namen der Sprache als Hinweis an. Der Name ist auch für die Sprachausgabe verfügbar.
 
 `setup/Languages.tsv` enthält die Beschriftungen, Hinweise und die Liste der Korrekturen in acht Sprachen. Die erste Zeile legt die Spaltenfolge fest. Bei Einträgen mit `N.` muss der deutsche Text mit dem entsprechenden Absatz aus `Spielkorrekturen.txt` übereinstimmen. Zeilenumbrüche innerhalb eines Absatzes werden dabei zu Leerzeichen. Die Tests im Paketbau prüfen die Übersetzungen, Platzhalter und die Suche in allen Sprachen mit einem eigenen Testprofil.
 

@@ -7,7 +7,7 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung.
 Du kannst deinen Spielstand weiterspielen.
 
-Das Setup hat die Dateiversion 0.5.1.0. Im Fenster siehst du die Patchversion 0.5.1.
+Das Setup hat die Dateiversion 0.5.1.1. Im Fenster siehst du die Patchversion 0.5.1.
 Wenn bereits 7 von 7 Dateien übereinstimmen, ist die Installation vollständig.
 
 Unter „Änderungen“ kannst du nach Quests, Figuren und Erfolgen suchen.
@@ -16,8 +16,9 @@ Die vollständige Liste findest du auch in Spielkorrekturen.txt.
 Sprachen
 --------
 
-Das Setup übernimmt die Textsprache von Risen 2. Die Auswahl oben rechts gilt für das
-laufende Setup. Sprache, Ton und Untertitel im Spiel bleiben dabei unverändert.
+Das Setup übernimmt die Textsprache von Risen 2. Mit einem Klick auf eine Flagge oben
+rechts wechselst du die Sprache für das laufende Setup. Die aktive Flagge ist golden
+unterstrichen. Sprache, Ton und Untertitel im Spiel bleiben dabei unverändert.
 Zur Auswahl stehen Deutsch, Englisch, Französisch, Italienisch, Spanisch (Spanien),
 Russisch, Polnisch und Tschechisch. Die Kurzanleitung INSTALL.txt liegt in allen acht
 Sprachen bei.

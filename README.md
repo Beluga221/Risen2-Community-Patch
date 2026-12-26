@@ -2,7 +2,7 @@
 
 # Risen 2 – Dark Waters · Community-Patch 0.5.1 (Beta)
 
-**[Risen 2 Community-Patch 0.5.1 für Windows herunterladen](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1-beta/Risen2-Community-Patch-0.5.1.0.zip.sha256) · [Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
+**[Risen 2 Community-Patch 0.5.1 für Windows herunterladen](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1.1-beta/Risen2-Community-Patch-0.5.1.1.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.1.1-beta/Risen2-Community-Patch-0.5.1.1.zip.sha256) · [Steam-Guide DE/EN](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
 
 Für die Steam-Version 1.0.1210.0 von Risen 2 – Dark Waters (Build 11478). Das Setup ist **nicht digital signiert**.
 
@@ -14,7 +14,7 @@ Deutsch · English · Français · Italiano · Español (España) · Русск�
 
 [Kurzanleitung in allen acht Sprachen](INSTALL.txt)
 
-Das Setup erkennt die Textsprache von Risen 2. Oben rechts kannst du die Sprache für das Setup, die Suche und alle Einträge unter **Änderungen** wechseln. Ton und Untertitel im Spiel bleiben unverändert.
+Das Setup erkennt die Textsprache von Risen 2. Klicke oben rechts auf eine der acht Flaggen, um die Sprache für das Setup, die Suche und die Liste unter **Änderungen** zu wechseln. Die aktive Sprache ist golden unterstrichen. Wenn du mit der Maus auf eine Flagge zeigst, erscheint der Sprachname. Ton und Untertitel im Spiel bleiben unverändert.
 
 [Installation](#installation) · [Spielkorrekturen](#spielkorrekturen) · [Steam-Erfolge](#steam-erfolge) · [Optionen](#optionale-einstellungen) · [Update und Deinstallation](#update-und-deinstallation) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)
 
@@ -32,7 +32,7 @@ Das Setup erkennt die Textsprache von Risen 2. Oben rechts kannst du die Sprache
 
 Mit **Strg+F** suchst du unter **Änderungen** nach Figuren, Quests oder Erfolgen. Nach einem Sprachwechsel in Steam reicht ein Klick auf **Prüfen**. Stimmen alle sieben Dateien überein, bist du fertig.
 
-Im Fenster steht **0.5.1**, die Dateiversion des Setups lautet **0.5.1.0**. Auf der [Downloadseite](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.1-beta) findest du **Risen2-Community-Patch-0.5.1.0.zip** und die zugehörige Prüfsumme. Die beiden „Source code“-Archive enthalten nur die Quellen.
+Im Fenster steht **0.5.1**, die Dateiversion des Setups lautet **0.5.1.1**. Auf der [Downloadseite](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.1.1-beta) findest du **Risen2-Community-Patch-0.5.1.1.zip** und die zugehörige Prüfsumme. Die beiden „Source code“-Archive enthalten nur die Quellen.
 
 [Signatur und Prüfung des Downloads](docs/Code-signing-policy.md) · [Sprachtest](docs/Sprachen.md)
 
@@ -152,7 +152,9 @@ Zum Abschalten der ersten drei Optionen schaltest du sie unter **Installation** 
 
 ### Update
 
-Beende Risen 2 und öffne das neue Setup. Wähle beide Bestandteile und klicke bei **Update verfügbar** auf **Einrichten**. Deine Zähler und Spielstände bleiben erhalten. Bei einer vollständigen Installation von 0.5.0 mit unveränderten Optionen wird nur das Textarchiv aktualisiert. Eine Deinstallation ist vorher nicht nötig.
+**Schon auf 0.5.1?** Für die neue Sprachleiste genügt das neue Setup. Wenn **7 von 7 Dateien** übereinstimmen, kannst du das Fenster schließen. Die sieben Patchdateien bleiben unverändert.
+
+Beende Risen 2 und öffne das neue Setup. Wähle beide Bestandteile und klicke bei **Update verfügbar** auf **Einrichten**. Deine Zähler und Spielstände bleiben erhalten. Eine Deinstallation ist vorher nicht nötig.
 
 Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren Spielständen ihren bisherigen Zustand behalten.
 

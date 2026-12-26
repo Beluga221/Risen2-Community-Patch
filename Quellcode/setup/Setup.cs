@@ -18,8 +18,8 @@ using System.Windows.Shell;
 using System.Xml;
 
 [assembly: AssemblyTitle("Risen 2 · Community-Patch")]
-[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".0")]
-[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".0")]
+[assembly: AssemblyVersion(CommunityPatch.Engine.Release+".1")]
+[assembly: AssemblyFileVersion(CommunityPatch.Engine.Release+".1")]
 [assembly: AssemblyProduct("Risen 2 Community-Patch")]
 [assembly: AssemblyDescription("Installation und Spieleinstellungen für Risen 2 – Dark Waters")]
 [assembly: TargetFramework(".NETFramework,Version=v4.7.2")]
@@ -163,6 +163,7 @@ namespace CommunityPatch
             else if(art.Width>=width)art.OpacityMask=null;
             Find<StackPanel>("Heading").Margin=new Thickness(Math.Max(gap,(width-1100)/2),6,0,0);
             Text("PatchName").FontSize=small || hero.Height<118?33:41;
+            ShowPart("LanguageName",!small);
             Find<Grid>("TabStrip").Margin=new Thickness(gap,0,gap,0);
             Find<Grid>("TabStrip").Height=height<580?44:52;
             double navGap=width<780?12:24;
@@ -186,7 +187,6 @@ namespace CommunityPatch
         }
         void KeyPressed(object sender,KeyEventArgs e)
         {
-            if(picker.IsDropDownOpen)return;
             if(e.Key==Key.Escape)
             {
                 if(Modal)HideDialog(false);

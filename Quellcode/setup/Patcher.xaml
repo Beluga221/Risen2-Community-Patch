@@ -135,30 +135,123 @@
       <Setter Property="MinWidth" Value="60"/><Setter Property="Padding" Value="11,0"/>
       <Setter Property="Foreground" Value="#C1CED7"/>
     </Style>
-    <Style x:Key="LanguagePicker" TargetType="ComboBox">
-      <Setter Property="Width" Value="135"/>
-      <Setter Property="Height" Value="34"/>
-      <Setter Property="FontSize" Value="13"/>
-      <Setter Property="Foreground" Value="{StaticResource FG}"/>
-      <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+    <!-- Small vector flags, keyed by setup language. All use a 36 x 24 view. -->
+    <DrawingBrush x:Key="Flag.de">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#080808" Geometry="M0 0 H36 V8 H0Z"/>
+          <GeometryDrawing Brush="#E12126" Geometry="M0 8 H36 V16 H0Z"/>
+          <GeometryDrawing Brush="#FFCE00" Geometry="M0 16 H36 V24 H0Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.en">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#123474" Geometry="M0 0 H36 V24 H0Z"/>
+          <GeometryDrawing Brush="White" Geometry="M0 0 H4 L36 21.3 V24 H32 L0 2.7Z"/>
+          <GeometryDrawing Brush="White" Geometry="M0 24 V21.3 L32 0 H36 V2.7 L4 24Z"/>
+          <GeometryDrawing Brush="#CF142B" Geometry="M0 0 L15 10 V11.8 L0 1.8Z M36 24 L21 14 V12.2 L36 22.2Z M36 0 H33.3 L21 8.2 V10Z M0 24 H2.7 L15 15.8 V14Z"/>
+          <GeometryDrawing Brush="White" Geometry="M14.5 0 H21.5 V8 H36 V16 H21.5 V24 H14.5 V16 H0 V8 H14.5Z"/>
+          <GeometryDrawing Brush="#CF142B" Geometry="M16 0 H20 V9.6 H36 V14.4 H20 V24 H16 V14.4 H0 V9.6 H16Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.fr">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#114497" Geometry="M0 0 H12 V24 H0Z"/>
+          <GeometryDrawing Brush="White" Geometry="M12 0 H24 V24 H12Z"/>
+          <GeometryDrawing Brush="#EF3340" Geometry="M24 0 H36 V24 H24Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.it">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#009246" Geometry="M0 0 H12 V24 H0Z"/>
+          <GeometryDrawing Brush="White" Geometry="M12 0 H24 V24 H12Z"/>
+          <GeometryDrawing Brush="#CE2B37" Geometry="M24 0 H36 V24 H24Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.es">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="#C60B1E" Geometry="M0 0 H36 V24 H0Z"/>
+          <GeometryDrawing Brush="#FFC400" Geometry="M0 6 H36 V18 H0Z"/>
+          <GeometryDrawing Brush="#AE1725" Geometry="M7.5 10 H12.5 V14 Q10 17 7.5 14Z M7.5 7 L9 8 L10 7 L11 8 L12.5 7 L12 9 H8Z"/>
+          <GeometryDrawing Brush="#FFF1C6" Geometry="M5.5 10 H6.8 V15 H5.5Z M13.2 10 H14.5 V15 H13.2Z M10 10 H12 V12 H10Z M8 12 H10 V14 H8Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.ru">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="White" Geometry="M0 0 H36 V8 H0Z"/>
+          <GeometryDrawing Brush="#1247A0" Geometry="M0 8 H36 V16 H0Z"/>
+          <GeometryDrawing Brush="#DB302B" Geometry="M0 16 H36 V24 H0Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.pl">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="White" Geometry="M0 0 H36 V12 H0Z"/>
+          <GeometryDrawing Brush="#DC143C" Geometry="M0 12 H36 V24 H0Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <DrawingBrush x:Key="Flag.cs">
+      <DrawingBrush.Drawing>
+        <DrawingGroup>
+          <GeometryDrawing Brush="White" Geometry="M0 0 H36 V12 H0Z"/>
+          <GeometryDrawing Brush="#D7141A" Geometry="M0 12 H36 V24 H0Z"/>
+          <GeometryDrawing Brush="#11457E" Geometry="M0 0 L18 12 0 24Z"/>
+        </DrawingGroup>
+      </DrawingBrush.Drawing>
+    </DrawingBrush>
+    <Style x:Key="LanguagePicker" TargetType="ListBox">
+      <Setter Property="KeyboardNavigation.TabNavigation" Value="Once"/>
+      <Setter Property="ItemsPanel">
+        <Setter.Value>
+          <ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBox">
+            <ItemsPresenter/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
       <Setter Property="ItemContainerStyle">
         <Setter.Value>
-          <Style TargetType="ComboBoxItem">
-            <Setter Property="Foreground" Value="{StaticResource FG}"/>
+          <Style TargetType="ListBoxItem">
+            <Setter Property="Width" Value="32"/>
+            <Setter Property="Height" Value="34"/>
             <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+            <Setter Property="ToolTipService.InitialShowDelay" Value="180"/>
+            <Setter Property="ToolTip" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="AutomationProperties.Name" Value="{Binding Content, RelativeSource={RelativeSource Self}}"/>
+            <Setter Property="AutomationProperties.HelpText" Value="{DynamicResource Lang.LanguageTip}"/>
             <Setter Property="Template">
               <Setter.Value>
-                <ControlTemplate TargetType="ComboBoxItem">
-                  <Border Name="Row" Background="Transparent" Padding="12,7">
-                    <ContentPresenter TextElement.Foreground="{TemplateBinding Foreground}"/>
-                  </Border>
+                <ControlTemplate TargetType="ListBoxItem">
+                  <Grid Background="Transparent">
+                    <Border Name="Highlight" CornerRadius="4" Margin="1,4"/>
+                    <Rectangle Width="18" Height="12" RadiusX="1.5" RadiusY="1.5" Fill="{TemplateBinding Background}"/>
+                    <Border Width="20" Height="14" CornerRadius="2" BorderThickness="1" BorderBrush="#38FFFFFF"/>
+                    <Border Name="Underline" Width="20" Height="3" VerticalAlignment="Bottom" CornerRadius="2,2,0,0"/>
+                  </Grid>
                   <ControlTemplate.Triggers>
                     <Trigger Property="IsSelected" Value="True">
-                      <Setter Property="Foreground" Value="{StaticResource Accent}"/>
-                      <Setter Property="FontWeight" Value="SemiBold"/>
+                      <Setter TargetName="Highlight" Property="Background" Value="#30F3C47C"/>
+                      <Setter TargetName="Underline" Property="Background" Value="{StaticResource Accent}"/>
                     </Trigger>
-                    <Trigger Property="IsHighlighted" Value="True">
-                      <Setter TargetName="Row" Property="Background" Value="#2B414F"/>
+                    <Trigger Property="IsMouseOver" Value="True">
+                      <Setter TargetName="Highlight" Property="Background" Value="#42FFFFFF"/>
                     </Trigger>
                   </ControlTemplate.Triggers>
                 </ControlTemplate>
@@ -167,44 +260,9 @@
           </Style>
         </Setter.Value>
       </Setter>
-      <Setter Property="Template">
-        <Setter.Value>
-          <ControlTemplate TargetType="ComboBox">
-            <Grid>
-              <ToggleButton Focusable="False" ClickMode="Press" Cursor="Hand"
-                  IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
-                <ToggleButton.Template>
-                  <ControlTemplate TargetType="ToggleButton">
-                    <Border Name="Fill" Background="#BC0B1C29"/>
-                    <ControlTemplate.Triggers>
-                      <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Fill" Property="Background" Value="#223A4A"/></Trigger>
-                      <Trigger Property="IsChecked" Value="True"><Setter TargetName="Fill" Property="Background" Value="#15232F"/></Trigger>
-                    </ControlTemplate.Triggers>
-                  </ControlTemplate>
-                </ToggleButton.Template>
-              </ToggleButton>
-              <Grid IsHitTestVisible="False" Margin="10,0">
-                <Path HorizontalAlignment="Left" VerticalAlignment="Center" Stroke="{StaticResource Accent}" StrokeThickness="1.2"
-                    Data="M1 8 A7 7 0 1 1 15 8 A7 7 0 1 1 1 8 M1 8 H15 M8 1 C4 4 4 12 8 15 C12 12 12 4 8 1"/>
-                <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" Margin="24,0,14,0" VerticalAlignment="Center"/>
-                <Path HorizontalAlignment="Right" VerticalAlignment="Center" Stroke="{StaticResource FG}" StrokeThickness="1.5" Data="M0 0 L4 4 8 0"/>
-              </Grid>
-              <Popup Name="PART_Popup" Placement="Bottom" Focusable="False" AllowsTransparency="True"
-                  IsOpen="{TemplateBinding IsDropDownOpen}">
-                <Border Background="{StaticResource Tile}" BorderBrush="{StaticResource Line}" BorderThickness="1" Padding="3"
-                    MinWidth="{TemplateBinding ActualWidth}">
-                  <ScrollViewer MaxHeight="{TemplateBinding MaxDropDownHeight}" VerticalScrollBarVisibility="Auto">
-                    <ItemsPresenter KeyboardNavigation.DirectionalNavigation="Contained"/>
-                  </ScrollViewer>
-                </Border>
-              </Popup>
-            </Grid>
-            <ControlTemplate.Triggers>
-              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".6"/></Trigger>
-            </ControlTemplate.Triggers>
-          </ControlTemplate>
-        </Setter.Value>
-      </Setter>
+      <Style.Triggers>
+        <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".6"/></Trigger>
+      </Style.Triggers>
     </Style>
     <Style x:Key="CaptionButton" TargetType="Button">
       <Setter Property="Height" Value="34"/><Setter Property="Width" Value="41"/>
@@ -446,8 +504,15 @@
           </Border.Background>
         </Border>
         <StackPanel Name="Caption" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
-          <ComboBox Name="SetupLanguage" Style="{StaticResource LanguagePicker}" MaxDropDownHeight="320"
-              ToolTip="{DynamicResource Lang.LanguageTip}" AutomationProperties.Name="{DynamicResource Lang.Language}"/>
+          <Border Background="#DD0B1C29" CornerRadius="0,0,0,7" Padding="5,0">
+            <StackPanel Orientation="Horizontal">
+              <TextBlock Name="LanguageName" Text="{Binding SelectedItem.Content, ElementName=SetupLanguage}"
+                  FontSize="13" Foreground="{StaticResource FG}" TextAlignment="Center" Width="74"
+                  ToolTip="{DynamicResource Lang.LanguageTip}"/>
+              <ListBox Name="SetupLanguage" Style="{StaticResource LanguagePicker}"
+                  AutomationProperties.Name="{DynamicResource Lang.Language}"/>
+            </StackPanel>
+          </Border>
           <Button Name="Mini" Style="{StaticResource CaptionButton}" Tag="{StaticResource Down}" ToolTip="{DynamicResource Lang.Minimize}" AutomationProperties.Name="{DynamicResource Lang.Minimize}"/>
           <Button Name="Maximize" Style="{StaticResource CaptionButton}" Tag="{StaticResource Max}" ToolTip="{DynamicResource Lang.Maximize}" AutomationProperties.Name="{DynamicResource Lang.Maximize}"/>
           <Button Name="Quit" Style="{StaticResource CaptionButton}" Tag="{StaticResource Exit}" Background="#CE4545" ToolTip="{DynamicResource Lang.Close}" AutomationProperties.Name="{DynamicResource Lang.Close}"/>

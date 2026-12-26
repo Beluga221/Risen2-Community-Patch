@@ -11,11 +11,13 @@ using System.Windows;
 using System.Windows.Automation;
 using System.Windows.Controls;
 using System.Windows.Interop;
+using System.Windows.Media;
 
 internal static partial class PatcherTests
 {
     static readonly string[] Languages={"German","English","French","Italian","Spanish","Russian","Polish","Czech"};
     static readonly string[] Locale={"de","en","fr","it","es","ru","pl","cs"};
+    static readonly string[] LanguageNames={"Deutsch","English","Français","Italiano","Español","Русский","Polski","Čeština"};
     static readonly string[] InstallLabel={"Einrichten","Install","Installer","Installa","Instalar","Установить","Zainstaluj","Instalovat"};
     static readonly string[] RatNames={"Friedhof der Kuscheltiere","Pet Cemetery","Cimetière des animaux","Cimitero degli animali",
         "Cementerio de mascotas","Санитар джунглей","Cmentarz dla zwierząt","Hřbitov mazlíčků"};
@@ -57,10 +59,33 @@ internal static partial class PatcherTests
     }
     static void CheckLanguage(int i,Dictionary<string,string[]> strings)
     {
-        Check(Get<ComboBox>("SetupLanguage").SelectedIndex==i && root.Language.IetfLanguageTag==Locale[i],"Sprache "+Locale[i]);
+        var picker=Get<ListBox>("SetupLanguage");
+        Check(picker.SelectedIndex==i && picker.SelectedItems.Count==1 && root.Language.IetfLanguageTag==Locale[i],"Sprache "+Locale[i]);
+        Check(Get<TextBlock>("LanguageName").Text==LanguageNames[i],"Aktive Sprache "+Locale[i]);
+        Check(AutomationProperties.GetName(picker)==strings["Language"][i],"Sprachwahl "+Locale[i]);
         Check((string)Get<RadioButton>("GraphicsTab").Content==strings["Graphics"][i],"Bild und Laden "+Locale[i]);
         Check(AutomationProperties.GetName(Get<CheckBox>("Counter"))==strings["Counters"][i],"Sprachausgabe "+Locale[i]);
         Check((string)Get<Button>("Browse").ToolTip==strings["BrowseHint"][i],"Hinweis "+Locale[i]);
+    }
+    static void CheckFlags()
+    {
+        var picker=Get<ListBox>("SetupLanguage");
+        var masthead=Get<Grid>("Masthead");
+        var heading=Get<StackPanel>("Heading");
+        var caption=Get<StackPanel>("Caption");
+        Check(heading.TranslatePoint(new Point(heading.ActualWidth,0),root).X<=caption.TranslatePoint(new Point(),root).X,
+              "Getrennte Titelleiste und Sprachwahl");
+        for(int i=0;i<Locale.Length;i++)
+        {
+            var item=(ListBoxItem)picker.Items[i];
+            Check(item.Background!=null && item.Background==root.Resources["Flag."+Locale[i]],"Flagge "+Locale[i]);
+            Check((string)item.ToolTip==LanguageNames[i] && AutomationProperties.GetName(item)==LanguageNames[i],"Sprachname "+Locale[i]);
+            // A visual hit test includes collapsed overlays. Check the title bar itself.
+            var center=item.TranslatePoint(new Point(item.ActualWidth/2,item.ActualHeight/2),masthead);
+            var hit=VisualTreeHelper.HitTest(masthead,center);
+            Check(!Visible("Overlay") && item.ActualWidth>=28 && item.ActualHeight>=28 && item.IsEnabled && item.IsHitTestVisible &&
+                hit!=null && picker.ContainerFromElement(hit.VisualHit)==item,"Anklickbare Flagge "+Locale[i]);
+        }
     }
     static void TestLanguages(Assembly assembly,object prefs,bool withGame)
     {
@@ -74,7 +99,7 @@ internal static partial class PatcherTests
             new WindowInteropHelper(win).EnsureHandle();
         }
         var strings=TestResources(assembly);
-        var picker=Get<ComboBox>("SetupLanguage");
+        var picker=Get<ListBox>("SetupLanguage");
         var query=Get<TextBox>("Query");
         var topics=Get<ListBox>("Topics");
         var config=Path.Combine(game,@"data\ini\ConfigDefault.xml");
@@ -121,7 +146,7 @@ internal static partial class PatcherTests
             {
                 Check(!Enabled("ApplyButton") && Title==strings["CannotInstall"][i],"Kein Spiel");
                 Click("CheckButton");
-                Check(Visible("Overlay") && Get<TextBlock>("DialogMessage").Text==strings["E.NoExe"][i],"Lokalisierter Fehler");
+                Check(Visible("Overlay") && !picker.IsEnabled && Get<TextBlock>("DialogMessage").Text==strings["E.NoExe"][i],"Lokalisierter Fehler");
                 Layout(718,410);Fits("Dismiss",718,410);
                 Click("Dismiss");
             }
@@ -175,6 +200,19 @@ internal static partial class PatcherTests
         Thread.CurrentThread.CurrentUICulture=CultureInfo.GetCultureInfo("de-DE");
         File.Delete(config);
         Call("LoadGame",game);CheckLanguage(0,strings);
+        foreach(int width in new[]{718,940})
+        {
+            Layout(width,width==718?410:688);
+            CheckFlags();
+            for(int i=1;i<=Locale.Length;i++)
+            {
+                var item=(ListBoxItem)picker.Items[i%Locale.Length];
+                item.IsSelected=true;Pump();
+                CheckLanguage(i%Locale.Length,strings);
+                Check(AutomationProperties.GetHelpText(item)==strings["LanguageTip"][i%Locale.Length],"Hinweis zur Sprachwahl");
+            }
+            picker.SelectedIndex=-1;Pump();CheckLanguage(0,strings);
+        }
         Choose("Sneak");
         Choose("GraphicsTab");Choose("WindowMode");
         picker.SelectedIndex=5;Pump();CheckLanguage(5,strings);
