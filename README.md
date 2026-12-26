@@ -2,11 +2,13 @@
 
 # Risen 2 – Dark Waters · Community-Patch 0.5.0 (Beta)
 
-**[Risen2-Community-Patch-0.5.0.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0-beta/Risen2-Community-Patch-0.5.0.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0-beta/Risen2-Community-Patch-0.5.0.zip.sha256) · [Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
+**[Risen2-Community-Patch-0.5.0.1.zip](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip)** · [SHA-256](https://github.com/Beluga221/Risen2-Community-Patch/releases/download/v0.5.0.1-beta/Risen2-Community-Patch-0.5.0.1.zip.sha256) · [Steam-Guide](https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371)
 
 **Für Risen 2 – Dark Waters unter Windows, Steam-Version 1.0.1210.0 (Build 11478).**
 
 Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, wenn du Risen 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung. Du kannst deinen Spielstand weiterspielen.
+
+**Setup 0.5.0.1** enthält die drei Bereiche **Installation**, **Bild & Laden** und **Änderungen**. Mit **Strg+F** durchsuchst du 41 Spielkorrekturen und 17 Steam-Erfolge. Im Fenster steht die Version des Spielpatches, **0.5.0**. Wenn bereits alle sieben Dateien stimmen, brauchst du nichts neu zu installieren.
 
 [Installation](#installation) · [Spielkorrekturen](#spielkorrekturen) · [Steam-Erfolge](#steam-erfolge) · [Optionen](#optionale-einstellungen) · [Update und Deinstallation](#update-und-deinstallation) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)
 
@@ -14,17 +16,21 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 
 1. Beende Risen 2 und behalte zur Sicherheit einen Spielstand auf einem eigenen Speicherplatz.
 2. Entpacke die ZIP-Datei außerhalb des Spielordners und öffne **Risen2-Community-Patch-Setup.exe**.
-3. Prüfe den Spielordner. Wenn du ihn selbst auswählst, nimm den Ordner **Risen 2**, in dem **system** liegt.
-4. Lass beide Bestandteile ausgewählt. Klicke auf **Einrichten** und anschließend auf **Prüfen**. Bei vollständiger Installation bestätigt das Setup **7 von 7 Dateien**.
-5. Schließe das Setup und starte Risen 2 über Steam.
+3. Prüfe unter **Installation** den Spielordner. Wenn du ihn selbst auswählst, nimm den Ordner **Risen 2**, in dem **system** liegt.
+4. Lass **Erfolgsfortschritt** und **Spielkorrekturen** ausgewählt. Klicke auf **Einrichten**. Das Setup prüft die Dateien automatisch.
+5. Sobald **7 von 7 Dateien** übereinstimmen, klicke auf **Fertig**. Starte Risen 2 wie gewohnt über Steam.
+
+Über **Prüfen** oder **F5** kannst du die Kontrolle wiederholen. Bei einem Konflikt zeigt **Details** die betroffene Datei an.
+
+![Vollständige Installation mit beiden Bestandteilen und sieben geprüften Dateien](docs/Installation.png)
 
 Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches Programm. Das Setup ist nicht digital signiert.
 
-Unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta) findest du das ZIP mit dem fertigen Setup. Die beiden „Source code“-Archive enthalten nur die Quellen.
+Unter [Releases](https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta) findest du das ZIP mit dem fertigen Setup. Die beiden „Source code“-Archive enthalten nur die Quellen.
 
 ## Spielkorrekturen
 
-*Die Liste enthält Details zu Quests und zur Handlung.*
+Unter **Änderungen** findest du die [Suche nach Figuren, Quests und Erfolgen](docs/Aenderungen.png). *Die Liste enthält Details zu Quests und zur Handlung.*
 
 ### Quests und Belohnungen
 
@@ -117,26 +123,28 @@ Ratten findest du unter „Ambienttiere“. Öffne die Datei nach dem nächsten 
 
 ## Optionale Einstellungen
 
-Die folgenden drei Optionen sind bei der ersten Installation ausgeschaltet. Wähle sie im Hauptfenster des Setups aus und klicke auf **Einrichten**.
+Die drei Schalter unter **Installation** setzen **Spielkorrekturen** voraus. Bei der ersten Installation sind sie aus. Mit **Einrichten** übernimmst du deine Auswahl.
 
 - **Türschwellen** – Wenn du beim Schleichen an einer Schwelle hängen bleibst, etwa im Haus mit Largos Stiefeln, kannst du den Geländeausgleich ausprobieren. Die Option ist experimentell.
 - **Taschendiebstahl** – Bei Hängern kannst du Carters Trinkanimation und die kurzen Ausrufe in 22 Diebstahlszenen überspringen. Beute, Ruhm und Voraussetzungen bleiben gleich.
 - **Bäume und Büsche** – Pflanzen bleiben länger in hoher Detailstufe. Dadurch fallen Größensprünge beim Näherkommen weniger auf. Das kann Leistung kosten.
 
-Schließe das Spiel. Öffne im Setup **Bild & Laden …**, wähle die gewünschte Einstellung und klicke auf **Übernehmen**. Für das 60-FPS-Limit muss **Erfolgsfortschritt und automatische Korrekturen** installiert sein.
+Beende Risen 2 und öffne **Bild & Laden**. Wähle die gewünschte Einstellung aus und klicke auf **Übernehmen**. Für **Auf 60 FPS begrenzen** muss der Bestandteil **Erfolgsfortschritt** installiert sein.
+
+![Fenstermodus, Speicherbedarf, Controller und 60-FPS-Limit im Reiter Bild und Laden](docs/Bild-und-Laden.png)
 
 - **60 FPS** – Begrenzt die Bildrate auf höchstens 60 Bilder pro Sekunde. Das kann auch bei blockierten Türschwellen helfen. Ein niedrigeres Limit bleibt erhalten.
 - **Speicherbedarf beim Laden** – Begrenzt die Cache-Stufe auf höchstens „Mittel“. Das kann bei Speicherknappheit beim Schnellladen oder auf Schiffsreisen helfen. Texturen können später erscheinen.
 - **Schwarzes Bild** – Wenn du das Intro hörst, aber kein Bild siehst, kannst du Risen 2 in einem zentrierten Fenster mit bis zu 1280 × 720 Pixeln starten.
 - **Kamera mit Controller** – Bei ruckelnden Schwenks kannst du die Bildfrequenz des Bildschirms als Zielwert ausprobieren. Diese Einstellung und das 60-FPS-Limit schließen sich gegenseitig aus.
 
-Zum Abschalten der ersten drei Optionen entfernst du die Häkchen und klickst erneut auf **Einrichten**. Die persönlichen Einstellungen unter **Bild & Laden …** lassen sich dort über **Zurücksetzen** zurücknehmen.
+Zum Abschalten der ersten drei Optionen schaltest du sie unter **Installation** aus und klickst erneut auf **Einrichten**. Unter **Bild & Laden** stellst du mit **Zurücksetzen** die gesicherten Werte wieder her.
 
 ## Update und Deinstallation
 
 ### Update
 
-Beende Risen 2 und richte mit dem neuen Setup beide Bestandteile zusammen ein. Deine Zähler bleiben erhalten. Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren Spielständen ihren bisherigen Zustand behalten.
+Wenn bei der Prüfung Dateien fehlen oder ein Update verfügbar ist, beende Risen 2, wähle beide Bestandteile aus und klicke auf **Einrichten**. Deine Zähler bleiben erhalten. Bereits abgeschlossene Gespräche und geplünderte Truhen können in älteren Spielständen ihren bisherigen Zustand behalten.
 
 ### Sicherung
 
@@ -146,7 +154,7 @@ Sichere vor einem Update oder PC-Wechsel zusätzlich zu deinen Spielständen den
 
 ### Deinstallation
 
-Beende Risen 2. Wenn du auch die persönlichen Einstellungen zurücknehmen möchtest, wähle im Setup zuerst **Bild & Laden … → Zurücksetzen**. Wähle anschließend im Hauptfenster beide Bestandteile und klicke auf **Entfernen**. Spielstände und Erfolgsprofil bleiben erhalten.
+Beende Risen 2. Möchtest du auch die persönlichen Einstellungen zurücknehmen, wähle zuerst **Bild & Laden** und **Zurücksetzen**. Wähle dann unter **Installation** beide Bestandteile aus, klicke auf **Entfernen** und bestätige die [Rückfrage](docs/Entfernen.png). Spielstände und Erfolgsprofil bleiben erhalten.
 
 ## Hinweise zur Beta
 

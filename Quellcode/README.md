@@ -4,7 +4,7 @@ Die [Anleitung mit allen Spielkorrekturen](https://github.com/Beluga221/Risen2-C
 
 ## Für die Entwicklung
 
-Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bibliotheken und der C#-Compiler des .NET Frameworks benötigt. Führe die Befehle in PowerShell im Ordner `Quellcode` aus.
+Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bibliotheken und .NET Framework 4.7.2 oder neuer mit WPF und C#-Compiler benötigt. Führe die Befehle in PowerShell im Ordner `Quellcode` aus.
 
 ```powershell
 .\Build.ps1
@@ -12,6 +12,10 @@ Für den Build werden Visual Studio C++ Build Tools, ein Windows SDK mit x86-Bib
 ```
 
 Der erste Aufruf kompiliert das Spielmodul und prüft Zähler, Profil, Bildrate, Einstellungen und die automatischen Korrekturen. Die Tests für Pistolen und Unterricht verwenden simulierte Inventare und Lektionsdaten. Der zweite Aufruf erzeugt zusätzlich das Setup und die ZIP-Datei samt Prüfsumme. Der Build prüft den mitgelieferten Loader und seine Lizenz.
+
+Das Setup trägt die Dateiversion 0.5.0.1. Die Anzeige im Fenster bezieht sich auf den installierten Community-Patch 0.5.0. Der Paketbau erzeugt `Risen2-Community-Patch-0.5.0.1.zip`.
+
+Die Oberfläche liegt in `setup/Patcher.xaml`. Beim Erstellen zeichnet `setup/Harbour.cs` das Küstenmotiv und das Programmsymbol. Das Setup enthält die Oberfläche, die Grafiken und die vollständige Liste aus `Spielkorrekturen.txt`. Die Suche unter „Änderungen“ liest nur diesen eingebetteten Text.
 
 ## Installation testen
 
@@ -23,5 +27,6 @@ Passe den Beispielpfad an deine Installation an. Das Skript arbeitet mit einer s
 
 - Mit `-Python 'C:\Pfad\python.exe'` prüft das Skript zusätzlich die Spieldaten. Der Leser benötigt Python 3.9 oder neuer und verwendet nur die Standardbibliothek.
 - Mit `-Vorversion` kannst du eine Liste vertrauenswürdiger früherer Setup-Dateien für Update- und Rücknahmetests angeben.
+- Mit `-Oberflaeche` testet das Skript die Fenster der fertig gebauten EXE in fünf Größen. Es verwendet eine eigene Spielkopie und ein leeres Testprofil. Geprüft werden unter anderem die Bestandteile, die Volltextsuche, die Einstellungen, das Abbrechen, das Entfernen und der Schutz fremder Moddateien.
 
 [Prüfergebnisse und Grenzen der Beta](https://github.com/Beluga221/Risen2-Community-Patch/blob/main/docs/Pruefbericht.md) · [Fehler melden](https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose)

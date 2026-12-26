@@ -139,8 +139,12 @@ namespace CommunityPatch
         internal static void Closed()
         {
             foreach (string app in new[] {"Risen2","Risen2-Fortschritt"})
-                if (Process.GetProcessesByName(app).Length>0)
-                    throw new IOException("Zum Ändern bitte Risen 2 und den früheren Zähler schließen.");
+            {
+                var running=Process.GetProcessesByName(app);
+                foreach(var process in running) process.Dispose();
+                if(running.Length>0)
+                    throw new IOException("Bitte beende "+(app=="Risen2"?"Risen 2":app)+", bevor du Änderungen übernimmst.");
+            }
         }
         static void CheckLoader(string root)
         {
@@ -277,13 +281,29 @@ namespace CommunityPatch
             catch(UnauthorizedAccessException) {return false;}
             catch(System.Security.SecurityException) {return false;}
         }
+        // The installer can show a compact status without parsing translated messages.
+        internal sealed class Inspection
+        {
+            public int Required, Present, Pending;
+            public bool Older, Different;
+        }
+        internal static Inspection Inspect(string folder,int selected,int options,bool forRemoval=false)
+        {
+            var report=new Inspection();
+            Execute(folder,forRemoval?"Entfernen":"Pruefen",selected,options,report);
+            return report;
+        }
         public static string RunWithOptions(string folder,string action,int selected,int options)
+        {
+            return Execute(folder,action,selected,options,null);
+        }
+        static string Execute(string folder,string action,int selected,int options,Inspection report)
         {
             if(options<0 || options>7) throw new ArgumentException("Ungültige Spieloptionen.");
             bool remove=action=="Entfernen", check=action=="Pruefen";
             if(!check && !remove && action!="Installieren") throw new ArgumentException("Unbekannte Aktion.");
             if(selected<1 || selected>3) throw new ArgumentException("Bitte einen Bestandteil auswählen.");
-            if(!check) Closed();
+            if(!check && report==null) Closed();
             string root=GameFolder(folder,remove);
             if((selected&Fixes)!=0 && !remove) CheckArchives(root);
             if((selected&Counter)!=0) CheckLoader(root);
@@ -311,8 +331,17 @@ namespace CommunityPatch
                 }
                 if(remove ? present : old!=item.Target(options)) todo.Add(item);
             }
-            if(check)
+            if(check || report!=null)
             {
+                if(report!=null)
+                {
+                    report.Required=active.Length;
+                    report.Present=prior.Values.Count(v=>v!=null);
+                    report.Pending=todo.Count;
+                    report.Older=archives030 || archives040 || oldCounter || counter401 || counter402 || counter403;
+                    report.Different=todo.Any(p=>prior[p]!=null);
+                    return null;
+                }
                 if(counter403 && !archives030)
                     return "Community-Patch 0.4.3 erkannt. Mit „Einrichten“ auf "+Release+" aktualisieren. Für die ursprüngliche Beute und das Händlerangebot auch „Spielkorrekturen“ auswählen. Die Zähler bleiben erhalten.";
                 if(counter402 && !archives030)

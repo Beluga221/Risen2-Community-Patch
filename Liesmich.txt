@@ -7,7 +7,11 @@ Mit dem Community-Patch behältst du deinen Fortschritt bei 17 Steam-Erfolgen, w
 2 beendest. Der Patch behebt außerdem Fehler bei Quests, Begleitern, Lehrern und Ausrüstung.
 Du kannst deinen Spielstand weiterspielen.
 
-Alle Änderungen und die Liste der 17 Erfolge findest du in Spielkorrekturen.txt.
+Das Setup hat die Dateiversion 0.5.0.1. Im Fenster siehst du die Patchversion 0.5.0.
+Wenn bereits 7 von 7 Dateien übereinstimmen, ist die Installation vollständig.
+
+Unter „Änderungen“ kannst du nach Quests, Figuren und Erfolgen suchen.
+Die vollständige Liste findest du auch in Spielkorrekturen.txt.
 
 Installation
 ------------
@@ -18,9 +22,10 @@ Installation
    Risen2-Community-Patch-Setup.exe.
 3. Prüfe den Spielordner. Wenn du ihn selbst auswählst, nimm den Ordner Risen 2, in dem
    system liegt.
-4. Lass beide Bestandteile ausgewählt. Klicke auf Einrichten und anschließend auf Prüfen.
-   Bei vollständiger Installation bestätigt das Setup 7 von 7 Dateien.
-5. Schließe das Setup und starte Risen 2 über Steam.
+4. Lass beide Bestandteile ausgewählt und klicke auf „Einrichten“. Das Setup prüft
+   die Installation automatisch. Bei vollständiger Installation stimmen 7 von 7 Dateien
+   überein. Über „Prüfen“ kannst du die Kontrolle jederzeit wiederholen.
+5. Klicke auf „Fertig“ und starte Risen 2 über Steam.
 
 Der Zähler läuft direkt im Spiel. Du brauchst keinen zweiten Patch und kein zusätzliches
 Programm. Das Setup ist nicht digital signiert.
@@ -59,14 +64,16 @@ Ordner. Der Patch überträgt ihn nicht über Steam Cloud.
 Deinstallation
 
 Beende Risen 2. Wenn du auch die persönlichen Einstellungen zurücknehmen möchtest, wähle im
-Setup zuerst Bild & Laden … → Zurücksetzen. Wähle anschließend im Hauptfenster beide
-Bestandteile und klicke auf Entfernen. Spielstände und Erfolgsprofil bleiben erhalten.
+Setup zuerst „Bild & Laden“ und dann „Zurücksetzen“. Wähle anschließend unter
+„Installation“ beide Bestandteile und klicke auf „Entfernen“. Spielstände und
+Erfolgsprofil bleiben erhalten.
 
 Optionen
 --------
 
-Die drei Häkchen im Hauptfenster betreffen Schleichen, Taschendiebstahl und Pflanzen. Das
-60-FPS-Limit und den Fenstermodus findest du unter „Bild & Laden …“.
+Die drei Schalter unter „Installation“ betreffen Schleichen, Taschendiebstahl und Pflanzen.
+Sie setzen „Spielkorrekturen“ voraus. Das 60-FPS-Limit und den Fenstermodus findest du
+unter „Bild & Laden“.
 
 Hinweise zur Beta
 -----------------
@@ -88,6 +95,6 @@ letzten Schritte vor dem Fehler.
 
 https://github.com/Beluga221/Risen2-Community-Patch/issues/new/choose
 
-https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0-beta
+https://github.com/Beluga221/Risen2-Community-Patch/releases/tag/v0.5.0.1-beta
 
 https://steamcommunity.com/sharedfiles/filedetails/?id=3863719371

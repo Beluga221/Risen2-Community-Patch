@@ -1,0 +1,630 @@
+<Grid xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Name="Surface"
+      UseLayoutRounding="True" SnapsToDevicePixels="True" Background="#0C1620"
+      TextElement.FontFamily="Segoe UI" TextElement.FontSize="14" TextElement.Foreground="#F0F3F4"
+      TextOptions.TextFormattingMode="Display" TextOptions.TextRenderingMode="ClearType">
+  <Grid.Resources>
+    <SolidColorBrush x:Key="Ink" Color="#0E1923"/>
+    <SolidColorBrush x:Key="Tile" Color="#15232F"/>
+    <SolidColorBrush x:Key="Line" Color="#30424F"/>
+    <SolidColorBrush x:Key="FG" Color="#EDF2F5"/>
+    <SolidColorBrush x:Key="Hint" Color="#ACBDC9"/>
+    <SolidColorBrush x:Key="Accent" Color="#F3C47C"/>
+    <SolidColorBrush x:Key="Good" Color="#72D4B0"/>
+    <SolidColorBrush x:Key="Problem" Color="#FFAB94"/>
+    <SolidColorBrush x:Key="Info" Color="#91C8E6"/>
+    <SolidColorBrush x:Key="Button" Color="#1C2C39"/>
+    <PathGeometry x:Key="Package" Figures="M3 6.6 L12 2 21 6.6 21 17 12 22 3 17 Z M3 6.6 L12 11.6 21 6.6 M12 11.6 L12 22 M7.5 4.3 L16.5 9.1"/>
+    <PathGeometry x:Key="Monitor" Figures="M4 3.5 H20 Q22 3.5 22 5.5 V15 Q22 17 20 17 H4 Q2 17 2 15 V5.5 Q2 3.5 4 3.5 Z M12 17 V21 M7.5 21 H16.5"/>
+    <PathGeometry x:Key="Folder" Figures="M2 9 V6 Q2 4 4 4 H9 L11.5 6.5 H19 Q21 6.5 21 8.5 V10 M2 9 H21 Q23 9 22.5 11 L21 18 Q20.7 20 19 20 H4 Q2 20 2 18 Z"/>
+    <PathGeometry x:Key="Trophy" Figures="M6 3 H18 V8 C18 12 15 15 12 15 C9 15 6 12 6 8 Z M6 5 H2 V7 Q2 11 7 11 M18 5 H22 V7 Q22 11 17 11 M12 15 V19 M9 19 H15 L17 21 H7 Z"/>
+    <PathGeometry x:Key="Tool" Figures="M20.5 3.5 L16.8 7.3 14.1 7 13.8 4.4 16.4 1.8 C11 1 7.5 5.5 9.3 10 L2.8 16.5 C0 19.3 4.2 23.5 7 20.7 L13.5 14.2 C19.8 15.9 23.6 9.1 20.5 3.5 Z M5.3 18.3 L5.55 18.05"/>
+    <PathGeometry x:Key="Trash" Figures="M3.3 6 H20.7 M9 6 V3 H15 V6 M5.5 6 L6.5 20 Q6.5 21 8 21 H16 Q17.5 21 17.5 20 L18.5 6 M10 10 V17 M14 10 V17"/>
+    <PathGeometry x:Key="Search" Figures="M17 10 A7 7 0 1 1 3 10 A7 7 0 1 1 17 10 Z M15.5 15.5 L21 21 M6.8 10 L9.3 12.5 13.5 8"/>
+    <PathGeometry x:Key="Magnifier" Figures="M17 10 A7 7 0 1 1 3 10 A7 7 0 1 1 17 10 Z M15.5 15.5 L21 21"/>
+    <PathGeometry x:Key="Book" Figures="M12 6 Q7 3 2 4 V18 Q7 17 12 20 Q17 17 22 18 V4 Q17 3 12 6 V20"/>
+    <PathGeometry x:Key="Back" Figures="M10 5 L3 12 10 19 M3 12 H21"/>
+    <PathGeometry x:Key="Install" Figures="M12 2 V15 M6.5 9.5 L12 15 17.5 9.5 M3 14.5 V19 Q3 21 5 21 H19 Q21 21 21 19 V14.5"/>
+    <PathGeometry x:Key="Tick" Figures="M4.5 12 L9.4 17 20 6.5"/>
+    <PathGeometry x:Key="Alert" Figures="M12 4 V13 M12 18.5 V19"/>
+    <PathGeometry x:Key="Mark" Figures="M12 10 V18 M12 5 V5.4"/>
+    <PathGeometry x:Key="Reset" Figures="M4 9 A8.5 8.5 0 1 1 4.4 16 M4 3 V9 H10"/>
+    <PathGeometry x:Key="Exit" Figures="M5 5 L19 19 M19 5 L5 19"/>
+    <PathGeometry x:Key="Down" Figures="M4 12 H20"/>
+    <PathGeometry x:Key="Max" Figures="M5 5 H19 V19 H5Z"/>
+    <PathGeometry x:Key="Restore" Figures="M8 8 V4 H20 V16 H16 M4 8 H16 V20 H4Z"/>
+    <PathGeometry x:Key="Speed" Figures="M4 18 A10 10 0 1 1 20 18 Z M12 14 L17.5 8.5 M6 12 L7 12 M12 6 V7"/>
+    <PathGeometry x:Key="Controller" Figures="M7 6 C3 6 2 11 1.5 17 Q1.5 22 5.5 18 L8 15.7 H16 L18.5 18 Q22.5 22 22.5 17 C22 11 21 6 17 6 Z M5.5 10.8 H10 M7.7 8.6 V13 M15.5 11 L15.6 11 M18 9 L18.1 9"/>
+    <PathGeometry x:Key="Window" Figures="M2.5 4 H21.5 V20 H2.5 Z M2.5 8 H21.5 M15 6 H15.1 M18.5 6 H18.6"/>
+    <PathGeometry x:Key="Chip" Figures="M5 5 H19 V19 H5 Z M9 9 H15 V15 H9 Z M9 2 V5 M15 2 V5 M9 19 V22 M15 19 V22 M2 9 H5 M2 15 H5 M19 9 H22 M19 15 H22"/>
+    <Style x:Key="Icon" TargetType="Path">
+      <Setter Property="Stroke" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=Control}}"/>
+      <Setter Property="StrokeThickness" Value="1.7"/>
+      <Setter Property="StrokeStartLineCap" Value="Round"/>
+      <Setter Property="StrokeEndLineCap" Value="Round"/>
+      <Setter Property="StrokeLineJoin" Value="Round"/>
+      <Setter Property="Width" Value="24"/><Setter Property="Height" Value="24"/>
+      <Setter Property="SnapsToDevicePixels" Value="False"/>
+    </Style>
+    <Style TargetType="TextBlock">
+      <Setter Property="TextWrapping" Value="Wrap"/>
+      <Setter Property="VerticalAlignment" Value="Center"/>
+    </Style>
+    <Style x:Key="Section" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FontSize" Value="16"/>
+    </Style>
+    <Style x:Key="Description" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Foreground" Value="{StaticResource Hint}"/>
+      <Setter Property="LineHeight" Value="18"/>
+      <Setter Property="Margin" Value="0,4,0,0"/>
+    </Style>
+    <Style x:Key="KeyboardRing">
+      <Setter Property="Control.Template">
+        <Setter.Value>
+          <ControlTemplate>
+            <Border CornerRadius="7" Margin="1" BorderThickness="1.75" BorderBrush="#A7E4DE" IsHitTestVisible="False"/>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ToolTip">
+      <Setter Property="MaxWidth" Value="400"/>
+      <Setter Property="Foreground" Value="{StaticResource FG}"/>
+      <Setter Property="Background" Value="#1B2F3E"/>
+      <Setter Property="BorderBrush" Value="#526D7F"/>
+      <Setter Property="FontFamily" Value="Segoe UI"/>
+      <Setter Property="FontSize" Value="13"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ToolTip">
+            <Border CornerRadius="5" BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"
+                Background="{TemplateBinding Background}" Padding="11,8">
+              <TextBlock Text="{Binding Content, RelativeSource={RelativeSource TemplatedParent}}" TextWrapping="Wrap" LineHeight="18"/>
+            </Border>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="ButtonStyle" TargetType="Button">
+      <Setter Property="Background" Value="{StaticResource Button}"/>
+      <Setter Property="Foreground" Value="{StaticResource FG}"/>
+      <Setter Property="BorderBrush" Value="#3D5261"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+      <Setter Property="Height" Value="42"/>
+      <Setter Property="MinWidth" Value="108"/>
+      <Setter Property="Padding" Value="16,0"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Grid>
+              <Border x:Name="Box" Background="{TemplateBinding Background}" CornerRadius="6"
+                  BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}"/>
+              <Border x:Name="LightBox" CornerRadius="6"/>
+              <StackPanel HorizontalAlignment="Center" Orientation="Horizontal" Margin="{TemplateBinding Padding}"
+                  VerticalAlignment="Center" IsHitTestVisible="False">
+                <Viewbox Name="Figure" Width="19" Height="19" Margin="0,1,8,0">
+                  <Path Style="{StaticResource Icon}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.85"/>
+                </Viewbox>
+                <ContentPresenter VerticalAlignment="Center" RecognizesAccessKey="True"/>
+              </StackPanel>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="Tag" Value="{x:Null}"><Setter TargetName="Figure" Property="Visibility" Value="Collapsed"/></Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="LightBox" Property="Background" Value="#19FFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="LightBox" Property="Background" Value="#29000000"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value="0.43"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Primary" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+      <Setter Property="Background" Value="{StaticResource Accent}"/>
+      <Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="Foreground" Value="#132431"/>
+      <Setter Property="BorderBrush" Value="#FAD296"/>
+      <Setter Property="MinWidth" Value="142"/>
+    </Style>
+    <Style x:Key="TextButton" TargetType="Button" BasedOn="{StaticResource ButtonStyle}">
+      <Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/>
+      <Setter Property="MinWidth" Value="60"/><Setter Property="Padding" Value="11,0"/>
+      <Setter Property="Foreground" Value="#C1CED7"/>
+    </Style>
+    <Style x:Key="CaptionButton" TargetType="Button">
+      <Setter Property="Height" Value="34"/><Setter Property="Width" Value="41"/>
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Foreground" Value="#EEF3F5"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="Button">
+            <Border Name="Surface" Background="#6904111A">
+              <Viewbox Width="17" Height="17" VerticalAlignment="Center" HorizontalAlignment="Center">
+                <Path Style="{StaticResource Icon}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}" StrokeThickness="1.8"/>
+              </Viewbox>
+            </Border>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Surface" Property="Background" Value="{Binding Background, RelativeSource={RelativeSource TemplatedParent}}"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Surface" Property="Opacity" Value=".72"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+      <Setter Property="Background" Value="#75091C2C"/>
+    </Style>
+    <Style x:Key="Nav" TargetType="RadioButton">
+      <Setter Property="GroupName" Value="Pages"/>
+      <Setter Property="VerticalAlignment" Value="Stretch"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Foreground" Value="{StaticResource Hint}"/>
+      <Setter Property="FontWeight" Value="SemiBold"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="RadioButton">
+            <Grid Background="Transparent">
+              <StackPanel Orientation="Horizontal" Margin="6,0" VerticalAlignment="Center">
+                <Viewbox Width="20" Height="20" Margin="0,1,9,0">
+                  <Path Style="{StaticResource Icon}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{TemplateBinding Foreground}"/>
+                </Viewbox>
+                <ContentPresenter VerticalAlignment="Center"/>
+              </StackPanel>
+              <Border Name="Underline" VerticalAlignment="Bottom" Height="3" CornerRadius="2,2,0,0"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="White"/></Trigger>
+              <Trigger Property="IsChecked" Value="True"><Setter TargetName="Underline" Property="Background" Value="{StaticResource Accent}"/><Setter Property="Foreground" Value="{StaticResource Accent}"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".54"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="ChoiceBase" TargetType="CheckBox">
+      <Setter Property="FontSize" Value="15"/>
+      <Setter Property="Foreground" Value="{StaticResource FG}"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Background" Value="{StaticResource Tile}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+      <Setter Property="BorderThickness" Value="1"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+      <Setter Property="VerticalContentAlignment" Value="Center"/>
+      <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+    </Style>
+    <Style x:Key="Choice" TargetType="CheckBox" BasedOn="{StaticResource ChoiceBase}">
+      <Setter Property="MinHeight" Value="94"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid>
+              <Border Name="Plate" CornerRadius="8" Background="{TemplateBinding Background}"
+                BorderThickness="1" BorderBrush="{TemplateBinding BorderBrush}"/>
+              <Border Name="Highlight" CornerRadius="8"/>
+              <Grid Margin="17,12,16,12" VerticalAlignment="Center">
+                <Grid.ColumnDefinitions>
+                  <ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                <Viewbox Width="26" Height="26" Margin="0,-1,14,0" VerticalAlignment="Top">
+                  <Path Name="Emblem" Style="{StaticResource Icon}" Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}" Stroke="{StaticResource Hint}"/>
+                </Viewbox>
+                <ContentPresenter Grid.Column="1" VerticalAlignment="Center"/>
+                <Border Grid.Column="2" x:Name="Box" Width="21" Height="21" VerticalAlignment="Center"
+                  CornerRadius="5" Margin="12,0,0,0" Background="#0F1B25" BorderBrush="#68808F" BorderThickness="1.5">
+                  <Viewbox Width="17" Height="17">
+                    <Path x:Name="Check" Visibility="Hidden" Style="{StaticResource Icon}" Data="{StaticResource Tick}" Stroke="#0F2434" StrokeThickness="3"/>
+                  </Viewbox>
+                </Border>
+              </Grid>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Emblem" Property="Stroke" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Box" Property="Background" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Box" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Box" Property="BorderThickness" Value="0"/>
+                <Setter TargetName="Plate" Property="BorderBrush" Value="#54636B"/>
+                <Setter TargetName="Plate" Property="Background" Value="#192A37"/>
+                <Setter TargetName="Check" Property="Visibility" Value="Visible"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True">
+                <Setter TargetName="Plate" Property="BorderBrush" Value="#D6B47F"/>
+                <Setter TargetName="Highlight" Property="Background" Value="#0CFFFFFF"/>
+              </Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Highlight" Property="Background" Value="#1B000000"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".62"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Switch" TargetType="CheckBox" BasedOn="{StaticResource ChoiceBase}">
+      <Setter Property="MinHeight" Value="64"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="CheckBox">
+            <Grid Background="Transparent">
+              <Border Name="Highlight" Margin="3" CornerRadius="5"/>
+              <Grid Margin="16,8">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <ContentPresenter VerticalAlignment="Center"/>
+                <Border Grid.Column="1" x:Name="Bar" Width="38" Height="21" CornerRadius="11"
+                  Margin="10,0,0,0" VerticalAlignment="Center" Background="#364B5C" BorderBrush="#657F91" BorderThickness="1">
+                  <Ellipse Name="Thumb" Height="13" Width="13" Margin="3,0" HorizontalAlignment="Left" Fill="#E3EAF1"/>
+                </Border>
+              </Grid>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsChecked" Value="True">
+                <Setter TargetName="Bar" Property="Background" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Bar" Property="BorderThickness" Value="0"/>
+                <Setter TargetName="Thumb" Property="Margin" Value="4,0"/>
+                <Setter TargetName="Bar" Property="BorderBrush" Value="{StaticResource Accent}"/>
+                <Setter TargetName="Thumb" Property="HorizontalAlignment" Value="Right"/>
+                <Setter TargetName="Thumb" Property="Fill" Value="#142330"/>
+              </Trigger>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Highlight" Property="Background" Value="#0FFFFFFF"/></Trigger>
+              <Trigger Property="IsPressed" Value="True"><Setter TargetName="Highlight" Property="Background" Value="#13000000"/></Trigger>
+              <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".56"/><Setter Property="Cursor" Value="Arrow"/></Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="ItemTitle" TargetType="TextBlock" BasedOn="{StaticResource Section}">
+      <Setter Property="FontSize" Value="15"/>
+    </Style>
+    <Style x:Key="Subline" TargetType="TextBlock" BasedOn="{StaticResource Description}">
+      <Setter Property="Margin" Value="0,2,0,0"/>
+    </Style>
+    <Style x:Key="RailButton" TargetType="RepeatButton">
+      <Setter Property="Focusable" Value="False"/>
+      <Setter Property="Template">
+        <Setter.Value><ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"/></ControlTemplate></Setter.Value>
+      </Setter>
+    </Style>
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="13"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ScrollBar">
+            <Track Name="PART_Track" IsDirectionReversed="True" Margin="0,3" Orientation="Vertical">
+              <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource RailButton}" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+              <Track.Thumb>
+                <Thumb MinHeight="26">
+                  <Thumb.Template>
+                    <ControlTemplate TargetType="Thumb">
+                      <Border Name="Slider" Margin="3,1" CornerRadius="4" Background="#547080"/>
+                      <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Slider" Property="Background" Value="#9CB1BE"/></Trigger>
+                      </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                  </Thumb.Template>
+                </Thumb>
+              </Track.Thumb>
+              <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource RailButton}" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+            </Track>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+    <Style x:Key="Topic" TargetType="ListBoxItem">
+      <Setter Property="Foreground" Value="#D2DDE5"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="FocusVisualStyle" Value="{StaticResource KeyboardRing}"/>
+      <Setter Property="Margin" Value="0,1"/>
+      <Setter Property="Template">
+        <Setter.Value>
+          <ControlTemplate TargetType="ListBoxItem">
+            <Grid>
+              <Border Name="Surface" CornerRadius="5" Background="Transparent"/>
+              <Border Name="Marker" HorizontalAlignment="Left" Width="3" Margin="0,5" CornerRadius="2"/>
+              <ContentPresenter VerticalAlignment="Center" Margin="13,5,10,5"/>
+            </Grid>
+            <ControlTemplate.Triggers>
+              <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Surface" Property="Background" Value="#172937"/></Trigger>
+              <Trigger Property="IsSelected" Value="True">
+                <Setter Property="Foreground" Value="{StaticResource Accent}"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter TargetName="Surface" Property="Background" Value="#1C3442"/>
+                <Setter TargetName="Marker" Property="Background" Value="{StaticResource Accent}"/>
+              </Trigger>
+            </ControlTemplate.Triggers>
+          </ControlTemplate>
+        </Setter.Value>
+      </Setter>
+    </Style>
+  </Grid.Resources>
+  <Border Name="Frame" BorderBrush="#425463" BorderThickness="1">
+    <Grid>
+      <Grid.RowDefinitions>
+        <RowDefinition Height="Auto"/><RowDefinition/>
+      </Grid.RowDefinitions>
+      <Grid Name="Masthead" Height="162" ClipToBounds="True" Background="#0A1E2D">
+        <Image Name="Coast" Stretch="UniformToFill" RenderOptions.BitmapScalingMode="HighQuality" Focusable="False"
+            HorizontalAlignment="Right" VerticalAlignment="Center" IsHitTestVisible="False"/>
+        <Border>
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="#76051521" Offset="0"/>
+              <GradientStop Color="#58051521" Offset="0.35"/>
+              <GradientStop Color="#00051521" Offset=".62"/>
+            </LinearGradientBrush>
+          </Border.Background>
+        </Border>
+        <StackPanel Name="Heading" Margin="32,6,0,0" VerticalAlignment="Center" HorizontalAlignment="Left">
+          <StackPanel Orientation="Horizontal" Margin="3,0,0,5">
+            <TextBlock Text="R I S E N   2" FontSize="13" FontWeight="Bold" Foreground="{StaticResource Accent}"/>
+            <Path Data="M0 5 H11 M11 5 L15 1 19 5 15 9 Z M19 5 H30" StrokeThickness="1" Stroke="{StaticResource Accent}" VerticalAlignment="Center" Margin="11,3,11,0"/>
+            <TextBlock Text="D A R K   W A T E R S" FontSize="13" FontWeight="SemiBold" Foreground="{StaticResource Accent}"/>
+          </StackPanel>
+          <TextBlock Name="PatchName" Text="Community-Patch" FontFamily="Georgia" FontSize="41" Foreground="#FFF8E9"
+              TextOptions.TextFormattingMode="Ideal" TextWrapping="NoWrap"/>
+        </StackPanel>
+        <Border VerticalAlignment="Bottom" Height="1">
+          <Border.Background>
+            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+              <GradientStop Color="#205268" Offset="0"/><GradientStop Color="#B49561" Offset=".6"/><GradientStop Color="#40767F" Offset="1"/>
+            </LinearGradientBrush>
+          </Border.Background>
+        </Border>
+        <StackPanel Name="Caption" HorizontalAlignment="Right" VerticalAlignment="Top" Orientation="Horizontal">
+          <Button Name="Mini" Style="{StaticResource CaptionButton}" Tag="{StaticResource Down}" ToolTip="Minimieren" AutomationProperties.Name="Minimieren"/>
+          <Button Name="Maximize" Style="{StaticResource CaptionButton}" Tag="{StaticResource Max}" ToolTip="Maximieren" AutomationProperties.Name="Maximieren"/>
+          <Button Name="Quit" Style="{StaticResource CaptionButton}" Tag="{StaticResource Exit}" Background="#CE4545" ToolTip="Schließen" AutomationProperties.Name="Schließen"/>
+        </StackPanel>
+      </Grid>
+      <Grid Grid.Row="1" Name="MainPane">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Border Background="#11202C" BorderBrush="#30424F" BorderThickness="0,0,0,1">
+          <Grid Margin="32,0" Height="52" Name="TabStrip" MaxWidth="1100">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" Name="Sections" KeyboardNavigation.TabNavigation="Once">
+              <RadioButton x:Name="InstallTab" Content="Installation" Tag="{StaticResource Package}" Style="{StaticResource Nav}" IsChecked="True"/>
+              <RadioButton x:Name="GraphicsTab" Content="Bild &amp; Laden" Tag="{StaticResource Monitor}" Style="{StaticResource Nav}" Margin="24,0,0,0"/>
+              <RadioButton x:Name="NotesTab" Content="Änderungen" Tag="{StaticResource Book}" Style="{StaticResource Nav}" Margin="24,0,0,0"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+              <TextBlock x:Name="VersionText" FontSize="13" Foreground="{StaticResource Hint}"/>
+              <Border CornerRadius="4" BorderThickness="1" Padding="7,2" BorderBrush="#806B4C" Background="#24E7B45A" Margin="10,1,0,0">
+                <TextBlock Text="BETA" FontWeight="SemiBold" FontSize="11" Foreground="{StaticResource Accent}"/>
+              </Border>
+            </StackPanel>
+          </Grid>
+        </Border>
+        <ScrollViewer Grid.Row="1" Name="Body" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" Focusable="False" CanContentScroll="False">
+          <Grid Margin="32,20,32,24" MaxWidth="1100" VerticalAlignment="Center" Name="PageArea">
+            <Grid Name="InstallPane">
+              <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+              </Grid.RowDefinitions>
+              <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <TextBlock Text="Spielordner" Style="{StaticResource Section}" Margin="0,0,0,9"/>
+              <Grid Grid.Row="1" Grid.ColumnSpan="3" Margin="0,0,0,21">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Border Background="#0A131D" BorderThickness="1" CornerRadius="6">
+                  <Border.Style>
+                    <Style TargetType="Border">
+                      <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+                      <Style.Triggers>
+                        <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#A7E4DE"/></Trigger>
+                      </Style.Triggers>
+                    </Style>
+                  </Border.Style>
+                  <Grid Margin="13,0,12,0">
+                    <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                    <Viewbox Width="21" Height="21" Margin="0,0,10,0" VerticalAlignment="Center"><Path Style="{StaticResource Icon}" Data="{StaticResource Folder}" Stroke="{StaticResource Accent}"/></Viewbox>
+                    <TextBox Grid.Column="1" Name="FolderPath" IsReadOnly="True" AutomationProperties.Name="Spielordner"
+                        Padding="0" BorderThickness="0" Background="Transparent" Foreground="{StaticResource FG}" SelectionBrush="#4B908F"
+                        FontSize="14" VerticalContentAlignment="Center" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Disabled">
+                      <TextBox.Template>
+                        <ControlTemplate TargetType="TextBox">
+                          <ScrollViewer Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" Background="Transparent"
+                              VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Hidden"/>
+                        </ControlTemplate>
+                      </TextBox.Template>
+                    </TextBox>
+                    <TextBlock Grid.Column="1" Name="PathHint" Margin="2,0" Foreground="{StaticResource Hint}" IsHitTestVisible="False" Text="Ordner mit „system\Risen2.exe“ auswählen"/>
+                  </Grid>
+                </Border>
+                <Button Grid.Column="1" Name="Browse" Style="{StaticResource ButtonStyle}" Content="Auswählen …" Margin="10,0,0,0" MinWidth="130" ToolTip="Risen 2 auf dem PC suchen"/>
+              </Grid>
+              <TextBlock Grid.Row="2" Style="{StaticResource Section}" Text="Bestandteile" Margin="0,0,0,10"/>
+              <TextBlock Grid.Row="2" Grid.Column="2" Style="{StaticResource Section}" Text="Optionale Anpassungen" Margin="0,0,0,10"/>
+              <Grid Grid.Row="3">
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="10"/><RowDefinition/></Grid.RowDefinitions>
+                <CheckBox x:Name="Counter" Grid.Row="0" Tag="{StaticResource Trophy}" Style="{StaticResource Choice}" IsChecked="True"
+                    AutomationProperties.Name="Erfolgsfortschritt">
+                  <StackPanel>
+                    <TextBlock Text="Erfolgsfortschritt" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Text="Speichert den Stand für 17 Erfolge und behebt Fehler bei Pistolen und „Affentrainer“." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="Fixes" Grid.Row="2" Tag="{StaticResource Tool}" Style="{StaticResource Choice}" IsChecked="True"
+                    AutomationProperties.Name="Spielkorrekturen">
+                  <StackPanel>
+                    <TextBlock Text="Spielkorrekturen" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Text="Behebt Fehler bei Quests, Begleitern, Lehrern, Ausrüstung und Handel." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+              </Grid>
+              <Border Grid.Row="3" Grid.Column="2" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource Line}" Background="{StaticResource Tile}">
+                <Grid Name="ExtraOptions">
+                  <Grid.RowDefinitions>
+                    <RowDefinition/><RowDefinition Height="1"/><RowDefinition/><RowDefinition Height="1"/><RowDefinition/>
+                  </Grid.RowDefinitions>
+                  <CheckBox x:Name="Sneak" Grid.Row="0" Style="{StaticResource Switch}" AutomationProperties.Name="Schleichen an Türschwellen" ToolTip="Zum Ausprobieren, falls du beim Schleichen an Türschwellen hängen bleibst.">
+                    <StackPanel>
+                      <TextBlock Text="Schleichen an Türschwellen" Style="{StaticResource ItemTitle}"/>
+                      <TextBlock Text="Geländeausgleich testen (experimentell)." Style="{StaticResource Subline}"/>
+                    </StackPanel>
+                  </CheckBox>
+                  <Border Grid.Row="1" Background="{StaticResource Line}" Margin="16,0"/>
+                  <CheckBox x:Name="Theft" Grid.Row="2" Style="{StaticResource Switch}" AutomationProperties.Name="Taschendiebstahl" ToolTip="Kann bei Hängern helfen. Beute, Ruhm und Voraussetzungen bleiben unverändert.">
+                    <StackPanel>
+                      <TextBlock Text="Taschendiebstahl" Style="{StaticResource ItemTitle}"/>
+                      <TextBlock Text="Überspringt Ausrufe und Carters Trinkanimation." Style="{StaticResource Subline}"/>
+                    </StackPanel>
+                  </CheckBox>
+                  <Border Grid.Row="3" Background="{StaticResource Line}" Margin="16,0"/>
+                  <CheckBox x:Name="Plants" Grid.Row="4" Style="{StaticResource Switch}" AutomationProperties.Name="Bäume und Büsche" ToolTip="Zeigt Pflanzen länger in hoher Detailstufe. So fallen Größensprünge beim Näherkommen weniger auf.">
+                    <StackPanel>
+                      <TextBlock Text="Bäume und Büsche" Style="{StaticResource ItemTitle}"/>
+                      <TextBlock Text="Mehr Details in der Ferne. Höhere Grafiklast." Style="{StaticResource Subline}"/>
+                    </StackPanel>
+                  </CheckBox>
+                </Grid>
+              </Border>
+            </Grid>
+            <StackPanel Name="GraphicsPane" Visibility="Collapsed">
+              <TextBlock Style="{StaticResource Section}" Text="Persönliche Spieleinstellungen"/>
+              <TextBlock Style="{StaticResource Description}" Margin="0,6,0,18"
+                  Text="Beende Risen 2 vor dem Übernehmen. Das Setup sichert deine bisherigen Einstellungen."/>
+              <Grid>
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="16"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                <Grid.RowDefinitions><RowDefinition/><RowDefinition Height="12"/><RowDefinition/></Grid.RowDefinitions>
+                <CheckBox x:Name="WindowMode" Grid.Column="0" MinHeight="108" Tag="{StaticResource Window}" Style="{StaticResource Choice}"
+                    AutomationProperties.Name="Im Fenster starten">
+                  <StackPanel>
+                    <TextBlock Text="Im Fenster starten" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Text="Hilft bei schwarzem Bild. Öffnet ein zentriertes Fenster mit bis zu 1280 × 720 Pixeln." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="Cache" Grid.Column="2" MinHeight="108" Tag="{StaticResource Chip}" Style="{StaticResource Choice}"
+                    AutomationProperties.Name="Speicherbedarf beim Laden senken">
+                  <StackPanel>
+                    <TextBlock Text="Speicherbedarf beim Laden senken" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Text="Begrenzt den Cache auf „Mittel“. Texturen können später erscheinen." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="Rate" Grid.Row="2" MinHeight="108" Tag="{StaticResource Controller}" Style="{StaticResource Choice}"
+                    AutomationProperties.Name="Kamera mit Controller">
+                  <StackPanel>
+                    <TextBlock Text="Kamera mit Controller" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Name="RateHint" Text="Passt die Bildrate an die Frequenz des Bildschirms an." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+                <CheckBox x:Name="Limiter" Grid.Row="2" Grid.Column="2" MinHeight="108" Tag="{StaticResource Speed}" Style="{StaticResource Choice}"
+                    AutomationProperties.Name="Auf 60 FPS begrenzen">
+                  <StackPanel>
+                    <TextBlock Text="Auf 60 FPS begrenzen" Style="{StaticResource ItemTitle}"/>
+                    <TextBlock Name="LimitHint" Text="Niedrigere Limits bleiben erhalten." Style="{StaticResource Description}"/>
+                  </StackPanel>
+                </CheckBox>
+              </Grid>
+              <StackPanel Orientation="Horizontal" Margin="1,16,0,0">
+                <Border Width="17" Height="17" CornerRadius="9" BorderThickness="1.25" BorderBrush="{StaticResource Info}" Margin="0,1,9,0">
+                  <Viewbox Width="14" Height="14"><Path Style="{StaticResource Icon}" Data="{StaticResource Mark}" Stroke="{StaticResource Info}" StrokeThickness="2.5"/></Viewbox>
+                </Border>
+                <TextBlock FontSize="13" Foreground="{StaticResource Hint}" Text="Die Controller-Anpassung und das 60-FPS-Limit schließen sich gegenseitig aus."/>
+              </StackPanel>
+            </StackPanel>
+          </Grid>
+        </ScrollViewer>
+        <Grid Name="NotesPane" Grid.Row="1" Margin="32,20,32,20" MaxWidth="1100" Visibility="Collapsed">
+          <Grid.ColumnDefinitions><ColumnDefinition Width="235"/><ColumnDefinition Width="24"/><ColumnDefinition/></Grid.ColumnDefinitions>
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+            <Border BorderThickness="1" Background="#0A131D" CornerRadius="6" Height="39" Margin="0,0,0,10">
+              <Border.Style>
+                <Style TargetType="Border">
+                  <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
+                  <Style.Triggers>
+                    <Trigger Property="IsKeyboardFocusWithin" Value="True"><Setter Property="BorderBrush" Value="#A7E4DE"/></Trigger>
+                  </Style.Triggers>
+                </Style>
+              </Border.Style>
+              <Grid Margin="10,0,5,0">
+                <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <Viewbox Width="18" Height="18" Margin="0,0,7,0" VerticalAlignment="Center"><Path Style="{StaticResource Icon}" Data="{StaticResource Magnifier}" Stroke="{StaticResource Hint}"/></Viewbox>
+                <TextBox Name="Query" Grid.Column="1" Padding="0" BorderThickness="0" Background="Transparent" Foreground="{StaticResource FG}" MaxLength="120"
+                    VerticalContentAlignment="Center" SelectionBrush="#4B908F" CaretBrush="{StaticResource Accent}" AutomationProperties.Name="Änderungen durchsuchen" ToolTip="Alle Themen durchsuchen (Strg+F)">
+                  <TextBox.Template>
+                    <ControlTemplate TargetType="TextBox">
+                      <ScrollViewer Name="PART_ContentHost" Focusable="False" VerticalAlignment="Center" Background="Transparent"
+                          VerticalScrollBarVisibility="Disabled" HorizontalScrollBarVisibility="Hidden"/>
+                    </ControlTemplate>
+                  </TextBox.Template>
+                </TextBox>
+                <TextBlock Name="QueryHint" Grid.Column="1" Margin="2,0" IsHitTestVisible="False" Foreground="{StaticResource Hint}" Text="Suchen …"/>
+                <Button Grid.Column="2" Name="ClearQuery" Height="28" Width="28" MinWidth="0" Style="{StaticResource TextButton}" Padding="0" Content="×"
+                    FontSize="19" ToolTip="Suche löschen" AutomationProperties.Name="Suche löschen" Visibility="Collapsed"/>
+              </Grid>
+            </Border>
+            <ListBox Name="Topics" Grid.Row="1" ItemContainerStyle="{StaticResource Topic}" ScrollViewer.HorizontalScrollBarVisibility="Disabled"
+                ScrollViewer.VerticalScrollBarVisibility="Auto" ScrollViewer.CanContentScroll="False" SelectionMode="Single"
+                Background="Transparent" BorderThickness="0" Padding="0" AutomationProperties.Name="Themen" FontSize="14"/>
+          </Grid>
+          <Border Grid.Column="2" CornerRadius="8" BorderThickness="1" BorderBrush="{StaticResource Line}" Background="{StaticResource Tile}" Padding="19,15,4,10">
+            <Grid>
+              <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+              <Border BorderThickness="0,0,0,1" BorderBrush="{StaticResource Line}" Padding="0,0,0,12" Margin="0,0,14,0">
+                <Grid>
+                  <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                  <TextBlock Name="TopicLabel" FontSize="18" FontWeight="SemiBold"/>
+                  <TextBlock Name="TopicCount" Grid.Column="1" FontSize="13" Foreground="{StaticResource Hint}"/>
+                </Grid>
+              </Border>
+              <ScrollViewer Name="Article" Grid.Row="1" HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto" AutomationProperties.Name="Inhalt">
+                <StackPanel Name="ArticleLines" Margin="0,0,15,0"/>
+              </ScrollViewer>
+            </Grid>
+          </Border>
+        </Grid>
+        <Border Grid.Row="2" Background="#12212D" BorderThickness="0,1,0,0" BorderBrush="{StaticResource Line}">
+          <Grid>
+            <Grid Margin="32,18,32,19" Name="FooterArea" MaxWidth="1100">
+              <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+              <Border Name="StateCircle" Width="30" Height="30" CornerRadius="15" Background="#2272D4B0" Margin="0,0,12,0" VerticalAlignment="Center">
+                <Border Name="StateRing" Width="22" Height="22" BorderThickness="1.7" CornerRadius="12" BorderBrush="{StaticResource Good}">
+                  <Viewbox Width="18" Height="18">
+                    <Path x:Name="StateMark" Style="{StaticResource Icon}" Data="{StaticResource Tick}" Stroke="{StaticResource Good}" StrokeThickness="2.7"/>
+                  </Viewbox>
+                </Border>
+              </Border>
+              <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,0,12,0" Name="StatusBlock" AutomationProperties.LiveSetting="Polite">
+                <TextBlock Name="StateTitle" Style="{StaticResource ItemTitle}" Foreground="{StaticResource Good}" Text="Risen 2 wird gesucht …"/>
+                <TextBlock Name="StateNote" Style="{StaticResource Subline}" Text="Steam-Bibliotheken werden geprüft." TextTrimming="CharacterEllipsis" MaxHeight="38"/>
+              </StackPanel>
+              <Button Grid.Column="2" Name="CloseNotes" Visibility="Collapsed" Tag="{StaticResource Back}" Content="Zur Installation" Style="{StaticResource ButtonStyle}"/>
+              <StackPanel Grid.Column="2" Name="InstallActions" Orientation="Horizontal" VerticalAlignment="Center">
+                <Button Name="RemoveButton" Style="{StaticResource TextButton}" Content="Entfernen" Tag="{StaticResource Trash}" IsEnabled="False" Margin="0,0,9,0" ToolTip="Ausgewählte Bestandteile entfernen"/>
+                <Button Name="CheckButton" Style="{StaticResource ButtonStyle}" Content="Prüfen" Tag="{StaticResource Search}" IsEnabled="False" Margin="0,0,10,0" ToolTip="Spieldateien und gewählte Bestandteile prüfen"/>
+                <Button Name="ApplyButton" Style="{StaticResource Primary}" Content="Einrichten" Tag="{StaticResource Install}" IsEnabled="False"/>
+              </StackPanel>
+              <StackPanel Grid.Column="2" Name="GraphicsActions" Orientation="Horizontal" Visibility="Collapsed" VerticalAlignment="Center">
+                <Button Name="ResetButton" Style="{StaticResource TextButton}" Content="Zurücksetzen" Tag="{StaticResource Reset}" Margin="0,0,9,0" ToolTip="Gesicherte Einstellungen wiederherstellen"/>
+                <Button Name="CancelOptions" Style="{StaticResource ButtonStyle}" Content="Abbrechen" Margin="0,0,10,0"/>
+                <Button Name="SaveOptions" Style="{StaticResource Primary}" Content="Übernehmen" Tag="{StaticResource Tick}"/>
+              </StackPanel>
+            </Grid>
+            <Grid VerticalAlignment="Top" ClipToBounds="True" Height="2" Name="Activity" Visibility="Collapsed" Background="#2A3D4B">
+              <Border Width="130" Background="{StaticResource Accent}" HorizontalAlignment="Left" Name="ActivityLight"/>
+            </Grid>
+          </Grid>
+        </Border>
+      </Grid>
+      <Grid Name="Overlay" Grid.RowSpan="2" Background="#C9050D15" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Cycle">
+        <Border CornerRadius="11" BorderThickness="1" Background="#162735" BorderBrush="#4B6577"
+            Width="475" MaxHeight="{Binding ActualHeight, ElementName=Overlay}" Margin="22,26" VerticalAlignment="Center" HorizontalAlignment="Center" Padding="25,22">
+          <Grid>
+            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+            <TextBlock Name="DialogTitle" FontSize="20" FontWeight="SemiBold" Margin="0,0,0,12"/>
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Name="DialogBody">
+              <TextBlock Name="DialogMessage" FontSize="14" TextWrapping="Wrap" Foreground="#CCD8E1" LineHeight="21" Margin="0,0,6,0"/>
+            </ScrollViewer>
+            <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,24,0,0">
+              <Button Name="Dismiss" Style="{StaticResource ButtonStyle}" Content="Abbrechen" IsDefault="True"/>
+              <Button Name="Confirm" Style="{StaticResource Primary}" Margin="10,0,0,0" Content="Entfernen" Tag="{StaticResource Trash}"/>
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+    </Grid>
+  </Border>
+</Grid>

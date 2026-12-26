@@ -144,8 +144,8 @@ Fortschritt kann der Patch nicht nachtragen.
 Optionale Einstellungen
 -----------------------
 
-Die folgenden drei Optionen sind bei der ersten Installation ausgeschaltet. Wähle sie im
-Hauptfenster des Setups aus und klicke auf Einrichten.
+Die folgenden drei Optionen sind bei der ersten Installation ausgeschaltet. Aktiviere sie
+unter „Installation“ zusammen mit „Spielkorrekturen“ und klicke auf „Einrichten“.
 
 - Türschwellen – Wenn du beim Schleichen an einer Schwelle hängen bleibst, etwa im Haus mit
   Largos Stiefeln, kannst du den Geländeausgleich ausprobieren. Die Option ist
@@ -155,9 +155,8 @@ Hauptfenster des Setups aus und klicke auf Einrichten.
 - Bäume und Büsche – Pflanzen bleiben länger in hoher Detailstufe. Dadurch fallen
   Größensprünge beim Näherkommen weniger auf. Das kann Leistung kosten.
 
-Schließe das Spiel. Öffne im Setup Bild & Laden …, wähle die gewünschte Einstellung und
-klicke auf Übernehmen. Für das 60-FPS-Limit muss Erfolgsfortschritt und automatische
-Korrekturen installiert sein.
+Schließe das Spiel. Öffne im Setup „Bild & Laden“, wähle die gewünschte Einstellung und
+klicke auf „Übernehmen“. Für das 60-FPS-Limit muss „Erfolgsfortschritt“ installiert sein.
 
 - 60 FPS – Begrenzt die Bildrate auf höchstens 60 Bilder pro Sekunde. Das kann auch bei
   blockierten Türschwellen helfen. Ein niedrigeres Limit bleibt erhalten.
@@ -170,9 +169,9 @@ Korrekturen installiert sein.
   als Zielwert ausprobieren. Diese Einstellung und das 60-FPS-Limit schließen sich
   gegenseitig aus.
 
-Zum Abschalten der ersten drei Optionen entfernst du die Häkchen und klickst erneut auf
-Einrichten. Die persönlichen Einstellungen unter Bild & Laden … lassen sich dort über
-Zurücksetzen zurücknehmen.
+Schalte die ersten drei Optionen bei Bedarf unter „Installation“ aus und klicke erneut
+auf „Einrichten“. Deine persönlichen Einstellungen unter „Bild & Laden“ kannst du dort
+über „Zurücksetzen“ wiederherstellen.
 
 Hinweise zur Beta
 -----------------

@@ -1,10 +1,17 @@
 param(
     [Parameter(Mandatory=$true)] [string] $Spielordner,
-    [string] $Setup=(Join-Path $PSScriptRoot 'Risen2-Community-Patch-0.5.0\Risen2-Community-Patch-Setup.exe'),
+    [string] $Setup,
     [string[]] $Vorversion,
-    [string] $Python
+    [string] $Python,
+    [switch] $Oberflaeche
 )
 $ErrorActionPreference='Stop'
+if(!$Setup) {
+    $Setup=Join-Path $PSScriptRoot 'Risen2-Community-Patch-0.5.0.1\Risen2-Community-Patch-Setup.exe'
+    if(!(Test-Path -LiteralPath $Setup -PathType Leaf)){
+        $Setup=Join-Path $PSScriptRoot '..\Risen2-Community-Patch-Setup.exe'
+    }
+}
 [void][System.Reflection.Assembly]::LoadFrom((Resolve-Path -LiteralPath $Setup).Path)
 $testRoot=New-Item -ItemType Directory -Path (Join-Path $PSScriptRoot ('build\Probe-'+[guid]::NewGuid().ToString('N')))
 $root=$testRoot.FullName
@@ -176,6 +183,20 @@ try {
         if ((Get-FileHash -LiteralPath (Join-Path $root $rel)).Hash -ne (Get-FileHash -LiteralPath (Join-Path $Spielordner $rel)).Hash) {throw $rel}
     }
     'OK Alle Originaldateien unveraendert'
+    if($Oberflaeche) {
+        $fx=Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319'
+        $wpf=@("/reference:$fx\WPF\PresentationFramework.dll","/reference:$fx\WPF\PresentationCore.dll",
+            "/reference:$fx\WPF\WindowsBase.dll","/reference:$fx\System.Xaml.dll")
+        $program=Join-Path $root 'PatcherTests.exe'
+        try {
+            & "$fx\csc.exe" /nologo /target:exe /codepage:65001 /warnaserror+ @wpf "/out:$program" (Join-Path $PSScriptRoot 'tests\PatcherTests.cs')
+            if($LASTEXITCODE){throw 'Fenstertest konnte nicht gebaut werden'}
+            & $program (Resolve-Path -LiteralPath $Setup).Path $root
+            if($LASTEXITCODE){throw 'Fenstertest fehlgeschlagen'}
+        } finally {
+            if([IO.File]::Exists($program)){[IO.File]::Delete($program)}
+        }
+    }
 } finally {
     if ((Split-Path -Parent $root) -ne (Join-Path $PSScriptRoot 'build') -or (Split-Path -Leaf $root) -notmatch '^Probe-[0-9a-f]{32}$') {throw 'Pfad nicht erwartet'}
     if([IO.Directory]::Exists($trial)){

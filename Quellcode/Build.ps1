@@ -28,11 +28,14 @@ try {
     if ($LASTEXITCODE) {throw 'Tests fehlgeschlagen'}
     Remove-Item -LiteralPath (Join-Path $temp.FullName 'fixture.dat.bak')
     $csc=Join-Path $env:WINDIR 'Microsoft.NET\Framework\v4.0.30319\csc.exe'
+    $fx=Split-Path -Parent $csc
+    $wpf=@("/reference:$fx\WPF\PresentationFramework.dll","/reference:$fx\WPF\PresentationCore.dll",
+        "/reference:$fx\WPF\WindowsBase.dll","/reference:$fx\System.Xaml.dll")
     # Keep local experiments out of the compiler inputs and the release.
     $setupFiles=@('Archives','Dialogue','Engine','Equipment','Extension','Foliage','Items',
-                  'OptionsForm','Preferences','Recovery','Rules','Setup','World') |
+                  'GameFolderPicker','OptionsForm','PatchNotes','Preferences','Recovery','Rules','Setup','World') |
         ForEach-Object { 'setup\'+$_+'.cs' }
-    & $csc /nologo /target:exe /codepage:65001 /warnaserror+ /out:build\PreferenceTests.exe /main:PreferenceTests tests\PreferenceTests.cs @setupFiles
+    & $csc /nologo /target:exe /codepage:65001 /warnaserror+ /out:build\PreferenceTests.exe /main:PreferenceTests @wpf tests\PreferenceTests.cs @setupFiles
     if ($LASTEXITCODE) {throw 'Testbuild der Einstellungen fehlgeschlagen'}
     & .\build\PreferenceTests.exe $temp.FullName
     if ($LASTEXITCODE) {throw 'Einstellungstests fehlgeschlagen'}
@@ -43,7 +46,17 @@ try {
     if ($LASTEXITCODE) {throw 'Kompilieren fehlgeschlagen'}
     Get-FileHash 'build\Risen2-Erfolgsfortschritt.asi'
     if ($Package) {
-        $dist=Join-Path $PWD 'Risen2-Community-Patch-0.5.0'
+        $dist=Join-Path $PWD 'Risen2-Community-Patch-0.5.0.1'
+        $surface=@('setup\Harbour.cs','setup\Patcher.xaml','setup\Setup.manifest')
+        & $csc /nologo /warnaserror+ /optimize+ /codepage:65001 /target:exe /out:build\Harbour.exe setup\Harbour.cs
+        if ($LASTEXITCODE) {throw 'Grafikwerkzeug konnte nicht gebaut werden'}
+        & .\build\Harbour.exe build\Kuestenlinie.png build\Segler.ico
+        if ($LASTEXITCODE) {throw 'Grafiken konnten nicht erstellt werden'}
+        $resources=@('/win32manifest:setup\Setup.manifest','/win32icon:build\Segler.ico',
+            '/resource:build\Kuestenlinie.png,coast.png','/resource:setup\Patcher.xaml,patcher.xaml')
+        $changes=Join-Path $PSScriptRoot 'Spielkorrekturen.txt'
+        if(!(Test-Path -LiteralPath $changes)){$changes=Join-Path $PSScriptRoot '..\Spielkorrekturen.txt'}
+        $resources+="/resource:$changes,changes.txt"
         $name='Risen2-Community-Patch-Setup.exe'
         $installer=Join-Path $dist $name
         $loader='build\UAL-10.1.4.dll'
@@ -59,7 +72,7 @@ try {
         $template=Get-Content 'setup\Engine.cs' -Raw -Encoding UTF8
         $template.Replace('@ASI_HASH@',(Get-FileHash 'build\Risen2-Erfolgsfortschritt.asi').Hash).Replace('@INI_HASH@',(Get-FileHash 'native\version.ini').Hash) | Set-Content -LiteralPath 'build\Engine.cs' -Encoding UTF8
         $sources=$setupFiles | Where-Object { $_ -ne 'setup\Engine.cs' }
-        & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /warnaserror+ "/out:$installer" "/resource:$loader,version.dll" "/resource:$license,license.txt" /resource:native\version.ini,version.ini /resource:build\Risen2-Erfolgsfortschritt.asi,counter.asi build\Engine.cs @sources
+        & $csc /nologo /target:winexe /platform:anycpu /optimize+ /codepage:65001 /warnaserror+ @wpf @resources "/out:$installer" "/resource:$loader,version.dll" "/resource:$license,license.txt" /resource:native\version.ini,version.ini /resource:build\Risen2-Erfolgsfortschritt.asi,counter.asi build\Engine.cs @sources
         if ($LASTEXITCODE) {throw 'Setup konnte nicht gebaut werden'}
         $src=Join-Path $dist 'Quellcode'
         New-Item -ItemType Directory -Force -Path "$src\native","$src\setup","$src\vendor","$src\tests" | Out-Null
@@ -71,7 +84,8 @@ try {
         Copy-Item -LiteralPath 'Build.ps1','Test-Installation.ps1' -Destination $src -Force
         Copy-Item -LiteralPath $native -Destination "$src\native" -Force
         Copy-Item -LiteralPath $setupFiles -Destination "$src\setup" -Force
-        Copy-Item -LiteralPath 'tests\PreferenceTests.cs','tests\verify.py' -Destination "$src\tests" -Force
+        Copy-Item -LiteralPath $surface -Destination "$src\setup" -Force
+        Copy-Item -LiteralPath 'tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\verify.py' -Destination "$src\tests" -Force
         # Keep the player instructions next to the setup and the build notes in the source folder.
         $docs=@('Liesmich.txt','Spielkorrekturen.txt')
         foreach($file in $docs) {
@@ -82,8 +96,8 @@ try {
         Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination $src -Force
         # Explicit inputs only. Never include a developer's test archives,
         # local builds or unrelated files left in a previous output folder.
-        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\verify.py')+$native+@('README.md')
-        $code+=$setupFiles
+        $code=@('Build.ps1','Test-Installation.ps1','vendor\UAL-10.1.4.bin','tests\PreferenceTests.cs','tests\PatcherTests.cs','tests\verify.py')+$native+@('README.md')
+        $code+=$setupFiles+$surface
         $inputs=@($name,'Ultimate-ASI-Loader-LICENSE.txt')+$docs+@($code | ForEach-Object {'Quellcode\'+$_})
         Add-Type -AssemblyName System.IO.Compression
         Add-Type -AssemblyName System.IO.Compression.FileSystem
