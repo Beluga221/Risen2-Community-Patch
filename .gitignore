@@ -1,0 +1,17 @@
+/Quellcode/build/
+/Quellcode/Risen2-Community-Patch-*/
+*.zip
+*.sha256
+*.log
+*.bak
+*.sav
+*.save
+*.dat
+*.pdb
+*.pak
+*.p[0-9][0-9]
+*.exe
+*.dll
+*.asi
+__pycache__/
+.vs/
